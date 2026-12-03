@@ -324,6 +324,21 @@ def check_docs():
     PASSED.append(f"documentation: {len(REQUIRED_DOCS)} files + {len(depts)} department guides")
 
 
+def check_runtime_guide(skills, agents):
+    g = ROOT / "runtime" / "CLAUDE.md"
+    if not g.exists():
+        err("runtime", "runtime/CLAUDE.md missing (installed as .claude/CLAUDE.md)")
+        return
+    text = g.read_text()
+    names = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", text))
+    unknown = sorted(n for n in names if n not in skills and n not in agents)
+    for n in unknown:
+        err("runtime", f"runtime/CLAUDE.md references unknown skill/agent `{n}`")
+    if len(text.splitlines()) > 60:
+        err("runtime", "runtime/CLAUDE.md must stay ≤ 60 lines (it loads into every session)")
+    PASSED.append(f"runtime guide: {len(names)} skill/agent references checked")
+
+
 def check_catalog(skills, agents, online=False):
     r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/build_catalog.py"), "--check"], capture_output=True, text=True)
     if r.returncode:
@@ -390,6 +405,7 @@ def main(argv):
     check_secrets()
     check_links()
     check_docs()
+    check_runtime_guide(skills, agents)
     check_catalog(skills, agents, online="--online" in argv)
     for p in PASSED:
         print("PASS", p)

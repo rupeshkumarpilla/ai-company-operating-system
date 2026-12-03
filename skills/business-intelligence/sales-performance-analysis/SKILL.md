@@ -1,10 +1,10 @@
 ---
 name: sales-performance-analysis
-description: Diagnose sales performance from transaction exports (ERPNext, Shopify, CSV) — trend and growth, price-volume-mix revenue bridge, new vs returning customers, channel/region/SKU mix, customer concentration (top-5 share, HHI) and data quality — and turn it into quantified findings and actions. Use when asked how sales are doing, why sales dropped or grew, for a sales performance report, or before setting sales targets.
+description: Diagnose sales performance from transaction exports (ERPNext, Shopify, CSV) — trend and growth, price-volume-mix revenue bridge, new vs returning customers, channel/region/SKU mix, customer concentration (top-5 share, HHI) and data quality — and turn it into quantified findings and actions. Use when asked how sales are doing, why revenue grew, fell, stalled or barely moved ("tell me why", "what happened to sales"), to explain a month-on-month change, for a sales performance report, or before setting sales targets.
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Sales Performance Analysis
@@ -18,7 +18,8 @@ Transaction lines `date, sku, qty, revenue` + optional `channel, region, custome
 whether returns and tax are included). ≥ 3 months for trends; 13+ months to separate seasonality.
 
 ## Method
-1. `python3 scripts/sales_performance.py sales.csv --json`.
+1. Locate data (user-named file, `companies/<slug>/data/`, `tests/fixtures/`, ERP exports) and run
+   `python3 scripts/sales_performance.py <sales.csv> --json`. Use the script, not ad-hoc code, so numbers are reproducible.
 2. **Data quality first**: months covered, zero/negative lines, gaps, currency mixing, duplicate orders,
    definition changes. If quality issues touch > 2 % of revenue, report them before any conclusion.
 3. **Revenue bridge** (last two months, from `pvm_bridge_last_two_months`): price + volume + mix + new SKUs +
@@ -29,13 +30,14 @@ whether returns and tax are included). ≥ 3 months for trends; 13+ months to se
    antitrust convention, used here as a heuristic). High concentration = key-account risk.
 6. **Mix**: channel/region/SKU shares and their change; Pareto of SKUs.
 7. **Root cause**: for the headline driver, drill down one level (which SKU/channel/region/customer) and
-   check one external cause (seasonality, price change, stockout from `inventory-risk-analysis`, campaign
-   timing). Separate facts from hypotheses.
+   check one external cause (seasonality, price change, campaign timing). **Always look for stock data**
+   (`stock.csv`, ERP bins) and run `inventory-risk-analysis`: a falling-volume SKU at stock-out risk points to a
+   supply problem. Separate facts from hypotheses.
 8. **Actions**: 3–5, each tied to a driver with sized impact (e.g. "recover volume on SKU-A: +X/month if
    stock-outs eliminated [calc]"), owner, metric, date.
 
 ## Decision rules
-- < 3 months of data → no trend claims; describe only.
+- < 3 months of data → no trend claims; < 13 months → say seasonality cannot be separated from trend.
 - Growth explained mostly by price with falling volume → warn about elasticity and churn risk.
 - Volume decline concentrated in one SKU with stock-outs → supply problem, not demand; route to operations.
 - Top-5 share > 50 % or HHI > 2,500 → add a key-account risk and diversification action.

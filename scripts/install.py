@@ -9,6 +9,9 @@ Usage:
              [--force] [--dry-run]
 
 Defaults: departments=all, mode=symlink (updates follow `git pull`).
+Also installs the runtime routing guide runtime/CLAUDE.md as <target>/CLAUDE.md (Claude Code reads
+.claude/CLAUDE.md as project instructions). An existing CLAUDE.md there is kept unless --force;
+skip the guide entirely with --no-runtime-guide.
 `executive` and `shared` are always included (orchestrator, company context, document skills).
 It never edits settings.json, never installs MCP servers and never writes outside --target.
 Prefer a project directory over ~/.claude until you have reviewed the content.
@@ -66,6 +69,7 @@ def main(argv=None):
     ap.add_argument("--mode", choices=["copy", "symlink"], default="symlink")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-runtime-guide", action="store_true")
     a = ap.parse_args(argv)
     target = a.target.expanduser().resolve()
     results = {}
@@ -78,6 +82,9 @@ def main(argv=None):
                 continue
             r = place(ag, target / "agents" / ag.name, a.mode, a.force, a.dry_run)
             results.setdefault(r, []).append(f"agent:{ag.stem}")
+    if not a.no_runtime_guide:
+        r = place(ROOT / "runtime" / "CLAUDE.md", target / "CLAUDE.md", a.mode, a.force, a.dry_run)
+        results.setdefault(r, []).append("guide:CLAUDE.md")
     for k, v in sorted(results.items()):
         print(f"{k}: {len(v)}")
         if k == "skipped-exists":

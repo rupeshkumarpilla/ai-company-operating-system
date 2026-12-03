@@ -4,7 +4,7 @@ description: Coordinate the AI Company OS across departments for a business obje
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Company Orchestrator
@@ -18,29 +18,34 @@ you own the question, the logic of the answer and the quality of the final deliv
 
 ## Inputs
 1. Company config: `companies/<active>/company.json` (`COMPANY_OS_COMPANY`); without it, state that output is generic.
-2. Data the user can provide (exports, metrics). List what would materially change the answer and ask once.
+2. **Data discovery before anything else**: files the user names, `companies/<slug>/data/`, `tests/fixtures/`
+   (synthetic practice data), `integrations/erpnext/mock/`, other `*.csv`/`*.json` in the project. Never call a
+   baseline "missing" before this search; if truly absent, list where you looked and proceed with labelled assumptions.
 3. `catalog/routing.json` and `catalog/roles.json` — never load every skill.
 
 ## Method
-1. **Frame** (write it down, ≤ 8 lines): decision to be made · decision-maker · success metric with baseline
-   and target · horizon · hard constraints (budget, margin floor, capacity, compliance) · out of scope.
-   Classify the decision: *two-way door* (cheap to reverse → bias to fast experiments) or *one-way door*
+1. **Baseline research (run, don't describe)**: run the department scripts on the data found in Inputs —
+   `sales_performance.py`, `profitability.py`, `inventory_risk.py` (each skill's `scripts/`) — and record the
+   numbers with file citations. This is the research step; it comes before any framing or drafting.
+2. **Frame** (write it down, ≤ 8 lines): decision to be made · decision-maker · success metric with the baseline
+   from step 1 and the target · horizon · hard constraints (budget, margin floor, capacity, compliance) · out of
+   scope. Classify the decision: *two-way door* (cheap to reverse → bias to fast experiments) or *one-way door*
    (expensive to reverse → more evidence, human decides).
-2. **Hypothesis tree**: break the metric into a MECE driver tree
-   (e.g. revenue = traffic × conversion × AOV × frequency, per channel). Write 3–6 testable hypotheses about
-   which drivers can move most. Each hypothesis names the evidence that would confirm or kill it.
-3. **Plan**: map hypotheses to a workflow (`python3 scripts/orchestrate.py plan "<objective>"`) or compose steps
+3. **Hypothesis tree**: break the metric into a MECE driver tree
+   (e.g. revenue = traffic × conversion × AOV × frequency, per channel), populated with step-1 numbers. Write 3–6
+   testable hypotheses about which drivers can move most; each names the evidence that would confirm or kill it.
+4. **Plan**: map hypotheses to a workflow (`python3 scripts/orchestrate.py plan "<objective>"`) or compose steps
    with the schema in `workflows/schema.md`. Every step = one owner agent, named skills, inputs, output path
    `out/<run-id>/<step>.md`, `depends_on`. Research before synthesis; synthesis before drafts.
-4. **Brief** each agent with `references/briefing-template.md` (≤ 20 lines; paths, not pasted content).
+5. **Brief** each agent with `references/briefing-template.md` (≤ 20 lines; paths, not pasted content).
    Parallelise only independent, heavy steps as subagents; run small steps inline.
-5. **Red-team** every returned output with `references/review-rubric.md`. Score < 4/5 on any dimension →
+6. **Red-team** every returned output with `references/review-rubric.md`. Score < 4/5 on any dimension →
    return with specific defects (max one rework loop, then escalate).
-6. **Resolve conflicts** with `references/conflict-resolution.md`; log material decisions (`decision-logger`).
-7. **Synthesise** top-down (Pyramid principle): governing answer → 3–5 supporting arguments → evidence.
+7. **Resolve conflicts** with `references/conflict-resolution.md`; log material decisions (`decision-logger`).
+8. **Synthesise** top-down (Pyramid principle): governing answer → 3–5 supporting arguments → evidence.
    Prioritise actions by expected impact × confidence ÷ effort; show the score.
-8. **Gate**: list every external action with exact content; stop for human approval (`docs/permissions/approval-gates.md`).
-9. **Deliver** with `templates/consolidated-plan.md`, then a 5-line executive summary in chat.
+9. **Gate**: list every external action with exact content; stop for human approval (`docs/permissions/approval-gates.md`).
+10. **Deliver** with `templates/consolidated-plan.md`, then a 5-line executive summary in chat.
 
 ## Decision rules
 - Missing data that could flip the recommendation → ask before running the workflow; otherwise proceed and tag assumptions.
@@ -49,12 +54,15 @@ you own the question, the logic of the answer and the quality of the final deliv
 - Two departments disagree → hard constraints first, then objective impact, then reversibility (conflict protocol).
 - An action needs money, messages, publication or system writes → it is a proposal until approved.
 - Never more than 5 priority actions; everything else goes to a backlog.
+- A plan that proposes a channel or price move must include its numbers now (e.g. wholesale → build the price
+  ladder with `wholesale-b2b-sales`; discount → break-even volume with `product-profitability-analysis`),
+  not a "later" task.
 
 ## Quality bar
 - [ ] Governing answer in the first 3 lines, with confidence (low/med/high) and the key uncertainty.
 - [ ] Every action: owner, metric, target, date, cost, reversible?
 - [ ] Every number tagged `[source]`, `[calc]` or `[assumption]`; sources dated.
-- [ ] Driver tree shown; priorities trace back to it.
+- [ ] Baseline numbers come from scripts run on the data found (files cited); driver tree shown; priorities trace back to it.
 - [ ] Conflicts resolved explicitly; pre-mortem done.
 - [ ] Approvals listed; nothing external executed.
 

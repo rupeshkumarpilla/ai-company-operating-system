@@ -1,5 +1,5 @@
 {
-  "count": 79,
+  "count": 80,
   "skills": [
     {
       "name": "campaign-analytics",
@@ -794,6 +794,16 @@
         "copyright": "Copyright (c) 2025 Alireza Rezvani"
       },
       "has_scripts": true
+    },
+    {
+      "name": "quality-incident-response",
+      "department": "operations",
+      "path": "skills/operations/quality-incident-response",
+      "description": "Respond to a product quality or safety incident — customer complaints about broken seals, damage, contamination, foreign objects, wrong product, spoilage, illness or injury. Triage severity, escalate, contain affected batches, trace lots, describe the problem with is / is-not, plan root cause across",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
     },
     {
       "name": "quality-management",

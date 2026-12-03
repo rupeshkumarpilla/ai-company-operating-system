@@ -13,8 +13,9 @@ General-purpose. Regulated sectors (food safety HACCP/ISO 22000, medical ISO 134
 mandatory requirements; a qualified person must sign off there.
 
 ## When to use
-Complaint spike, defect found, supplier quality issue, audit preparation, setting up QC. Product recall or
-regulatory notification decisions → escalate immediately (human + qualified advice).
+Complaint trends, supplier quality issues, audit preparation, setting up QC, CAPA follow-up. A live incident
+(new defect or safety complaint) starts with `quality-incident-response`; recall or regulatory notification
+decisions → escalate immediately (human + qualified advice).
 
 ## Inputs
 Specification and acceptance criteria; defect/complaint records with batch/lot; process and supplier

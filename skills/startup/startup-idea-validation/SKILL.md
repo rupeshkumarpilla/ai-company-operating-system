@@ -4,7 +4,7 @@ description: Validate a startup or new-product idea with evidence before buildin
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Startup Idea Validation
@@ -17,10 +17,12 @@ with traction — use `product-discovery` / `experiment-designer`.
 
 ## Inputs
 Idea in one sentence; target customer; geography; founder constraints (budget, time, skills, cash runway);
-any existing evidence (interviews, waitlist, sales). Missing customer definition blocks the work — ask.
+any existing evidence (interviews, waitlist, sales). If the customer or geography is missing, do not stop:
+pick the most likely segment from company context and the idea, label it `[assumption]`, run the full method,
+and list the questions that would change the verdict at the end. With no evidence yet, the verdict is "test first".
 
 ## Method
-1. **Sharpen the idea** into: *For [specific customer] who [trigger/job], [product] [outcome] unlike
+1. **Sharpen the idea** (with assumed brackets labelled when the user didn't give them) into: *For [specific customer] who [trigger/job], [product] [outcome] unlike
    [current alternative] because [unfair advantage]*. If any bracket is vague, the idea is not yet testable.
 2. **Problem evidence** (`references/evidence-ladder.md`): score the problem on frequency, pain (time/money
    lost), urgency, and current spend on workarounds. Search reviews, forums, search-volume trends,
