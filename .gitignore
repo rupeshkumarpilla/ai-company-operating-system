@@ -1,0 +1,18 @@
+# Secrets and real business data never belong in this repository
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+companies/*/private/
+companies/*/data/
+!companies/_template/**
+# Local / generated
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+node_modules/
+out/
+.claude/settings.local.json
