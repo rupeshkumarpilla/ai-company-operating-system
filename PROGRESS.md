@@ -20,6 +20,8 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] 8 judgment evals with rubrics (not yet run — needs Claude Code)
 
 ## Phase 2b — Connect and prove in Claude Code (next)
+- [x] Eval harness fixed: `scripts/setup_eval.py` builds the scratch project (data, scripts, workflows; no answer
+      keys); pass rule = all ★ + at most max(1, ⌊0.2·N⌋) misses; every scenario has ≥ 5 non-★ criteria and a Reference
 - [ ] Run the 8 evals in Claude Code and record scores in `evals/RESULTS.md`; fix instructions that fail
 - [x] Owner approved; PR #1 merged into main 2026-12-03 (merge commit b758590)
 - [ ] Clone on Mac; `scripts/install.py` into a **project** `.claude/`; run one workflow end to end in Claude Code
