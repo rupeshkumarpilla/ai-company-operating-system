@@ -1,0 +1,103 @@
+{
+  "count": 14,
+  "integrations": [
+    {
+      "id": "analytics",
+      "name": "Website analytics (GA4)",
+      "status": "documented",
+      "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "optional third-party asset/AI generators are paid"
+    },
+    {
+      "id": "browser",
+      "name": "Browser automation",
+      "status": "documented",
+      "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "status": "documented (install script tested against a temp directory; not tested inside Claude Code in CI)",
+      "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "crm",
+      "name": "CRM",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "HubSpot tiers may be paid"
+    },
+    {
+      "id": "data-analytics",
+      "name": "Local data analytics",
+      "status": "tested (tests/e2e run the scripts on synthetic data)",
+      "risk": "low",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "ecommerce",
+      "name": "Ecommerce",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "platform subscription"
+    },
+    {
+      "id": "email-marketing",
+      "name": "Email marketing",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "ESP plans are usually paid beyond free tiers"
+    },
+    {
+      "id": "erpnext",
+      "name": "ERPNext / Frappe",
+      "status": "tested-mock (inventory and sales analysis against synthetic ERPNext-shaped JSON in integrations/erpnext/mock; no live connection tested)",
+      "risk": "high",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "status": "documented",
+      "risk": "medium",
+      "paid_requirements": "Figma plan limits may apply to some features"
+    },
+    {
+      "id": "finance-accounting",
+      "name": "Finance and accounting",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "accounting platform subscription"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "status": "tested-live (repository creation, push and CI in this build)",
+      "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "search-console",
+      "name": "Google Search Console",
+      "status": "documented",
+      "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "social-media",
+      "name": "Social media",
+      "status": "documented",
+      "risk": "high",
+      "paid_requirements": "some schedulers and APIs are paid"
+    }
+  ]
+}

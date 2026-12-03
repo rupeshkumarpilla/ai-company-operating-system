@@ -1,0 +1,42 @@
+{
+  "id": "search-console",
+  "name": "Google Search Console",
+  "purpose": "Search queries, pages, indexing for SEO/GEO.",
+  "capabilities": [
+    "query performance",
+    "page indexing status"
+  ],
+  "permissions": {
+    "read": [
+      "Search Console property (restricted user)"
+    ],
+    "write": []
+  },
+  "authentication": "OAuth or service account added as restricted user",
+  "dependencies": [
+    {
+      "name": "google-search-console-mcp",
+      "url": "https://github.com/surendranb/google-search-console-mcp",
+      "type": "mcp",
+      "licence": "MIT",
+      "official": false,
+      "note": "community; review before use"
+    }
+  ],
+  "setup": [
+    "Add a restricted user",
+    "Configure credentials via environment"
+  ],
+  "security": [
+    "Restricted (read) permission",
+    "Review community server code before installing"
+  ],
+  "status": "documented",
+  "paid_requirements": "none",
+  "risk": "medium",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "seo-geo-specialist"
+  ],
+  "secrets_in_repo": false
+}

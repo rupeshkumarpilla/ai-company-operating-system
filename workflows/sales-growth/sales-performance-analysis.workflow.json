@@ -1,0 +1,123 @@
+{
+  "id": "sales-performance-analysis",
+  "name": "Sales performance analysis",
+  "version": "1.0.0",
+  "category": "sales-growth",
+  "description": "Diagnose sales performance from transaction data and recommend actions.",
+  "triggers": [
+    "how are sales",
+    "sales performance",
+    "why did sales drop"
+  ],
+  "inputs": [
+    {
+      "name": "sales_csv",
+      "type": "string",
+      "required": true,
+      "description": "path to sales export"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "period analysed"
+    }
+  ],
+  "agents": [
+    "bi-analyst",
+    "chief-of-staff",
+    "sales-strategist"
+  ],
+  "skills": [
+    "chief-of-staff",
+    "revenue-operations",
+    "sales-enablement",
+    "sales-performance-analysis"
+  ],
+  "steps": [
+    {
+      "id": "analyse",
+      "name": "Run sales analysis",
+      "agent": "bi-analyst",
+      "skills": [
+        "sales-performance-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "sales-analysis.json",
+        "sales-analysis.md"
+      ]
+    },
+    {
+      "id": "diagnose",
+      "name": "Explain drivers",
+      "agent": "sales-strategist",
+      "skills": [
+        "revenue-operations"
+      ],
+      "depends_on": [
+        "analyse"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "drivers.md"
+      ]
+    },
+    {
+      "id": "actions",
+      "name": "Recommended actions",
+      "agent": "sales-strategist",
+      "skills": [
+        "sales-enablement"
+      ],
+      "depends_on": [
+        "diagnose"
+      ],
+      "action": "draft",
+      "outputs": [
+        "actions.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "actions"
+      ],
+      "action": "review",
+      "outputs": [
+        "sales-performance-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "sales-performance-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "script output totals match source row totals",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

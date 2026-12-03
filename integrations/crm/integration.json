@@ -1,0 +1,57 @@
+{
+  "id": "crm",
+  "name": "CRM",
+  "purpose": "Accounts, contacts, deals and pipeline analysis.",
+  "capabilities": [
+    "read pipeline",
+    "lead scoring",
+    "draft records (approval)"
+  ],
+  "permissions": {
+    "read": [
+      "companies",
+      "deals",
+      "pipeline stages"
+    ],
+    "write": [
+      "create/update records (approval)"
+    ]
+  },
+  "authentication": "Private app token with minimal scopes (env), or ERPNext CRM via the erpnext integration",
+  "dependencies": [
+    {
+      "name": "HubSpot MCP plugins",
+      "url": "https://github.com/HubSpot/hubspot-mcp-plugins",
+      "type": "mcp",
+      "licence": "Apache-2.0",
+      "official": true,
+      "note": "low adoption at research time; evaluate"
+    },
+    {
+      "name": "ERPNext CRM",
+      "url": "https://docs.frappe.io/erpnext",
+      "type": "api",
+      "licence": "GPL-3.0",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Pick the CRM actually used",
+    "Create least-privilege token",
+    "Start read-only"
+  ],
+  "security": [
+    "Contact data is personal data \u2014 minimise",
+    "Writes and bulk updates require approval"
+  ],
+  "status": "documented",
+  "paid_requirements": "HubSpot tiers may be paid",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "sales-strategist",
+    "bi-analyst"
+  ],
+  "secrets_in_repo": false
+}

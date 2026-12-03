@@ -1,0 +1,48 @@
+{
+  "id": "email-marketing",
+  "name": "Email marketing",
+  "purpose": "Draft campaigns and sequences; read campaign stats.",
+  "capabilities": [
+    "read campaign stats",
+    "draft emails",
+    "create drafts in ESP (approval)"
+  ],
+  "permissions": {
+    "read": [
+      "campaign reports"
+    ],
+    "write": [
+      "create campaign drafts",
+      "send (approval)"
+    ]
+  },
+  "authentication": "ESP API key in environment (e.g. Mailchimp Marketing API)",
+  "dependencies": [
+    {
+      "name": "Mailchimp Marketing API",
+      "url": "https://mailchimp.com/developer/marketing/",
+      "type": "api",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Use the ESP the company already has",
+    "Create restricted API key"
+  ],
+  "security": [
+    "Sending is always human-approved",
+    "Comply with consent/opt-out law",
+    "Do not upload contact lists to unapproved tools"
+  ],
+  "status": "documented",
+  "paid_requirements": "ESP plans are usually paid beyond free tiers",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "marketing-strategist",
+    "customer-experience-lead"
+  ],
+  "secrets_in_repo": false
+}

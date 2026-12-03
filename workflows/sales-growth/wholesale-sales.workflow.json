@@ -1,0 +1,197 @@
+{
+  "id": "wholesale-sales",
+  "name": "Wholesale sales programme",
+  "version": "1.0.0",
+  "category": "sales-growth",
+  "description": "Design wholesale pricing, target accounts and outreach.",
+  "triggers": [
+    "wholesale",
+    "sell to retailers",
+    "distributors"
+  ],
+  "inputs": [
+    {
+      "name": "products",
+      "type": "array",
+      "required": true,
+      "description": "products for wholesale"
+    },
+    {
+      "name": "channels",
+      "type": "array",
+      "required": true,
+      "description": "retail/distributor/HoReCa/corporate"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "finance-lead",
+    "market-research-analyst",
+    "operations-manager",
+    "sales-strategist"
+  ],
+  "skills": [
+    "capacity-planner",
+    "channel-economics",
+    "chief-of-staff",
+    "cold-email",
+    "inventory-risk-analysis",
+    "product-profitability-analysis",
+    "prospecting",
+    "sales-enablement",
+    "wholesale-b2b-sales"
+  ],
+  "steps": [
+    {
+      "id": "economics",
+      "name": "Wholesale price and margin model",
+      "agent": "finance-lead",
+      "skills": [
+        "product-profitability-analysis",
+        "channel-economics"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "wholesale-pricing.md"
+      ]
+    },
+    {
+      "id": "icp",
+      "name": "Account types and ICP",
+      "agent": "sales-strategist",
+      "skills": [
+        "wholesale-b2b-sales"
+      ],
+      "depends_on": [],
+      "action": "draft",
+      "outputs": [
+        "icp.md"
+      ]
+    },
+    {
+      "id": "accounts",
+      "name": "Target account research",
+      "agent": "market-research-analyst",
+      "skills": [
+        "prospecting"
+      ],
+      "depends_on": [
+        "icp"
+      ],
+      "action": "research",
+      "outputs": [
+        "accounts.md"
+      ]
+    },
+    {
+      "id": "kit",
+      "name": "Line sheet, terms and pitch",
+      "agent": "sales-strategist",
+      "skills": [
+        "sales-enablement",
+        "wholesale-b2b-sales"
+      ],
+      "depends_on": [
+        "economics"
+      ],
+      "action": "draft",
+      "outputs": [
+        "wholesale-kit.md"
+      ]
+    },
+    {
+      "id": "supply",
+      "name": "Supply capacity check",
+      "agent": "operations-manager",
+      "skills": [
+        "capacity-planner",
+        "inventory-risk-analysis"
+      ],
+      "depends_on": [
+        "economics"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "capacity.md"
+      ]
+    },
+    {
+      "id": "outreach",
+      "name": "Outreach drafts",
+      "agent": "sales-strategist",
+      "skills": [
+        "cold-email"
+      ],
+      "depends_on": [
+        "accounts",
+        "kit"
+      ],
+      "action": "draft",
+      "outputs": [
+        "outreach.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Playbook review (margins, capacity, compliance)",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "outreach",
+        "supply"
+      ],
+      "action": "review",
+      "outputs": [
+        "playbook-review.md"
+      ]
+    },
+    {
+      "id": "send",
+      "name": "Send outreach",
+      "agent": "sales-strategist",
+      "skills": [],
+      "depends_on": [
+        "review"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "send-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-send",
+      "before_step": "send",
+      "reason": "contacts businesses on the company's behalf",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "wholesale-playbook.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "wholesale price keeps company margin ≥ floor and retailer margin at category norm",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

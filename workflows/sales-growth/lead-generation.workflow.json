@@ -1,0 +1,171 @@
+{
+  "id": "lead-generation",
+  "name": "B2B lead generation",
+  "version": "1.0.0",
+  "category": "sales-growth",
+  "description": "Identify and qualify B2B leads and draft outreach.",
+  "triggers": [
+    "find leads",
+    "lead generation",
+    "b2b prospects"
+  ],
+  "inputs": [
+    {
+      "name": "icp",
+      "type": "string",
+      "required": true,
+      "description": "ideal customer profile or segment"
+    },
+    {
+      "name": "region",
+      "type": "string",
+      "required": true,
+      "description": "target region"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "number of leads"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "market-research-analyst",
+    "sales-strategist"
+  ],
+  "skills": [
+    "chief-of-staff",
+    "cold-email",
+    "competitive-intel",
+    "prospecting",
+    "revenue-operations",
+    "sales-enablement"
+  ],
+  "steps": [
+    {
+      "id": "icp",
+      "name": "Refine ICP and criteria",
+      "agent": "sales-strategist",
+      "skills": [
+        "prospecting"
+      ],
+      "depends_on": [],
+      "action": "draft",
+      "outputs": [
+        "icp.md"
+      ]
+    },
+    {
+      "id": "research",
+      "name": "Research accounts (public sources)",
+      "agent": "market-research-analyst",
+      "skills": [
+        "prospecting",
+        "competitive-intel"
+      ],
+      "depends_on": [
+        "icp"
+      ],
+      "action": "research",
+      "outputs": [
+        "accounts.csv (business data only)"
+      ]
+    },
+    {
+      "id": "qualify",
+      "name": "Score and prioritise",
+      "agent": "sales-strategist",
+      "skills": [
+        "prospecting",
+        "revenue-operations"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "qualified-leads.md"
+      ]
+    },
+    {
+      "id": "outreach",
+      "name": "Outreach sequence drafts",
+      "agent": "sales-strategist",
+      "skills": [
+        "cold-email",
+        "sales-enablement"
+      ],
+      "depends_on": [
+        "qualify"
+      ],
+      "action": "draft",
+      "outputs": [
+        "sequence.md"
+      ]
+    },
+    {
+      "id": "compliance-review",
+      "name": "Privacy and anti-spam review of list and copy",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "outreach"
+      ],
+      "action": "review",
+      "outputs": [
+        "compliance-review.md"
+      ]
+    },
+    {
+      "id": "send",
+      "name": "Send outreach / load to CRM",
+      "agent": "sales-strategist",
+      "skills": [],
+      "depends_on": [
+        "compliance-review"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "send-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-send",
+      "before_step": "send",
+      "reason": "contacts third parties and writes to CRM",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "qualified-leads.md",
+    "sequence.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "each lead has public source URL",
+    "no personal data beyond business contact details",
+    "anti-spam requirements in sequence",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

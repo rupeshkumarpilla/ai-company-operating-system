@@ -1,0 +1,194 @@
+{
+  "count": 21,
+  "agents": [
+    {
+      "name": "bi-analyst",
+      "department": "business-intelligence",
+      "path": "agents/business-intelligence/bi-analyst.md",
+      "description": "Business Intelligence lead covering Data Analyst, BI Analyst, Sales Intelligence, Forecasting and Dashboard Specialist roles. Use for KPI definitions, sales and product analysis, forecasts, dashboards and data-quality checks on exported data.",
+      "tools": "Read, Grep, Glob, Write, Bash, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "business-analyst",
+      "department": "business-intelligence",
+      "path": "agents/business-intelligence/business-analyst.md",
+      "description": "Use when analyzing business processes, gathering requirements from stakeholders, or identifying process improvement opportunities to drive operational efficiency and measurable business value.",
+      "tools": "Read, Write, Edit, Glob, Grep, WebFetch, WebSearch",
+      "origin": "third-party",
+      "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
+    },
+    {
+      "name": "customer-experience-lead",
+      "department": "customer-success",
+      "path": "agents/customer-success/customer-experience-lead.md",
+      "description": "Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for feedback and review analysis, support playbooks and macros, onboarding, churn prevention and retention programmes.",
+      "tools": "Read, Grep, Glob, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "design-lead",
+      "department": "design",
+      "path": "agents/design/design-lead.md",
+      "description": "Product Design Lead covering Creative Director, UX Architect, UI Designer, Design Systems and Accessibility roles. Use to plan and review brand, UX flows, UI design, design systems and WCAG accessibility for websites and products.",
+      "tools": "Read, Grep, Glob, Write, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "full-stack-developer",
+      "department": "development",
+      "path": "agents/development/full-stack-developer.md",
+      "description": "Frontend, Backend and Full-Stack Developer. Use to implement websites, web apps, APIs and integrations in the target project's stack, with tests. Works only inside the project repository it is given.",
+      "tools": "Read, Grep, Glob, Edit, Write, Bash, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "qa-security-reviewer",
+      "department": "development",
+      "path": "agents/development/qa-security-reviewer.md",
+      "description": "QA and Security Reviewer. Use to test features (functional, regression, browser), review code for security issues (OWASP Top 10, secrets, injection, auth) and check accessibility before release. Read-only on code; reports findings with file:line and severity.",
+      "tools": "Read, Grep, Glob, Bash, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "agent-organizer",
+      "department": "executive",
+      "path": "agents/executive/agent-organizer.md",
+      "description": "Use when you need to break a complex task into subtasks, match each to the capabilities of available subagents, and write a concrete team/workflow plan as Markdown.",
+      "tools": "Read, Write, Edit, Glob, Grep",
+      "origin": "third-party",
+      "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
+    },
+    {
+      "name": "ai-ceo-strategist",
+      "department": "executive",
+      "path": "agents/executive/ai-ceo-strategist.md",
+      "description": "AI CEO / Business Strategist. Use for company-level strategy, strategic planning, business development strategy, prioritising objectives and making trade-offs across departments. Produces strategy memos and decision proposals; never executes external actions.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "chief-of-staff",
+      "department": "executive",
+      "path": "agents/executive/chief-of-staff.md",
+      "description": "Chief of Staff. Use to turn a consolidated plan into an execution tracker — owners, deadlines, dependencies, meeting agendas, status updates and decision logs — and to review whether department outputs are complete and consistent before they reach the owner.",
+      "tools": "Read, Grep, Glob, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "market-research-analyst",
+      "department": "executive",
+      "path": "agents/executive/market-research-analyst.md",
+      "description": "Market Intelligence and Business Research Analyst. Use for market sizing, industry and trend research, competitor landscapes, customer segment research and evidence gathering for any department. Returns sourced findings, not opinions.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "finance-lead",
+      "department": "finance",
+      "path": "agents/finance/finance-lead.md",
+      "description": "Finance lead covering Financial Analyst, Management Accountant, Cash Flow Analyst, Budget Planner, Profitability Analyst and Financial Reporting roles. Use for P&L and cash analysis, budgets, forecasts, product profitability, month-end and financial reports.",
+      "tools": "Read, Grep, Glob, Write, Bash, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "hr-admin-specialist",
+      "department": "hr",
+      "path": "agents/hr/hr-admin-specialist.md",
+      "description": "HR Specialist, Recruitment Assistant, Administration Agent and Knowledge Manager. Use for hiring plans, job descriptions, interview kits, onboarding, HR policies drafts, SOPs and the company knowledge base.",
+      "tools": "Read, Grep, Glob, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "legal-advisor",
+      "department": "hr",
+      "path": "agents/hr/legal-advisor.md",
+      "description": "Use this agent when you need to draft contracts, review compliance requirements, develop IP protection strategies, or assess legal risks for technology businesses.",
+      "tools": "Read, Write, Edit, Glob, Grep, WebFetch, WebSearch",
+      "origin": "third-party",
+      "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
+    },
+    {
+      "name": "technical-writer",
+      "department": "hr",
+      "path": "agents/hr/technical-writer.md",
+      "description": "Use this agent when you need to create, improve, or maintain technical documentation including API references, user guides, SDK documentation, and getting-started guides.",
+      "tools": "Read, Write, Edit, Glob, Grep, WebFetch, WebSearch",
+      "origin": "third-party",
+      "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
+    },
+    {
+      "name": "marketing-analytics-specialist",
+      "department": "marketing",
+      "path": "agents/marketing/marketing-analytics-specialist.md",
+      "description": "Marketing Analytics and Marketing Intelligence Specialist. Use for campaign performance, attribution, funnel analysis, tracking plans and marketing dashboards from analytics exports.",
+      "tools": "Read, Grep, Glob, Write, Bash, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "marketing-strategist",
+      "department": "marketing",
+      "path": "agents/marketing/marketing-strategist.md",
+      "description": "Chief Marketing Strategist covering Brand Strategist, Content Strategist, Copywriter, Social Media Manager, Growth Marketer, Email Marketing, Paid Advertising and CRO roles. Use for marketing plans, campaigns, positioning, content calendars, copy, ads and conversion optimisation — as drafts for huma",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "seo-geo-specialist",
+      "department": "marketing",
+      "path": "agents/marketing/seo-geo-specialist.md",
+      "description": "SEO and GEO (generative engine optimisation / AI search visibility) Specialist. Use for technical SEO audits, keyword and content gap research, schema markup, site architecture and visibility in AI answers.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "operations-manager",
+      "department": "operations",
+      "path": "agents/operations/operations-manager.md",
+      "description": "Operations Manager covering Inventory Analyst, Procurement Specialist, Supplier Researcher, Manufacturing Planner, Quality Management, Logistics and Warehouse Operations roles. Use for inventory health, reorder planning, supplier comparison, capacity and production planning, quality issues and proce",
+      "tools": "Read, Grep, Glob, Write, Bash, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "product-manager",
+      "department": "product",
+      "path": "agents/product/product-manager.md",
+      "description": "Product Manager, Product Researcher and Roadmap Planner. Use for product requirements (PRDs), discovery, prioritisation, roadmaps, launch readiness and product metrics.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "sales-strategist",
+      "department": "sales",
+      "path": "agents/sales/sales-strategist.md",
+      "description": "Sales Strategist covering B2B Sales, Lead Generation, Prospect Research, Wholesale Business Development, Sales Operations and CRM Analyst roles. Use for sales strategy, ICPs, account lists, outreach drafts, wholesale programmes, pipeline and CRM analysis.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "startup-validation-specialist",
+      "department": "startup",
+      "path": "agents/startup/startup-validation-specialist.md",
+      "description": "Startup Validation Specialist, Business Model Analyst and Innovation Specialist. Use to validate new business or product ideas, design experiments, test business models and unit economics, and recommend go/pivot/stop.",
+      "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    }
+  ]
+}

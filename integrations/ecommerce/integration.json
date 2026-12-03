@@ -1,0 +1,55 @@
+{
+  "id": "ecommerce",
+  "name": "Ecommerce",
+  "purpose": "Orders, products and customers from the online store.",
+  "capabilities": [
+    "read orders/products",
+    "sales exports",
+    "draft product copy"
+  ],
+  "permissions": {
+    "read": [
+      "orders (aggregated)",
+      "products"
+    ],
+    "write": [
+      "product/price updates (approval)"
+    ]
+  },
+  "authentication": "Store admin API token with read scopes (env)",
+  "dependencies": [
+    {
+      "name": "Shopify Admin API",
+      "url": "https://shopify.dev/docs/api/admin-graphql",
+      "type": "api",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "WooCommerce REST API",
+      "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/",
+      "type": "api",
+      "licence": "GPL (WooCommerce core)",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Create a custom app with read scopes only",
+    "Export orders to CSV for sales-performance-analysis"
+  ],
+  "security": [
+    "Price and product changes require approval",
+    "Customer PII stays in the store; analyse aggregates"
+  ],
+  "status": "documented",
+  "paid_requirements": "platform subscription",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "bi-analyst",
+    "marketing-strategist"
+  ],
+  "secrets_in_repo": false
+}

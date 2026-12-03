@@ -1,0 +1,93 @@
+{
+  "$comment": "Skills NOT redistributed here. Each entry says why and how to install it from the original source. status: licence-unclear | size | provenance-unverified | install-as-plugin.",
+  "skills": [
+    {
+      "name": "taste-skill (design-taste-frontend)",
+      "department": "design",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "path": "skills/taste-skill",
+      "pinned_commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "licence": "MIT",
+      "status": "size",
+      "reason": "39 MB of bundled assets; licence allows redistribution but install from upstream keeps this repo lean.",
+      "install": "git clone https://github.com/Leonxlnx/taste-skill /tmp/taste-skill && cp -R /tmp/taste-skill/skills/taste-skill <project>/.claude/skills/design-taste-frontend",
+      "preserved_selection": true,
+      "verified": "repository, licence and SKILL.md inspected 2026-12-03"
+    },
+    {
+      "name": "web-design-guidelines",
+      "department": "design",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "path": "skills/web-design-guidelines",
+      "licence": "unclear (README states MIT; no LICENSE file; SKILL.md has no license field)",
+      "status": "licence-unclear",
+      "reason": "Replaced by original wrapper skill 'web-interface-guidelines' that vendors the MIT-licensed guideline text from vercel-labs/web-interface-guidelines.",
+      "install": "npx skills add vercel-labs/agent-skills (upstream instructions; review first)",
+      "preserved_selection": true,
+      "verified": "inspected 2026-12-03"
+    },
+    {
+      "name": "awesome-design (awesome-design-md)",
+      "department": "design",
+      "repo": "https://github.com/VoltAgent/awesome-design-md",
+      "licence": "MIT",
+      "status": "size",
+      "reason": "Large reference library; wrapped by original 'design-reference-library' skill with clone-on-demand.",
+      "install": "git clone --depth 1 https://github.com/VoltAgent/awesome-design-md ~/.cache/awesome-design-md",
+      "preserved_selection": true,
+      "verified": "licence and README inspected 2026-12-03"
+    },
+    {
+      "name": "image-to-code",
+      "department": "design",
+      "repo": null,
+      "licence": "unknown",
+      "status": "provenance-unverified",
+      "reason": "The owner's local copy has no source URL, author or licence, and no matching public repository with a licence was found (several unrelated 0-star repos share the name). Not redistributed until the original source is identified.",
+      "install": "Keep using the existing local copy; provide its source URL to import it here.",
+      "preserved_selection": true,
+      "verified": "GitHub search 2026-12-03 found no authoritative source"
+    },
+    {
+      "name": "startup-skills (13 skills: validating-ideas, designing-business-models, modeling-finances, raising-capital, ...)",
+      "department": "startup",
+      "repo": "https://github.com/bwerneckm/startup-skills",
+      "path": ".claude/skills/*",
+      "licence": "unclear (README says MIT; no LICENSE file)",
+      "status": "licence-unclear",
+      "reason": "Await a LICENSE file from the author before vendoring.",
+      "install": "git clone https://github.com/bwerneckm/startup-skills && copy chosen folders from .claude/skills/ into <project>/.claude/skills/ after reviewing",
+      "verified": "13 SKILL.md files inspected 2026-12-03"
+    },
+    {
+      "name": "business-skills (69 skills)",
+      "department": "multiple",
+      "repo": "https://github.com/astDeniss/business-skills",
+      "licence": "unclear (README says MIT; no LICENSE file or copyright holder)",
+      "status": "licence-unclear",
+      "reason": "Low adoption (9 stars) and no formal licence; overlaps imported marketing skills.",
+      "install": "Review upstream; copy individual folders only after licence clarification.",
+      "verified": "inspected 2026-12-03"
+    },
+    {
+      "name": "superpowers",
+      "department": "development",
+      "repo": "https://github.com/obra/superpowers",
+      "licence": "MIT",
+      "status": "install-as-plugin",
+      "reason": "Maintained as a Claude Code plugin; installing upstream keeps updates.",
+      "install": "Follow upstream README (Claude Code plugin marketplace).",
+      "verified": "metadata inspected 2026-12-03"
+    },
+    {
+      "name": "alirezarezvani/claude-skills (remaining ~470 skills)",
+      "department": "multiple",
+      "repo": "https://github.com/alirezarezvani/claude-skills",
+      "licence": "MIT",
+      "status": "install-as-plugin",
+      "reason": "Only 32 business skills vendored; the rest (engineering, regulated-industry QMS, research) can be installed per plugin.",
+      "install": "/plugin marketplace add alirezarezvani/claude-skills  then  /plugin install <plugin>@claude-code-skills",
+      "verified": "VERIFIED.md and tree inspected 2026-12-03"
+    }
+  ]
+}

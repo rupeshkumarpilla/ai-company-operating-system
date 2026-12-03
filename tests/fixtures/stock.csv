@@ -1,0 +1,6 @@
+sku,on_hand,on_order,lead_time_days,avg_daily_demand,unit_cost,expiry_date
+SKU-A,40,0,14,6,6.0,
+SKU-B,900,0,21,2,14.0,
+SKU-C,120,50,10,4,6.9,2026-12-20
+SKU-D,200,0,30,5,10.0,
+SKU-E,75,0,7,0,3.0,

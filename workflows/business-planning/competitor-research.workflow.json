@@ -1,0 +1,125 @@
+{
+  "id": "competitor-research",
+  "name": "Competitor research",
+  "version": "1.0.0",
+  "category": "business-planning",
+  "description": "Competitive landscape with positioning gaps and recommended responses.",
+  "triggers": [
+    "competitor analysis",
+    "who are our competitors"
+  ],
+  "inputs": [
+    {
+      "name": "competitors",
+      "type": "array",
+      "required": false,
+      "description": "known competitors (optional)"
+    },
+    {
+      "name": "market",
+      "type": "string",
+      "required": true,
+      "description": "market/category"
+    }
+  ],
+  "agents": [
+    "ai-ceo-strategist",
+    "market-research-analyst",
+    "marketing-strategist",
+    "product-manager"
+  ],
+  "skills": [
+    "competitive-intel",
+    "competitive-teardown",
+    "competitors",
+    "decision-logger",
+    "product-marketing"
+  ],
+  "steps": [
+    {
+      "id": "landscape",
+      "name": "Identify and profile competitors",
+      "agent": "market-research-analyst",
+      "skills": [
+        "competitive-intel",
+        "competitors"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "landscape.md"
+      ]
+    },
+    {
+      "id": "teardown",
+      "name": "Product and pricing teardown",
+      "agent": "product-manager",
+      "skills": [
+        "competitive-teardown"
+      ],
+      "depends_on": [
+        "landscape"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "teardown.md"
+      ]
+    },
+    {
+      "id": "positioning",
+      "name": "Positioning gaps and messaging",
+      "agent": "marketing-strategist",
+      "skills": [
+        "product-marketing"
+      ],
+      "depends_on": [
+        "teardown"
+      ],
+      "action": "draft",
+      "outputs": [
+        "positioning.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Strategic implications",
+      "agent": "ai-ceo-strategist",
+      "skills": [
+        "competitive-intel",
+        "decision-logger"
+      ],
+      "depends_on": [
+        "positioning"
+      ],
+      "action": "review",
+      "outputs": [
+        "competitor-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "competitor-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "each competitor fact has a URL and access date",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

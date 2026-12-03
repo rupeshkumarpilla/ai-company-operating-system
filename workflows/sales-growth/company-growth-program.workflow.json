@@ -1,0 +1,235 @@
+{
+  "id": "company-growth-program",
+  "name": "Company growth programme",
+  "version": "1.0.0",
+  "category": "sales-growth",
+  "description": "Coordinate all departments toward a growth objective such as 'increase company sales'.",
+  "triggers": [
+    "increase sales",
+    "grow the company",
+    "growth plan"
+  ],
+  "inputs": [
+    {
+      "name": "objective",
+      "type": "string",
+      "required": true,
+      "description": "growth objective, e.g. +20% revenue in 6 months"
+    },
+    {
+      "name": "data_dir",
+      "type": "string",
+      "required": false,
+      "description": "folder with exports"
+    }
+  ],
+  "agents": [
+    "ai-ceo-strategist",
+    "bi-analyst",
+    "chief-of-staff",
+    "finance-lead",
+    "market-research-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "sales-strategist"
+  ],
+  "skills": [
+    "capacity-planner",
+    "chief-of-staff",
+    "commercial-forecaster",
+    "company-orchestrator",
+    "competitive-intel",
+    "competitors",
+    "customer-research",
+    "decision-logger",
+    "inventory-risk-analysis",
+    "marketing-plan",
+    "product-marketing",
+    "product-profitability-analysis",
+    "revenue-operations",
+    "sales-performance-analysis",
+    "wholesale-b2b-sales"
+  ],
+  "steps": [
+    {
+      "id": "baseline",
+      "name": "Sales baseline",
+      "agent": "bi-analyst",
+      "skills": [
+        "sales-performance-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "baseline.md"
+      ]
+    },
+    {
+      "id": "customers",
+      "name": "Customer research",
+      "agent": "market-research-analyst",
+      "skills": [
+        "customer-research"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "customers.md"
+      ]
+    },
+    {
+      "id": "competitors",
+      "name": "Competitor analysis",
+      "agent": "market-research-analyst",
+      "skills": [
+        "competitors",
+        "competitive-intel"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "competitors.md"
+      ]
+    },
+    {
+      "id": "positioning",
+      "name": "Product positioning",
+      "agent": "marketing-strategist",
+      "skills": [
+        "product-marketing"
+      ],
+      "depends_on": [
+        "customers",
+        "competitors"
+      ],
+      "action": "draft",
+      "outputs": [
+        "positioning.md"
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing strategy",
+      "agent": "marketing-strategist",
+      "skills": [
+        "marketing-plan"
+      ],
+      "depends_on": [
+        "positioning",
+        "baseline"
+      ],
+      "action": "draft",
+      "outputs": [
+        "marketing.md"
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales strategy (incl. wholesale)",
+      "agent": "sales-strategist",
+      "skills": [
+        "wholesale-b2b-sales",
+        "revenue-operations"
+      ],
+      "depends_on": [
+        "positioning",
+        "baseline"
+      ],
+      "action": "draft",
+      "outputs": [
+        "sales.md"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Financial analysis and budget",
+      "agent": "finance-lead",
+      "skills": [
+        "product-profitability-analysis",
+        "commercial-forecaster"
+      ],
+      "depends_on": [
+        "marketing",
+        "sales"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "finance.md"
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Supply capacity",
+      "agent": "operations-manager",
+      "skills": [
+        "capacity-planner",
+        "inventory-risk-analysis"
+      ],
+      "depends_on": [
+        "sales"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "ops.md"
+      ]
+    },
+    {
+      "id": "synthesis",
+      "name": "Resolve conflicts and consolidate",
+      "agent": "ai-ceo-strategist",
+      "skills": [
+        "company-orchestrator",
+        "decision-logger"
+      ],
+      "depends_on": [
+        "finance",
+        "ops"
+      ],
+      "action": "review",
+      "outputs": [
+        "growth-plan.md"
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "Completeness review",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "synthesis"
+      ],
+      "action": "review",
+      "outputs": [
+        "growth-plan-final.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "growth-plan-final.md (coordinated, evidence-based action plan)"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "every action has owner, metric, budget, date",
+    "finance confirms budget fits cash constraints",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

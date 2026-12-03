@@ -1,0 +1,224 @@
+{
+  "id": "product-launch",
+  "name": "Product launch",
+  "version": "1.0.0",
+  "category": "startup-launch",
+  "description": "Plan and prepare a product launch across product, marketing, sales and operations.",
+  "triggers": [
+    "launch a product",
+    "product launch plan"
+  ],
+  "inputs": [
+    {
+      "name": "product",
+      "type": "string",
+      "required": true,
+      "description": "product or SKU being launched"
+    },
+    {
+      "name": "launch_date",
+      "type": "string",
+      "required": true,
+      "description": "target date"
+    },
+    {
+      "name": "budget",
+      "type": "number",
+      "required": false,
+      "description": "launch budget"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "finance-lead",
+    "marketing-strategist",
+    "operations-manager",
+    "product-manager",
+    "sales-strategist"
+  ],
+  "skills": [
+    "ads",
+    "capacity-planner",
+    "chief-of-staff",
+    "copywriting",
+    "emails",
+    "inventory-risk-analysis",
+    "launch",
+    "pricing",
+    "product-manager-toolkit",
+    "product-marketing",
+    "product-profitability-analysis",
+    "roadmap-communicator",
+    "sales-enablement",
+    "social",
+    "wholesale-b2b-sales"
+  ],
+  "steps": [
+    {
+      "id": "readiness",
+      "name": "Launch readiness and PRD check",
+      "agent": "product-manager",
+      "skills": [
+        "product-manager-toolkit",
+        "roadmap-communicator"
+      ],
+      "depends_on": [],
+      "action": "review",
+      "outputs": [
+        "readiness.md"
+      ]
+    },
+    {
+      "id": "positioning",
+      "name": "Positioning and messaging",
+      "agent": "marketing-strategist",
+      "skills": [
+        "product-marketing",
+        "launch"
+      ],
+      "depends_on": [
+        "readiness"
+      ],
+      "action": "draft",
+      "outputs": [
+        "positioning.md"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "Inventory and supply readiness",
+      "agent": "operations-manager",
+      "skills": [
+        "inventory-risk-analysis",
+        "capacity-planner"
+      ],
+      "depends_on": [
+        "readiness"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "supply-readiness.md"
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing and margin check",
+      "agent": "finance-lead",
+      "skills": [
+        "product-profitability-analysis",
+        "pricing"
+      ],
+      "depends_on": [
+        "readiness"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "pricing.md"
+      ]
+    },
+    {
+      "id": "assets",
+      "name": "Launch content, emails and ads drafts",
+      "agent": "marketing-strategist",
+      "skills": [
+        "copywriting",
+        "emails",
+        "social",
+        "ads"
+      ],
+      "depends_on": [
+        "positioning",
+        "pricing"
+      ],
+      "action": "draft",
+      "outputs": [
+        "launch-assets.md"
+      ]
+    },
+    {
+      "id": "sales-kit",
+      "name": "Sales and wholesale kit",
+      "agent": "sales-strategist",
+      "skills": [
+        "sales-enablement",
+        "wholesale-b2b-sales"
+      ],
+      "depends_on": [
+        "positioning",
+        "pricing"
+      ],
+      "action": "draft",
+      "outputs": [
+        "sales-kit.md"
+      ]
+    },
+    {
+      "id": "go-live",
+      "name": "Publish, send and start ads",
+      "agent": "marketing-strategist",
+      "skills": [
+        "launch"
+      ],
+      "depends_on": [
+        "assets",
+        "sales-kit",
+        "stock"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "go-live-log.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Launch plan consolidation",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "assets",
+        "sales-kit",
+        "stock"
+      ],
+      "action": "review",
+      "outputs": [
+        "launch-plan.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-go-live",
+      "before_step": "go-live",
+      "reason": "publishes content, sends emails and spends ad budget",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "launch-plan.md",
+    "launch assets (drafts)"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "stock covers forecast launch demand + safety stock",
+    "launch price meets margin floor",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

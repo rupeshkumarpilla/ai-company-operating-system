@@ -1,0 +1,48 @@
+[
+  {
+    "item_code": "SKU-A",
+    "warehouse": "Stores - DEMO",
+    "actual_qty": 40,
+    "ordered_qty": 0,
+    "lead_time_days": 14,
+    "avg_daily_demand": 6,
+    "valuation_rate": 6.0
+  },
+  {
+    "item_code": "SKU-B",
+    "warehouse": "Stores - DEMO",
+    "actual_qty": 900,
+    "ordered_qty": 0,
+    "lead_time_days": 21,
+    "avg_daily_demand": 2,
+    "valuation_rate": 14.0
+  },
+  {
+    "item_code": "SKU-C",
+    "warehouse": "Stores - DEMO",
+    "actual_qty": 120,
+    "ordered_qty": 50,
+    "lead_time_days": 10,
+    "avg_daily_demand": 4,
+    "valuation_rate": 6.9,
+    "expiry_date": "2026-12-20"
+  },
+  {
+    "item_code": "SKU-D",
+    "warehouse": "Stores - DEMO",
+    "actual_qty": 200,
+    "ordered_qty": 0,
+    "lead_time_days": 30,
+    "avg_daily_demand": 5,
+    "valuation_rate": 10.0
+  },
+  {
+    "item_code": "SKU-E",
+    "warehouse": "Stores - DEMO",
+    "actual_qty": 75,
+    "ordered_qty": 0,
+    "lead_time_days": 7,
+    "avg_daily_demand": 0,
+    "valuation_rate": 3.0
+  }
+]

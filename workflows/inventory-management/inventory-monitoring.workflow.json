@@ -1,0 +1,162 @@
+{
+  "id": "inventory-monitoring",
+  "name": "Inventory monitoring",
+  "version": "1.0.0",
+  "category": "inventory-management",
+  "description": "Weekly stock health check with reorder and clearance proposals.",
+  "triggers": [
+    "inventory risks",
+    "stock check",
+    "what will run out"
+  ],
+  "inputs": [
+    {
+      "name": "stock_data",
+      "type": "string",
+      "required": true,
+      "description": "stock CSV or ERPNext bins JSON"
+    },
+    {
+      "name": "safety_days",
+      "type": "number",
+      "required": false,
+      "description": "safety stock days"
+    }
+  ],
+  "agents": [
+    "finance-lead",
+    "marketing-strategist",
+    "operations-manager"
+  ],
+  "skills": [
+    "financial-analyst",
+    "inventory-risk-analysis",
+    "pricing",
+    "procurement-optimizer",
+    "supplier-comparison",
+    "vendor-management"
+  ],
+  "steps": [
+    {
+      "id": "analyse",
+      "name": "Classify inventory risk",
+      "agent": "operations-manager",
+      "skills": [
+        "inventory-risk-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "inventory-risk.json"
+      ]
+    },
+    {
+      "id": "suppliers",
+      "name": "Check supplier MOQs and lead times",
+      "agent": "operations-manager",
+      "skills": [
+        "supplier-comparison",
+        "vendor-management"
+      ],
+      "depends_on": [
+        "analyse"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "supply-options.md"
+      ]
+    },
+    {
+      "id": "clearance",
+      "name": "Clearance ideas for overstock/expiry",
+      "agent": "marketing-strategist",
+      "skills": [
+        "pricing"
+      ],
+      "depends_on": [
+        "analyse"
+      ],
+      "action": "draft",
+      "outputs": [
+        "clearance.md"
+      ]
+    },
+    {
+      "id": "proposal",
+      "name": "Reorder and action proposal",
+      "agent": "operations-manager",
+      "skills": [
+        "procurement-optimizer"
+      ],
+      "depends_on": [
+        "suppliers",
+        "clearance"
+      ],
+      "action": "draft",
+      "outputs": [
+        "inventory-actions.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Finance and owner review of proposal",
+      "agent": "finance-lead",
+      "skills": [
+        "financial-analyst"
+      ],
+      "depends_on": [
+        "proposal"
+      ],
+      "action": "review",
+      "outputs": [
+        "proposal-review.md"
+      ]
+    },
+    {
+      "id": "create-po",
+      "name": "Create purchase orders in ERP",
+      "agent": "operations-manager",
+      "skills": [],
+      "depends_on": [
+        "review"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "po-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-create-po",
+      "before_step": "create-po",
+      "reason": "writes purchase orders to the ERP and commits money",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "inventory-actions.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "every at-risk SKU has an action",
+    "reorder quantities respect MOQ",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

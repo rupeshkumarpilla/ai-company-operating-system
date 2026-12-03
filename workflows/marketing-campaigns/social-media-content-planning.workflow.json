@@ -1,0 +1,135 @@
+{
+  "id": "social-media-content-planning",
+  "name": "Social media content planning",
+  "version": "1.0.0",
+  "category": "marketing-campaigns",
+  "description": "Monthly social content calendar with drafts per platform.",
+  "triggers": [
+    "social media plan",
+    "content calendar"
+  ],
+  "inputs": [
+    {
+      "name": "platforms",
+      "type": "array",
+      "required": true,
+      "description": "platforms"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "required": true,
+      "description": "month to plan"
+    },
+    {
+      "name": "themes",
+      "type": "array",
+      "required": false,
+      "description": "themes or launches"
+    }
+  ],
+  "agents": [
+    "marketing-strategist"
+  ],
+  "skills": [
+    "content-strategy",
+    "copy-editing",
+    "copywriting",
+    "social"
+  ],
+  "steps": [
+    {
+      "id": "pillars",
+      "name": "Content pillars and audience",
+      "agent": "marketing-strategist",
+      "skills": [
+        "content-strategy",
+        "social"
+      ],
+      "depends_on": [],
+      "action": "draft",
+      "outputs": [
+        "pillars.md"
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar and post drafts",
+      "agent": "marketing-strategist",
+      "skills": [
+        "social",
+        "copywriting"
+      ],
+      "depends_on": [
+        "pillars"
+      ],
+      "action": "draft",
+      "outputs": [
+        "calendar.md"
+      ]
+    },
+    {
+      "id": "edit",
+      "name": "Brand and copy edit",
+      "agent": "marketing-strategist",
+      "skills": [
+        "copy-editing"
+      ],
+      "depends_on": [
+        "calendar"
+      ],
+      "action": "review",
+      "outputs": [
+        "calendar-final.md"
+      ]
+    },
+    {
+      "id": "schedule",
+      "name": "Schedule or publish posts",
+      "agent": "marketing-strategist",
+      "skills": [
+        "social"
+      ],
+      "depends_on": [
+        "edit"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "publish-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-schedule",
+      "before_step": "schedule",
+      "reason": "publishes to public social accounts",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "calendar-final.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "claims in posts are substantiated",
+    "brand voice checklist passed",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

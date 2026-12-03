@@ -1,0 +1,44 @@
+{
+  "id": "analytics",
+  "name": "Website analytics (GA4)",
+  "purpose": "Traffic, conversion and campaign performance.",
+  "capabilities": [
+    "run reports",
+    "funnel and channel analysis"
+  ],
+  "permissions": {
+    "read": [
+      "GA4 property (Viewer)"
+    ],
+    "write": []
+  },
+  "authentication": "Google Cloud service account or OAuth with Viewer role on the property",
+  "dependencies": [
+    {
+      "name": "google-analytics-mcp",
+      "url": "https://github.com/googleanalytics/google-analytics-mcp",
+      "type": "mcp",
+      "licence": "Apache-2.0",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Enable Analytics Data API",
+    "Grant Viewer only",
+    "Configure the MCP server credentials via environment"
+  ],
+  "security": [
+    "Viewer role only",
+    "Aggregate data; no user-level exports"
+  ],
+  "status": "documented",
+  "paid_requirements": "none",
+  "risk": "medium",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "marketing-analytics-specialist",
+    "seo-geo-specialist"
+  ],
+  "secrets_in_repo": false
+}

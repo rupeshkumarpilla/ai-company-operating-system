@@ -1,0 +1,548 @@
+{
+  "$comment": "Each org-chart role is a mode of an agent, not a separate file (avoids dozens of empty agents). The orchestrator briefs the agent with the role name and listed skills.",
+  "departments": {
+    "executive": [
+      {
+        "role": "AI CEO / Business Strategist",
+        "agent": "ai-ceo-strategist",
+        "skills": [
+          "ceo-advisor",
+          "strategic-alignment"
+        ]
+      },
+      {
+        "role": "Chief of Staff",
+        "agent": "chief-of-staff",
+        "skills": [
+          "chief-of-staff",
+          "decision-logger"
+        ]
+      },
+      {
+        "role": "Market Intelligence Analyst",
+        "agent": "market-research-analyst",
+        "skills": [
+          "competitive-intel",
+          "competitors"
+        ]
+      },
+      {
+        "role": "Business Research Analyst",
+        "agent": "market-research-analyst",
+        "skills": [
+          "customer-research",
+          "competitive-teardown"
+        ]
+      },
+      {
+        "role": "Business Development Strategist",
+        "agent": "ai-ceo-strategist",
+        "skills": [
+          "channel-economics",
+          "wholesale-b2b-sales"
+        ]
+      },
+      {
+        "role": "Strategic Planning Agent",
+        "agent": "ai-ceo-strategist",
+        "skills": [
+          "strategic-alignment",
+          "scenario-war-room"
+        ]
+      }
+    ],
+    "startup-product": [
+      {
+        "role": "Startup Validation Specialist",
+        "agent": "startup-validation-specialist",
+        "skills": [
+          "startup-idea-validation"
+        ]
+      },
+      {
+        "role": "Business Model Analyst",
+        "agent": "startup-validation-specialist",
+        "skills": [
+          "business-model-analysis"
+        ]
+      },
+      {
+        "role": "Product Manager",
+        "agent": "product-manager",
+        "skills": [
+          "product-manager-toolkit"
+        ]
+      },
+      {
+        "role": "Product Researcher",
+        "agent": "product-manager",
+        "skills": [
+          "product-discovery",
+          "customer-feedback-analysis"
+        ]
+      },
+      {
+        "role": "Innovation Specialist",
+        "agent": "startup-validation-specialist",
+        "skills": [
+          "experiment-designer",
+          "product-discovery"
+        ]
+      },
+      {
+        "role": "Product Roadmap Planner",
+        "agent": "product-manager",
+        "skills": [
+          "roadmap-communicator",
+          "product-strategist"
+        ]
+      }
+    ],
+    "design-development": [
+      {
+        "role": "Creative Director",
+        "agent": "design-lead",
+        "skills": [
+          "design-reference-library",
+          "frontend-design"
+        ]
+      },
+      {
+        "role": "Product Design Lead",
+        "agent": "design-lead",
+        "skills": [
+          "ux-researcher-designer",
+          "ui-design-system"
+        ]
+      },
+      {
+        "role": "UX Architect",
+        "agent": "design-lead",
+        "skills": [
+          "ux-researcher-designer"
+        ]
+      },
+      {
+        "role": "UI Designer",
+        "agent": "design-lead",
+        "skills": [
+          "frontend-design",
+          "ui-design-system"
+        ]
+      },
+      {
+        "role": "Design Systems Engineer",
+        "agent": "design-lead",
+        "skills": [
+          "ui-design-system"
+        ]
+      },
+      {
+        "role": "Frontend Developer",
+        "agent": "full-stack-developer",
+        "skills": [
+          "frontend-design",
+          "web-interface-guidelines"
+        ]
+      },
+      {
+        "role": "Backend Developer",
+        "agent": "full-stack-developer",
+        "skills": [
+          "mcp-builder"
+        ]
+      },
+      {
+        "role": "Full-Stack Developer",
+        "agent": "full-stack-developer",
+        "skills": [
+          "frontend-design",
+          "webapp-testing"
+        ]
+      },
+      {
+        "role": "3D Technical Artist",
+        "agent": "design-lead",
+        "skills": [],
+        "note": "Gap: no redistributable 3D skill vetted. Uses the blender integration; the owner's local Blender skill/agent can be used. Planned for a later phase."
+      },
+      {
+        "role": "Accessibility Specialist",
+        "agent": "qa-security-reviewer",
+        "skills": [
+          "web-interface-guidelines"
+        ]
+      },
+      {
+        "role": "QA and Security Reviewer",
+        "agent": "qa-security-reviewer",
+        "skills": [
+          "webapp-testing"
+        ]
+      }
+    ],
+    "marketing": [
+      {
+        "role": "Chief Marketing Strategist",
+        "agent": "marketing-strategist",
+        "skills": [
+          "marketing-plan",
+          "product-marketing"
+        ]
+      },
+      {
+        "role": "Brand Strategist",
+        "agent": "marketing-strategist",
+        "skills": [
+          "product-marketing",
+          "copywriting"
+        ]
+      },
+      {
+        "role": "SEO and GEO Specialist",
+        "agent": "seo-geo-specialist",
+        "skills": [
+          "seo-audit",
+          "ai-seo"
+        ]
+      },
+      {
+        "role": "Content Strategist",
+        "agent": "marketing-strategist",
+        "skills": [
+          "content-strategy"
+        ]
+      },
+      {
+        "role": "Copywriter",
+        "agent": "marketing-strategist",
+        "skills": [
+          "copywriting",
+          "copy-editing"
+        ]
+      },
+      {
+        "role": "Social Media Manager",
+        "agent": "marketing-strategist",
+        "skills": [
+          "social"
+        ]
+      },
+      {
+        "role": "Growth Marketer",
+        "agent": "marketing-strategist",
+        "skills": [
+          "launch",
+          "cro",
+          "pricing"
+        ]
+      },
+      {
+        "role": "Paid Advertising Analyst",
+        "agent": "marketing-strategist",
+        "skills": [
+          "ads"
+        ]
+      },
+      {
+        "role": "Email Marketing Specialist",
+        "agent": "marketing-strategist",
+        "skills": [
+          "emails"
+        ]
+      },
+      {
+        "role": "CRO Specialist",
+        "agent": "marketing-strategist",
+        "skills": [
+          "cro"
+        ]
+      },
+      {
+        "role": "Marketing Analytics Specialist",
+        "agent": "marketing-analytics-specialist",
+        "skills": [
+          "analytics",
+          "campaign-analytics"
+        ]
+      }
+    ],
+    "sales": [
+      {
+        "role": "Sales Strategist",
+        "agent": "sales-strategist",
+        "skills": [
+          "revenue-operations",
+          "sales-enablement"
+        ]
+      },
+      {
+        "role": "B2B Sales Specialist",
+        "agent": "sales-strategist",
+        "skills": [
+          "deal-desk",
+          "rfp-responder"
+        ]
+      },
+      {
+        "role": "Lead Generation Specialist",
+        "agent": "sales-strategist",
+        "skills": [
+          "prospecting",
+          "cold-email"
+        ]
+      },
+      {
+        "role": "Prospect Researcher",
+        "agent": "market-research-analyst",
+        "skills": [
+          "prospecting"
+        ]
+      },
+      {
+        "role": "Sales Operations Specialist",
+        "agent": "sales-strategist",
+        "skills": [
+          "revenue-operations"
+        ]
+      },
+      {
+        "role": "CRM Analyst",
+        "agent": "bi-analyst",
+        "skills": [
+          "revenue-operations",
+          "sales-performance-analysis"
+        ]
+      },
+      {
+        "role": "Wholesale Business Development Specialist",
+        "agent": "sales-strategist",
+        "skills": [
+          "wholesale-b2b-sales",
+          "channel-economics"
+        ]
+      }
+    ],
+    "finance": [
+      {
+        "role": "Financial Analyst",
+        "agent": "finance-lead",
+        "skills": [
+          "financial-analyst"
+        ]
+      },
+      {
+        "role": "Management Accountant",
+        "agent": "finance-lead",
+        "skills": [
+          "month-end-close"
+        ]
+      },
+      {
+        "role": "Cash Flow Analyst",
+        "agent": "finance-lead",
+        "skills": [
+          "cfo-advisor",
+          "financial-analyst"
+        ]
+      },
+      {
+        "role": "Budget Planner",
+        "agent": "finance-lead",
+        "skills": [
+          "financial-analyst",
+          "commercial-forecaster"
+        ]
+      },
+      {
+        "role": "Profitability Analyst",
+        "agent": "finance-lead",
+        "skills": [
+          "product-profitability-analysis"
+        ]
+      },
+      {
+        "role": "Financial Reporting Specialist",
+        "agent": "finance-lead",
+        "skills": [
+          "financial-analyst",
+          "monthly-business-review"
+        ]
+      }
+    ],
+    "operations-supply-chain": [
+      {
+        "role": "Operations Manager",
+        "agent": "operations-manager",
+        "skills": [
+          "coo-advisor",
+          "process-mapper"
+        ]
+      },
+      {
+        "role": "Inventory Analyst",
+        "agent": "operations-manager",
+        "skills": [
+          "inventory-risk-analysis"
+        ]
+      },
+      {
+        "role": "Procurement Specialist",
+        "agent": "operations-manager",
+        "skills": [
+          "procurement-optimizer"
+        ]
+      },
+      {
+        "role": "Supplier Researcher",
+        "agent": "market-research-analyst",
+        "skills": [
+          "supplier-comparison"
+        ]
+      },
+      {
+        "role": "Manufacturing Planner",
+        "agent": "operations-manager",
+        "skills": [
+          "capacity-planner"
+        ]
+      },
+      {
+        "role": "Quality Management Specialist",
+        "agent": "operations-manager",
+        "skills": [
+          "quality-management"
+        ]
+      },
+      {
+        "role": "Logistics Analyst",
+        "agent": "operations-manager",
+        "skills": [
+          "vendor-management",
+          "process-mapper"
+        ]
+      },
+      {
+        "role": "Warehouse Operations Specialist",
+        "agent": "operations-manager",
+        "skills": [
+          "inventory-risk-analysis",
+          "process-mapper"
+        ]
+      }
+    ],
+    "customer-experience": [
+      {
+        "role": "Customer Support Specialist",
+        "agent": "customer-experience-lead",
+        "skills": [
+          "customer-success-manager"
+        ]
+      },
+      {
+        "role": "Customer Success Manager",
+        "agent": "customer-experience-lead",
+        "skills": [
+          "customer-success-manager"
+        ]
+      },
+      {
+        "role": "Customer Feedback Analyst",
+        "agent": "customer-experience-lead",
+        "skills": [
+          "customer-feedback-analysis"
+        ]
+      },
+      {
+        "role": "Customer Retention Specialist",
+        "agent": "customer-experience-lead",
+        "skills": [
+          "churn-prevention"
+        ]
+      }
+    ],
+    "business-intelligence": [
+      {
+        "role": "Data Analyst",
+        "agent": "bi-analyst",
+        "skills": [
+          "sales-performance-analysis",
+          "xlsx"
+        ]
+      },
+      {
+        "role": "BI Analyst",
+        "agent": "bi-analyst",
+        "skills": [
+          "product-analytics"
+        ]
+      },
+      {
+        "role": "Sales Intelligence Analyst",
+        "agent": "bi-analyst",
+        "skills": [
+          "sales-performance-analysis"
+        ]
+      },
+      {
+        "role": "Marketing Intelligence Analyst",
+        "agent": "marketing-analytics-specialist",
+        "skills": [
+          "campaign-analytics"
+        ]
+      },
+      {
+        "role": "Forecasting Specialist",
+        "agent": "bi-analyst",
+        "skills": [
+          "commercial-forecaster"
+        ]
+      },
+      {
+        "role": "Dashboard Specialist",
+        "agent": "bi-analyst",
+        "skills": [
+          "product-analytics",
+          "xlsx"
+        ]
+      }
+    ],
+    "hr-administration": [
+      {
+        "role": "HR Specialist",
+        "agent": "hr-admin-specialist",
+        "skills": [
+          "chro-advisor"
+        ]
+      },
+      {
+        "role": "Recruitment Assistant",
+        "agent": "hr-admin-specialist",
+        "skills": [
+          "recruitment-assistant"
+        ]
+      },
+      {
+        "role": "Documentation Specialist",
+        "agent": "technical-writer",
+        "skills": [
+          "docx"
+        ]
+      },
+      {
+        "role": "Administration Agent",
+        "agent": "hr-admin-specialist",
+        "skills": [
+          "knowledge-ops"
+        ]
+      },
+      {
+        "role": "Knowledge Manager",
+        "agent": "hr-admin-specialist",
+        "skills": [
+          "knowledge-ops"
+        ]
+      }
+    ]
+  }
+}

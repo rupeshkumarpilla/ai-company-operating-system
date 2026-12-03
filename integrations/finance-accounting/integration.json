@@ -1,0 +1,62 @@
+{
+  "id": "finance-accounting",
+  "name": "Finance and accounting",
+  "purpose": "Read P&L, balance sheet, cash and AR/AP for analysis.",
+  "capabilities": [
+    "read reports",
+    "month-end checklists",
+    "variance analysis"
+  ],
+  "permissions": {
+    "read": [
+      "reports",
+      "trial balance"
+    ],
+    "write": [
+      "none by default \u2014 no journal posting, no payments"
+    ]
+  },
+  "authentication": "Read-only accountant/report role in ERPNext Accounts, Xero or QuickBooks",
+  "dependencies": [
+    {
+      "name": "ERPNext Accounts",
+      "url": "https://docs.frappe.io/erpnext",
+      "type": "api",
+      "licence": "GPL-3.0",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "Xero API",
+      "url": "https://developer.xero.com",
+      "type": "api",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "QuickBooks Online API",
+      "url": "https://developer.intuit.com",
+      "type": "api",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Grant report/read-only role",
+    "Prefer exported reports for first runs"
+  ],
+  "security": [
+    "No payment, posting or filing capability is provided by this repository",
+    "Financial outputs need qualified review"
+  ],
+  "status": "documented",
+  "paid_requirements": "accounting platform subscription",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "finance-lead"
+  ],
+  "secrets_in_repo": false
+}

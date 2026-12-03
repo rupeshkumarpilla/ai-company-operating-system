@@ -1,0 +1,44 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "purpose": "Read designs and tokens; create design drafts.",
+  "capabilities": [
+    "read frames and variables",
+    "design-to-code",
+    "code-to-design drafts"
+  ],
+  "permissions": {
+    "read": [
+      "files shared with the account"
+    ],
+    "write": [
+      "create/edit files (approval)"
+    ]
+  },
+  "authentication": "Figma account via official remote MCP server (OAuth)",
+  "dependencies": [
+    {
+      "name": "Figma MCP server",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "type": "mcp",
+      "licence": "no licence file detected (docs repo)",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Follow figma/mcp-server-guide to connect the remote server to Claude Code"
+  ],
+  "security": [
+    "Least-privilege file sharing",
+    "Edits to shared team files need approval"
+  ],
+  "status": "documented",
+  "paid_requirements": "Figma plan limits may apply to some features",
+  "risk": "medium",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "design-lead"
+  ],
+  "secrets_in_repo": false
+}

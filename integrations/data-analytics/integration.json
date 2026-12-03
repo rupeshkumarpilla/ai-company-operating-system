@@ -1,0 +1,48 @@
+{
+  "id": "data-analytics",
+  "name": "Local data analytics",
+  "purpose": "Analyse exported CSV/JSON with the bundled stdlib scripts.",
+  "capabilities": [
+    "sales performance",
+    "profitability",
+    "inventory risk",
+    "supplier scoring"
+  ],
+  "permissions": {
+    "read": [
+      "local export files"
+    ],
+    "write": [
+      "local output files"
+    ]
+  },
+  "authentication": "none",
+  "dependencies": [
+    {
+      "name": "Python 3 standard library",
+      "url": "https://docs.python.org/3/",
+      "type": "runtime",
+      "licence": "PSF",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Export data to CSV/JSON",
+    "Run the skill scripts; see tests/e2e for examples"
+  ],
+  "security": [
+    "Keep real exports in git-ignored folders",
+    "Remove personal data before analysis"
+  ],
+  "status": "tested (tests/e2e run the scripts on synthetic data)",
+  "paid_requirements": "none",
+  "risk": "low",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "bi-analyst",
+    "finance-lead",
+    "operations-manager"
+  ],
+  "secrets_in_repo": false
+}

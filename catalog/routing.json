@@ -1,0 +1,271 @@
+{
+  "$comment": "Objective → workflow routing used by scripts/orchestrate.py and the company-orchestrator skill.",
+  "routes": [
+    {
+      "workflow": "business-plan-generation",
+      "category": "business-planning",
+      "triggers": [
+        "business plan",
+        "write a plan for investors"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "finance-lead",
+        "market-research-analyst",
+        "marketing-strategist",
+        "operations-manager",
+        "sales-strategist",
+        "startup-validation-specialist"
+      ],
+      "path": "workflows/business-planning/business-plan-generation.workflow.json"
+    },
+    {
+      "workflow": "competitor-research",
+      "category": "business-planning",
+      "triggers": [
+        "competitor analysis",
+        "who are our competitors"
+      ],
+      "departments_agents": [
+        "ai-ceo-strategist",
+        "market-research-analyst",
+        "marketing-strategist",
+        "product-manager"
+      ],
+      "path": "workflows/business-planning/competitor-research.workflow.json"
+    },
+    {
+      "workflow": "monthly-business-review",
+      "category": "business-reporting",
+      "triggers": [
+        "monthly review",
+        "management report",
+        "how did we do this month"
+      ],
+      "departments_agents": [
+        "ai-ceo-strategist",
+        "bi-analyst",
+        "chief-of-staff",
+        "customer-experience-lead",
+        "finance-lead",
+        "marketing-analytics-specialist",
+        "operations-manager"
+      ],
+      "path": "workflows/business-reporting/monthly-business-review.workflow.json"
+    },
+    {
+      "workflow": "financial-reporting",
+      "category": "financial-analysis",
+      "triggers": [
+        "financial report",
+        "month end",
+        "p&l report"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "finance-lead"
+      ],
+      "path": "workflows/financial-analysis/financial-reporting.workflow.json"
+    },
+    {
+      "workflow": "product-profitability-analysis",
+      "category": "financial-analysis",
+      "triggers": [
+        "which products make money",
+        "product profitability",
+        "margin analysis"
+      ],
+      "departments_agents": [
+        "finance-lead",
+        "marketing-strategist",
+        "operations-manager"
+      ],
+      "path": "workflows/financial-analysis/product-profitability-analysis.workflow.json"
+    },
+    {
+      "workflow": "inventory-monitoring",
+      "category": "inventory-management",
+      "triggers": [
+        "inventory risks",
+        "stock check",
+        "what will run out"
+      ],
+      "departments_agents": [
+        "finance-lead",
+        "marketing-strategist",
+        "operations-manager"
+      ],
+      "path": "workflows/inventory-management/inventory-monitoring.workflow.json"
+    },
+    {
+      "workflow": "supplier-comparison",
+      "category": "inventory-management",
+      "triggers": [
+        "compare suppliers",
+        "find a supplier"
+      ],
+      "departments_agents": [
+        "market-research-analyst",
+        "operations-manager"
+      ],
+      "path": "workflows/inventory-management/supplier-comparison.workflow.json"
+    },
+    {
+      "workflow": "marketing-campaign-planning",
+      "category": "marketing-campaigns",
+      "triggers": [
+        "marketing campaign",
+        "campaign plan"
+      ],
+      "departments_agents": [
+        "finance-lead",
+        "marketing-analytics-specialist",
+        "marketing-strategist"
+      ],
+      "path": "workflows/marketing-campaigns/marketing-campaign-planning.workflow.json"
+    },
+    {
+      "workflow": "social-media-content-planning",
+      "category": "marketing-campaigns",
+      "triggers": [
+        "social media plan",
+        "content calendar"
+      ],
+      "departments_agents": [
+        "marketing-strategist"
+      ],
+      "path": "workflows/marketing-campaigns/social-media-content-planning.workflow.json"
+    },
+    {
+      "workflow": "customer-feedback-analysis",
+      "category": "product-development",
+      "triggers": [
+        "customer feedback",
+        "reviews analysis",
+        "what are customers saying"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "customer-experience-lead",
+        "operations-manager",
+        "product-manager"
+      ],
+      "path": "workflows/product-development/customer-feedback-analysis.workflow.json"
+    },
+    {
+      "workflow": "company-growth-program",
+      "category": "sales-growth",
+      "triggers": [
+        "increase sales",
+        "grow the company",
+        "growth plan"
+      ],
+      "departments_agents": [
+        "ai-ceo-strategist",
+        "bi-analyst",
+        "chief-of-staff",
+        "finance-lead",
+        "market-research-analyst",
+        "marketing-strategist",
+        "operations-manager",
+        "sales-strategist"
+      ],
+      "path": "workflows/sales-growth/company-growth-program.workflow.json"
+    },
+    {
+      "workflow": "lead-generation",
+      "category": "sales-growth",
+      "triggers": [
+        "find leads",
+        "lead generation",
+        "b2b prospects"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "market-research-analyst",
+        "sales-strategist"
+      ],
+      "path": "workflows/sales-growth/lead-generation.workflow.json"
+    },
+    {
+      "workflow": "sales-performance-analysis",
+      "category": "sales-growth",
+      "triggers": [
+        "how are sales",
+        "sales performance",
+        "why did sales drop"
+      ],
+      "departments_agents": [
+        "bi-analyst",
+        "chief-of-staff",
+        "sales-strategist"
+      ],
+      "path": "workflows/sales-growth/sales-performance-analysis.workflow.json"
+    },
+    {
+      "workflow": "wholesale-sales",
+      "category": "sales-growth",
+      "triggers": [
+        "wholesale",
+        "sell to retailers",
+        "distributors"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "finance-lead",
+        "market-research-analyst",
+        "operations-manager",
+        "sales-strategist"
+      ],
+      "path": "workflows/sales-growth/wholesale-sales.workflow.json"
+    },
+    {
+      "workflow": "product-launch",
+      "category": "startup-launch",
+      "triggers": [
+        "launch a product",
+        "product launch plan"
+      ],
+      "departments_agents": [
+        "chief-of-staff",
+        "finance-lead",
+        "marketing-strategist",
+        "operations-manager",
+        "product-manager",
+        "sales-strategist"
+      ],
+      "path": "workflows/startup-launch/product-launch.workflow.json"
+    },
+    {
+      "workflow": "startup-idea-validation",
+      "category": "startup-launch",
+      "triggers": [
+        "validate idea",
+        "is this a good business idea",
+        "new venture"
+      ],
+      "departments_agents": [
+        "ai-ceo-strategist",
+        "market-research-analyst",
+        "marketing-strategist",
+        "startup-validation-specialist"
+      ],
+      "path": "workflows/startup-launch/startup-idea-validation.workflow.json"
+    },
+    {
+      "workflow": "website-creation",
+      "category": "website-development",
+      "triggers": [
+        "build a website",
+        "landing page"
+      ],
+      "departments_agents": [
+        "design-lead",
+        "full-stack-developer",
+        "qa-security-reviewer",
+        "seo-geo-specialist"
+      ],
+      "path": "workflows/website-development/website-creation.workflow.json"
+    }
+  ]
+}

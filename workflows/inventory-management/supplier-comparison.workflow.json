@@ -1,0 +1,145 @@
+{
+  "id": "supplier-comparison",
+  "name": "Supplier comparison",
+  "version": "1.0.0",
+  "category": "inventory-management",
+  "description": "Shortlist and rank suppliers.",
+  "triggers": [
+    "compare suppliers",
+    "find a supplier"
+  ],
+  "inputs": [
+    {
+      "name": "requirement",
+      "type": "string",
+      "required": true,
+      "description": "material/product spec"
+    },
+    {
+      "name": "suppliers_csv",
+      "type": "string",
+      "required": false,
+      "description": "quotes CSV"
+    },
+    {
+      "name": "weights",
+      "type": "object",
+      "required": false,
+      "description": "scoring weights"
+    }
+  ],
+  "agents": [
+    "market-research-analyst",
+    "operations-manager"
+  ],
+  "skills": [
+    "procurement-optimizer",
+    "supplier-comparison",
+    "vendor-management"
+  ],
+  "steps": [
+    {
+      "id": "research",
+      "name": "Find suppliers (public sources)",
+      "agent": "market-research-analyst",
+      "skills": [
+        "supplier-comparison"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "supplier-longlist.md"
+      ]
+    },
+    {
+      "id": "score",
+      "name": "Score quotes",
+      "agent": "operations-manager",
+      "skills": [
+        "supplier-comparison"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "supplier-scores.json"
+      ]
+    },
+    {
+      "id": "risk",
+      "name": "Risk and contract review",
+      "agent": "operations-manager",
+      "skills": [
+        "vendor-management"
+      ],
+      "depends_on": [
+        "score"
+      ],
+      "action": "review",
+      "outputs": [
+        "supplier-risk.md"
+      ]
+    },
+    {
+      "id": "rfq",
+      "name": "RFQ draft",
+      "agent": "operations-manager",
+      "skills": [
+        "procurement-optimizer"
+      ],
+      "depends_on": [
+        "risk"
+      ],
+      "action": "draft",
+      "outputs": [
+        "rfq.md"
+      ]
+    },
+    {
+      "id": "send-rfq",
+      "name": "Send RFQ to suppliers",
+      "agent": "operations-manager",
+      "skills": [],
+      "depends_on": [
+        "rfq"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "rfq-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-send-rfq",
+      "before_step": "send-rfq",
+      "reason": "contacts suppliers on the company's behalf",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "supplier-recommendation.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "quotes normalised to same unit, currency and incoterms",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

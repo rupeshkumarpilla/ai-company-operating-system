@@ -1,0 +1,131 @@
+{
+  "id": "product-profitability-analysis",
+  "name": "Product profitability analysis",
+  "version": "1.0.0",
+  "category": "financial-analysis",
+  "description": "SKU contribution margins and actions.",
+  "triggers": [
+    "which products make money",
+    "product profitability",
+    "margin analysis"
+  ],
+  "inputs": [
+    {
+      "name": "sales_csv",
+      "type": "string",
+      "required": true,
+      "description": "sales lines"
+    },
+    {
+      "name": "costs_csv",
+      "type": "string",
+      "required": true,
+      "description": "unit costs"
+    },
+    {
+      "name": "margin_floor",
+      "type": "number",
+      "required": false,
+      "description": "minimum margin %"
+    }
+  ],
+  "agents": [
+    "finance-lead",
+    "marketing-strategist",
+    "operations-manager"
+  ],
+  "skills": [
+    "cfo-advisor",
+    "pricing",
+    "procurement-optimizer",
+    "product-profitability-analysis",
+    "supplier-comparison"
+  ],
+  "steps": [
+    {
+      "id": "compute",
+      "name": "Compute SKU margins",
+      "agent": "finance-lead",
+      "skills": [
+        "product-profitability-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "profitability.json"
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing options for weak SKUs",
+      "agent": "marketing-strategist",
+      "skills": [
+        "pricing"
+      ],
+      "depends_on": [
+        "compute"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "pricing-options.md"
+      ]
+    },
+    {
+      "id": "cost",
+      "name": "Cost reduction options",
+      "agent": "operations-manager",
+      "skills": [
+        "procurement-optimizer",
+        "supplier-comparison"
+      ],
+      "depends_on": [
+        "compute"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "cost-options.md"
+      ]
+    },
+    {
+      "id": "recommend",
+      "name": "Recommendations",
+      "agent": "finance-lead",
+      "skills": [
+        "cfo-advisor"
+      ],
+      "depends_on": [
+        "pricing",
+        "cost"
+      ],
+      "action": "review",
+      "outputs": [
+        "profitability-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "profitability-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "missing cost SKUs listed, not assumed zero",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

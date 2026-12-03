@@ -1,0 +1,1173 @@
+{
+  "count": 79,
+  "skills": [
+    {
+      "name": "campaign-analytics",
+      "department": "business-intelligence",
+      "path": "skills/business-intelligence/campaign-analytics",
+      "description": "Analyze campaign performance on the user's numbers: ROAS, CPA, ROI, multi-touch attribution and funnel drop-off. Use whenever the user asks which channel or ad is working, where spend is wasted, why conversions dropped, or shares campaign results to review.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "marketing-skill/skills/campaign-analytics",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "product-analytics",
+      "department": "business-intelligence",
+      "path": "skills/business-intelligence/product-analytics",
+      "description": "Use when defining product KPIs, building metric dashboards, running cohort or retention analysis, or interpreting feature adoption trends across product stages.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/product-analytics",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "sales-performance-analysis",
+      "department": "business-intelligence",
+      "path": "skills/business-intelligence/sales-performance-analysis",
+      "description": "Analyse sales performance from transaction exports (ERPNext, Shopify, CSV) — revenue trend, month-on-month growth, channel/region mix, top and bottom SKUs, customer concentration — and turn it into findings and actions. Use when asked how sales are doing, why sales dropped or grew, or for a sales pe",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": true
+    },
+    {
+      "name": "churn-prevention",
+      "department": "customer-success",
+      "path": "skills/customer-success/churn-prevention",
+      "description": "When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, save offers, dunning and failed-payment recovery. For win-back emails, see emails. For in-app upgrade screens, see paywalls.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/churn-prevention",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "customer-feedback-analysis",
+      "department": "customer-success",
+      "path": "skills/customer-success/customer-feedback-analysis",
+      "description": "Turn customer feedback — reviews, support tickets, surveys, NPS comments, returns reasons — into themed, quantified insights with representative quotes and prioritised product, service and marketing actions. Use for review analysis, voice-of-customer, NPS/CSAT analysis, complaint trends or \"what are",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "customer-success-manager",
+      "department": "customer-success",
+      "path": "skills/customer-success/customer-success-manager",
+      "description": "Use when reviewing customer accounts for health, churn risk or expansion. Scores health with health_score_calculator.py, churn with churn_risk_analyzer.py and upsell with expansion_opportunity_scorer.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-growth/skills/customer-success-manager",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "design-reference-library",
+      "department": "design",
+      "path": "skills/design/design-reference-library",
+      "description": "Use real-world design-system analyses (VoltAgent/awesome-design-md DESIGN.md collection, MIT) as reference when choosing a visual direction, comparing how strong brands solve layout, typography, colour or component problems, or writing a project's own DESIGN.md. Not for copying a brand.",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "frontend-design",
+      "department": "design",
+      "path": "skills/design/frontend-design",
+      "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/frontend-design",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "ui-design-system",
+      "department": "design",
+      "path": "skills/design/ui-design-system",
+      "description": "Use when building a design system: tokens, component docs, responsive scales or developer handoff. Generates tokens with design_token_generator.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/ui-design-system",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "ux-researcher-designer",
+      "department": "design",
+      "path": "skills/design/ux-researcher-designer",
+      "description": "UX research: personas, journey maps, usability test plans, synthesis. Use whenever the user asks who their users are or why they struggle.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/ux-researcher-designer",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "web-interface-guidelines",
+      "department": "design",
+      "path": "skills/design/web-interface-guidelines",
+      "description": "Review UI code or a running page against the Vercel Web Interface Guidelines (accessibility, forms, focus, animation, typography, performance, navigation, content) and report concrete file:line issues. Use when asked to review UI, audit a page, check UX best practices or accessibility of web interfa",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "mcp-builder",
+      "department": "development",
+      "path": "skills/development/mcp-builder",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/mcp-builder",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "webapp-testing",
+      "department": "development",
+      "path": "skills/development/webapp-testing",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/webapp-testing",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "ceo-advisor",
+      "department": "executive",
+      "path": "skills/executive/ceo-advisor",
+      "description": "Advice for a CEO or founder on running the company: board and investor trouble, raise or cut, strategy bets, org and culture. Load whenever the user speaks as CEO or founder about a company-level decision.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/ceo-advisor",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "chief-of-staff",
+      "department": "executive",
+      "path": "skills/executive/chief-of-staff",
+      "description": "Use when a founder question needs routing to the right C-suite advisor, or a cross-functional decision needs a board meeting convened. Loads company context, synthesizes the answers and tracks decisions.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/chief-of-staff",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "company-orchestrator",
+      "department": "executive",
+      "path": "skills/executive/company-orchestrator",
+      "description": "Coordinate the AI Company OS across departments for a business objective (e.g. \"increase company sales\", \"launch product X\", \"prepare the monthly review\"). Use when a request spans more than one department, names a business outcome rather than a single task, or asks for \"the company\", \"the team\" or ",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "competitive-intel",
+      "department": "executive",
+      "path": "skills/executive/competitive-intel",
+      "description": "Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracking system that feeds positioning, sales and roadmap.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/competitive-intel",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "decision-logger",
+      "department": "executive",
+      "path": "skills/executive/decision-logger",
+      "description": "Use when logging a decision after a board meeting, reviewing past decisions or checking overdue actions. Keeps raw transcripts and approved decisions separately with decision_tracker.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/decision-logger",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "monthly-business-review",
+      "department": "executive",
+      "path": "skills/executive/monthly-business-review",
+      "description": "Prepare a monthly business review / management report that consolidates sales, marketing, finance, operations, customer and quality results against targets, with variances explained and decisions requested. Use for monthly or quarterly reviews, board or owner updates, management reports or \"how did ",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "scenario-war-room",
+      "department": "executive",
+      "path": "skills/executive/scenario-war-room",
+      "description": "Use for compound what-if questions ('what if X and Y both happen?') with major downside across functions. Models cascading scenarios with scenario_modeler.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/scenario-war-room",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "strategic-alignment",
+      "department": "executive",
+      "path": "skills/executive/strategic-alignment",
+      "description": "Use when teams pull in different directions, OKRs don't connect or departments optimize locally. Maps the strategy cascade and finds orphan goals and silos with alignment_checker.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/strategic-alignment",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "cfo-advisor",
+      "department": "finance",
+      "path": "skills/finance/cfo-advisor",
+      "description": "Startup finance: runway and burn, unit economics (LTV, CAC, payback), fundraising and dilution. Load whenever the user asks how long the cash lasts, if burn is too high, or shares cash, ARR or CAC numbers.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/cfo-advisor",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "commercial-forecaster",
+      "department": "finance",
+      "path": "skills/finance/commercial-forecaster",
+      "description": "Use when building a bookings, ARR, pipeline or NRR forecast, or a commit, best-case and pipeline board number. Forecasts with bookings_forecaster.py, projects cohorts with cohort_arr_projector.py and scores stage confidence with funnel_confidence_scorer.py, showing every conversion assumption.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "commercial/skills/commercial-forecaster",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "financial-analyst",
+      "department": "finance",
+      "path": "skills/finance/financial-analyst",
+      "description": "Analyze financial statements, value a company with a DCF, explain budget variance, build rolling forecasts. Use whenever the user asks what a business is worth or why spend missed budget.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "finance/skills/financial-analyst",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "month-end-close",
+      "department": "finance",
+      "path": "skills/finance/month-end-close",
+      "description": "Use when running, planning or speeding up a month-end (or quarter-end) close — building or reviewing the close checklist and calendar, reconciling a bank statement or sub-ledger to the general ledger, writing or reviewing flux (variance) explanations, or finding why the close takes too many days. Or",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "finance/skills/month-end-close",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "product-profitability-analysis",
+      "department": "finance",
+      "path": "skills/finance/product-profitability-analysis",
+      "description": "Calculate per-product (SKU) contribution margin from sales and unit-cost data, flag products below a margin floor, and recommend price, cost, mix or discontinuation actions. Use when asked which products make money, for SKU/product profitability, margin analysis, or before pricing and discount decis",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": true
+    },
+    {
+      "name": "chro-advisor",
+      "department": "hr",
+      "path": "skills/hr/chro-advisor",
+      "description": "People strategy: hiring plans, comp bands, org structure, performance, retention. Use whenever the user asks who to hire, what to pay, how to structure teams or why staff leave.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/chro-advisor",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "knowledge-ops",
+      "department": "hr",
+      "path": "skills/hr/knowledge-ops",
+      "description": "Use when writing, checking or cleaning up SOPs and runbooks. Generates them with sop_generator.py, checks 5W2H completeness and links with runbook_validator.py and ingests an existing knowledge base with kb_ingester.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-operations/skills/knowledge-ops",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "recruitment-assistant",
+      "department": "hr",
+      "path": "skills/hr/recruitment-assistant",
+      "description": "Support hiring — role scoping, job descriptions, structured interview plans and scorecards, fair screening criteria and onboarding checklists. Use when the user needs to hire, write a job post, design interviews or onboard a new employee.",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "ad-creative",
+      "department": "marketing",
+      "path": "skills/marketing/ad-creative",
+      "description": "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells li",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/ad-creative",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "ads",
+      "department": "marketing",
+      "path": "skills/marketing/ads",
+      "description": "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimat",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/ads",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "ai-seo",
+      "department": "marketing",
+      "path": "skills/marketing/ai-seo",
+      "description": "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-aud",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/ai-seo",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "analytics",
+      "department": "marketing",
+      "path": "skills/marketing/analytics",
+      "description": "When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs. Rate metrics divide matching closed windows, never full-period spend by partial-period results. For conve",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/analytics",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "competitor-profiling",
+      "department": "marketing",
+      "path": "skills/marketing/competitor-profiling",
+      "description": "When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusion about them is fair: positioning, pricing, features, reviews, SEO, observed facts kept apart from inference. For comparison pages, see competitors. For battle ca",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/competitor-profiling",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "competitors",
+      "department": "marketing",
+      "path": "skills/marketing/competitors",
+      "description": "When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a public page may say about a competitor: page formats, fair claims, and outdated pages. For researching competitors, see competitor-profiling. For internal battle",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/competitors",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "content-strategy",
+      "department": "marketing",
+      "path": "skills/marketing/content-strategy",
+      "description": "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, s",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/content-strategy",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "conversion-tracking",
+      "department": "marketing",
+      "path": "skills/marketing/conversion-tracking",
+      "description": "When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixels, CAPI, Enhanced Conversions, offline imports. Fire on confirmed success, not the submit click; verify a test conversion arrives",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/conversion-tracking",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "copy-editing",
+      "department": "marketing",
+      "path": "skills/marketing/copy-editing",
+      "description": "When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch. Every edit removes AI tells: 'it's not X, it's Y' reveals, 'no X, no Y, no Z' lists, and sentences that trail into extra comma clauses. A r",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/copy-editing",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "copywriting",
+      "department": "marketing",
+      "path": "skills/marketing/copywriting",
+      "description": "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/copywriting",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "cro",
+      "department": "marketing",
+      "path": "skills/marketing/cro",
+      "description": "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For ",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/cro",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "customer-research",
+      "department": "marketing",
+      "path": "skills/marketing/customer-research",
+      "description": "When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to conclude, and what to ask next: interviews, surveys, voice of customer, personas, JTBD, mining Reddit and reviews. For copy from research, see copywriting. For ",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/customer-research",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "emails",
+      "department": "marketing",
+      "path": "skills/marketing/emails",
+      "description": "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, s",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/emails",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "launch",
+      "department": "marketing",
+      "path": "skills/marketing/launch",
+      "description": "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see of",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/launch",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "marketing-plan",
+      "department": "marketing",
+      "path": "skills/marketing/marketing-plan",
+      "description": "When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or prioritize several initiatives with a fixed team and budget: channels, budget, team, goals across AARRR, market sizing. For positioning first, see product-mark",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/marketing-plan",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "pricing",
+      "department": "marketing",
+      "path": "skills/marketing/pricing",
+      "description": "When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, value metrics, per-seat vs usage, freemium and trials, willingness to pay, pricing pages. For in-app upgrade screens, see paywalls. For offers on services, cou",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/pricing",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "product-marketing",
+      "department": "marketing",
+      "path": "skills/marketing/product-marketing",
+      "description": "When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whether positioning or ICP is clear enough: product, ICP, positioning, competitors, customer language, brand voice. Use it before other marketing skills on a new pr",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/product-marketing",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "seo-audit",
+      "department": "marketing",
+      "path": "skills/marketing/seo-audit",
+      "description": "When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang, or redirects is right: technical SEO, indexing, Google updates, on-page and titles, Core Web Vitals, local SEO. Start here when someone just says their SEO is b",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/seo-audit",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "social",
+      "department": "marketing",
+      "path": "skills/marketing/social",
+      "description": "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X,",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/social",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "capacity-planner",
+      "department": "operations",
+      "path": "skills/operations/capacity-planner",
+      "description": "Size an ops or support team and plan headcount: Erlang C queue models, utilization risk, hiring order. Use whenever the user asks how many agents or staff they need, if the team is overloaded, or who to hire first.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-operations/skills/capacity-planner",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "coo-advisor",
+      "department": "operations",
+      "path": "skills/operations/coo-advisor",
+      "description": "Use for operations leadership: process design, OKR execution, operating cadence, bottlenecks or scaling playbooks. Tracks OKRs with okr_tracker.py and analyzes efficiency with ops_efficiency_analyzer.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "c-level-advisor/skills/coo-advisor",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "inventory-risk-analysis",
+      "department": "operations",
+      "path": "skills/operations/inventory-risk-analysis",
+      "description": "Identify inventory risks — stockouts, overstock, dead stock and expiry — from stock levels, demand and lead times (CSV or ERPNext stock data), and propose reorder quantities and clearance actions. Use for inventory monitoring, reorder planning, stock health checks or \"what will run out\".",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": true
+    },
+    {
+      "name": "process-mapper",
+      "department": "operations",
+      "path": "skills/operations/process-mapper",
+      "description": "Use when documenting an end-to-end business process (procurement, onboarding, handoffs) and finding where work waits. Maps it with process_documenter.py, measures stages with cycle_time_analyzer.py and finds bottlenecks with bottleneck_detector.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-operations/skills/process-mapper",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "procurement-optimizer",
+      "department": "operations",
+      "path": "skills/operations/procurement-optimizer",
+      "description": "Cut spend on software and suppliers: SaaS audit, category spend review, slow purchasing cycles, supplier consolidation. Use whenever the user asks which tools or vendors to cut, where money goes, or why buying takes so long.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-operations/skills/procurement-optimizer",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "quality-management",
+      "department": "operations",
+      "path": "skills/operations/quality-management",
+      "description": "Run practical quality management for a product business — specifications, inspection checklists, non-conformance reports (NCR), root-cause analysis, corrective and preventive actions (CAPA), supplier quality and complaint trending, aligned with ISO 9001 principles. Use for quality issues, product co",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "supplier-comparison",
+      "department": "operations",
+      "path": "skills/operations/supplier-comparison",
+      "description": "Compare and rank suppliers on price, lead time, on-time delivery, quality, MOQ and payment terms with transparent weights, plus qualitative risk checks. Use when choosing or reviewing suppliers, sourcing a new material or product, or preparing a supplier shortlist or RFQ.",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": true
+    },
+    {
+      "name": "vendor-management",
+      "department": "operations",
+      "path": "skills/operations/vendor-management",
+      "description": "Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or a tier-1 vendor review. Runs vendor_scorer.py, sla_compliance_tracker.py and vendor_risk_classifier.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-operations/skills/vendor-management",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "competitive-teardown",
+      "department": "product",
+      "path": "skills/product/competitive-teardown",
+      "description": "Deep competitor teardown: pricing, reviews, hiring, SEO, UX, scored across 12 dimensions with SWOT and positioning maps. Use whenever the user asks how they compare to a rival or how to respond to a competitor's move.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/competitive-teardown",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "experiment-designer",
+      "department": "product",
+      "path": "skills/product/experiment-designer",
+      "description": "Plan A/B tests and product experiments: hypotheses, sample size, priority, reading results. Use whenever the user asks if a test won, how long to run it or what to test.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/experiment-designer",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "product-discovery",
+      "department": "product",
+      "path": "skills/product/product-discovery",
+      "description": "Validate product ideas: map assumptions, plan discovery sprints, test problem-solution fit. Use whenever the user asks if an idea is worth building.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/product-discovery",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "product-manager-toolkit",
+      "department": "product",
+      "path": "skills/product/product-manager-toolkit",
+      "description": "PM toolkit: RICE prioritization, customer interview synthesis, PRDs and go-to-market. Use whenever the user asks what to build next, to rank features, write a PRD or sum up interview notes.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/product-manager-toolkit",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "product-strategist",
+      "department": "product",
+      "path": "skills/product/product-strategist",
+      "description": "Head of Product: quarterly OKRs cascaded from company to team, product vision, roadmap, team structure. Use whenever the user asks to set OKRs, a vision or roadmap, or align teams on strategy.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/product-strategist",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "roadmap-communicator",
+      "department": "product",
+      "path": "skills/product/roadmap-communicator",
+      "description": "Write roadmap narratives, release notes, changelogs, stakeholder updates. Use whenever the user explains plans to execs, engineers or customers.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "product-team/skills/roadmap-communicator",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "channel-economics",
+      "department": "sales",
+      "path": "skills/sales/channel-economics",
+      "description": "Use for a direct vs partner channel review: fully loaded cost to serve, channel ROI and the best channel mix under constraints. Runs cost_to_serve_calculator.py, channel_roi_analyzer.py and channel_mix_optimizer.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "commercial/skills/channel-economics",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "cold-email",
+      "department": "sales",
+      "path": "skills/sales/cold-email",
+      "description": "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop eve",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/cold-email",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "deal-desk",
+      "department": "sales",
+      "path": "skills/sales/deal-desk",
+      "description": "Use before closing a deal that needs a discount beyond AE authority, has a redlined MSA or unclear per-deal economics. Scores it with deal_scorer.py, names approvers with discount_approval_router.py and flags risky terms with terms_redliner.py. Never auto-approves.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "commercial/skills/deal-desk",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "prospecting",
+      "department": "sales",
+      "path": "skills/sales/prospecting",
+      "description": "When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot buyers with the problem: buying signals, enrichment, verification, account research. Verify emails before a sequence, never scrape LinkedIn: define audiences in S",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/prospecting",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "revenue-operations",
+      "department": "sales",
+      "path": "skills/sales/revenue-operations",
+      "description": "Check sales pipeline and forecasts: pipeline coverage, forecast accuracy, magic number, CAC payback. Use whenever the user asks if pipeline is enough or how good forecasts are.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "business-growth/skills/revenue-operations",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "rfp-responder",
+      "department": "sales",
+      "path": "skills/sales/rfp-responder",
+      "description": "Use when an RFP, RFI, RFQ or security or vendor questionnaire arrives. Parses mandatory vs weighted requirements with rfp_parser.py, drafts proof-point answers with response_drafter.py and estimates win chance with winrate_predictor.py.",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/alirezarezvani/claude-skills",
+        "path": "commercial/skills/rfp-responder",
+        "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Alireza Rezvani"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "sales-enablement",
+      "department": "sales",
+      "path": "skills/sales/sales-enablement",
+      "description": "When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pagers, objection handling, demo scripts, talk tracks, battle cards, proposals, win-loss. For public comparison pages, see competitors. For buyer research, see cus",
+      "origin": "third-party",
+      "licence": "MIT",
+      "upstream": {
+        "repo": "https://github.com/coreyhaines31/marketingskills",
+        "path": "skills/sales-enablement",
+        "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+        "licence": "MIT",
+        "copyright": "Copyright (c) 2025 Corey Haines"
+      },
+      "has_scripts": false
+    },
+    {
+      "name": "wholesale-b2b-sales",
+      "department": "sales",
+      "path": "skills/sales/wholesale-b2b-sales",
+      "description": "Build and run a wholesale / B2B sales motion — ideal retailer or distributor profile, tiered wholesale pricing and margins, line sheet, target account list, outreach sequence and account plans. Use when a product company wants to sell through retailers, distributors, cafés, corporate gifting or othe",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "company-context",
+      "department": "shared",
+      "path": "skills/shared/company-context",
+      "description": "Load, validate or create the active company's business context (company.json) and render the context files other skills read, such as .agents/product-marketing.md. Use at the start of any business task, when switching companies, or when asked to set up or update company information.",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "docx",
+      "department": "shared",
+      "path": "skills/shared/docx",
+      "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of conte",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/docx",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "pdf",
+      "department": "shared",
+      "path": "skills/shared/pdf",
+      "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, ext",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/pdf",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "pptx",
+      "department": "shared",
+      "path": "skills/shared/pptx",
+      "description": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an em",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/pptx",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "skill-creator",
+      "department": "shared",
+      "path": "skills/shared/skill-creator",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better t",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/skill-creator",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "token-economy",
+      "department": "shared",
+      "path": "skills/shared/token-economy",
+      "description": "Keep AI Company OS sessions cheap and focused — progressive skill discovery, selective loading, short agent briefs, file-based hand-offs and minimal agent spawning. Use when planning a multi-department run, when context is getting long, or when choosing which skills and agents to load.",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "xlsx",
+      "department": "shared",
+      "path": "skills/shared/xlsx",
+      "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spr",
+      "origin": "third-party",
+      "licence": "Apache-2.0",
+      "upstream": {
+        "repo": "https://github.com/anthropics/skills",
+        "path": "skills/xlsx",
+        "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+        "licence": "Apache-2.0",
+        "copyright": "Copyright Anthropic, PBC"
+      },
+      "has_scripts": true
+    },
+    {
+      "name": "business-model-analysis",
+      "department": "startup",
+      "path": "skills/startup/business-model-analysis",
+      "description": "Design or stress-test a business model — value proposition, customer segments, channels, revenue streams, cost structure and unit economics (CAC, LTV, contribution margin, payback, break-even). Use when choosing between business models, pricing a new offer, checking whether economics work, or prepar",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
+      "name": "startup-idea-validation",
+      "department": "startup",
+      "path": "skills/startup/startup-idea-validation",
+      "description": "Validate a startup or new-product idea with evidence before building — problem, customer, market size, competition, willingness to pay, riskiest assumptions and cheap experiments — ending in a go / pivot / stop recommendation. Use for \"is this a good idea\", idea validation, new venture or new produc",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "website-creation",
+  "name": "Website creation",
+  "version": "1.0.0",
+  "category": "website-development",
+  "description": "Plan, design, build and verify a company website or landing page.",
+  "triggers": [
+    "build a website",
+    "landing page"
+  ],
+  "inputs": [
+    {
+      "name": "goal",
+      "type": "string",
+      "required": true,
+      "description": "primary conversion goal"
+    },
+    {
+      "name": "pages",
+      "type": "array",
+      "required": true,
+      "description": "pages required"
+    },
+    {
+      "name": "repo",
+      "type": "string",
+      "required": true,
+      "description": "target project repository path"
+    }
+  ],
+  "agents": [
+    "design-lead",
+    "full-stack-developer",
+    "qa-security-reviewer",
+    "seo-geo-specialist"
+  ],
+  "skills": [
+    "ai-seo",
+    "copywriting",
+    "design-reference-library",
+    "frontend-design",
+    "seo-audit",
+    "ui-design-system",
+    "ux-researcher-designer",
+    "web-interface-guidelines",
+    "webapp-testing"
+  ],
+  "steps": [
+    {
+      "id": "ia",
+      "name": "Information architecture and copy brief",
+      "agent": "design-lead",
+      "skills": [
+        "ux-researcher-designer",
+        "copywriting"
+      ],
+      "depends_on": [],
+      "action": "draft",
+      "outputs": [
+        "ia.md"
+      ]
+    },
+    {
+      "id": "seo",
+      "name": "SEO/GEO requirements",
+      "agent": "seo-geo-specialist",
+      "skills": [
+        "seo-audit",
+        "ai-seo"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "seo-requirements.md"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Visual direction and UI design",
+      "agent": "design-lead",
+      "skills": [
+        "frontend-design",
+        "design-reference-library",
+        "ui-design-system"
+      ],
+      "depends_on": [
+        "ia"
+      ],
+      "action": "draft",
+      "outputs": [
+        "design.md"
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Implementation",
+      "agent": "full-stack-developer",
+      "skills": [
+        "frontend-design",
+        "web-interface-guidelines"
+      ],
+      "depends_on": [
+        "design",
+        "seo"
+      ],
+      "action": "draft",
+      "outputs": [
+        "code changes on a branch"
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "QA, accessibility and security review",
+      "agent": "qa-security-reviewer",
+      "skills": [
+        "webapp-testing",
+        "web-interface-guidelines"
+      ],
+      "depends_on": [
+        "build"
+      ],
+      "action": "review",
+      "outputs": [
+        "qa-report.md"
+      ]
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy to production",
+      "agent": "full-stack-developer",
+      "skills": [],
+      "depends_on": [
+        "qa"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "deploy-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-deploy",
+      "before_step": "deploy",
+      "reason": "modifies a production website",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "working site on a branch",
+    "qa-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "QA verified in a real browser at mobile and desktop widths",
+    "WCAG 2.2 AA checks pass or issues are listed",
+    "tests run and output recorded",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}
