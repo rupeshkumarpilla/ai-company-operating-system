@@ -372,8 +372,12 @@ def check_evals():
         body = sc.read_text()
         if "## Prompt" not in body or "## Rubric" not in body:
             err("evals", f"{sc.relative_to(ROOT)}: needs '## Prompt' and '## Rubric'")
-        if "★" not in body:
+        rubric = body.split("## Rubric", 1)[-1].split("\n## ", 1)[0]
+        crit = [ln for ln in rubric.splitlines() if ln.startswith("- ")]
+        if not any(ln.startswith("- ★") for ln in crit):
             err("evals", f"{sc.relative_to(ROOT)}: needs at least one critical (★) criterion")
+        if sum(not ln.startswith("- ★") for ln in crit) < 5:
+            err("evals", f"{sc.relative_to(ROOT)}: needs ≥ 5 non-★ criteria so the pass rule tolerates one miss")
     if n < 8:
         err("evals", f"expected ≥ 8 eval scenarios, found {n}")
     PASSED.append(f"evals: {n} scenarios checked")

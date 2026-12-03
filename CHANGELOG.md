@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] — eval harness
+- `scripts/setup_eval.py` builds the scratch eval project: copies fixtures, ERPNext mock, workflows, catalog,
+  scripts and company config; installs skills/agents in copy mode; leaves out `evals/`, `examples/` and unit tests.
+- Pass rule: all ★ and at most max(1, ⌊0.2·N⌋) missed non-★ criteria (was ≥ 80 %, which failed short rubrics on one miss).
+- Scenarios tightened: each has ≥ 5 non-★ criteria (enforced by the validator) and a Reference section with script
+  numbers; scenario 05 names the company-orchestrator skill; 02, 04, 07 prompts specify their data; 07 uses new
+  numbers so it no longer matches the price-ladder worksheet example.
+
 ## [0.2.0] — 2026-12-03 — Phase 2 depth
 - Expert standard (`docs/quality/expert-standard.md`) enforced by `tests/validate.py` for all original skills and agents.
 - All 16 original skills rewritten (v2.0.0) with methods, formulas, decision rules, quality bars, failure modes; 9 new reference files.

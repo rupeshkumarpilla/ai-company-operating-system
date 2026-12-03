@@ -236,6 +236,25 @@ class Units(unittest.TestCase):
                                  "--departments", "finance", "--mode", "copy"], capture_output=True, text=True)
             self.assertIn("skipped-exists", r2.stdout)
 
+    def test_eval_project_has_data_but_no_answer_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            t = Path(d) / "eval"
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/setup_eval.py"), "--target", str(t)],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            for need in ["tests/fixtures/sales.csv", "integrations/erpnext/mock/bins.json",
+                         "workflows/sales-growth/company-growth-program.workflow.json", "catalog/routing.json",
+                         "scripts/orchestrate.py", "companies/honeish-example/company.json",
+                         ".claude/skills/company-orchestrator/SKILL.md", ".claude/agents/operations-manager.md"]:
+                self.assertTrue((t / need).exists(), need)
+            for leak in ["evals", "examples", "tests/test_e2e.py", "CLAUDE.md", "GITHUB_BUILD_REPORT.md", ".git"]:
+                self.assertFalse((t / leak).exists(), leak)
+            self.assertFalse((t / ".claude/skills/company-orchestrator").is_symlink())  # copy, not symlink
+            p = subprocess.run([sys.executable, "-I", str(t / "scripts/orchestrate.py"), "plan",
+                                "Increase company sales by 20 % in six months"], capture_output=True, text=True)
+            self.assertIn("company-growth-program", p.stdout)
+            self.assertIn("valid=True", p.stdout)
+
     def test_secret_scanner_detects_tokens(self):
         import validate
         fake = {"github-token": "ghp_" + "a1B2" * 9, "aws-access-key": "AKIA" + "ABCDEFGHIJKLMNOP",
