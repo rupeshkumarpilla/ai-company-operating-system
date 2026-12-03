@@ -14,7 +14,7 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] Validator + 10 e2e scenarios; build report
 
 ## Phase 2 — Connect and prove in Claude Code (next)
-- [ ] Owner reviews and merges `build/phase-1-foundation`
+- [x] Owner approved; PR #1 merged into main 2026-12-03 (merge commit b758590)
 - [ ] Clone on Mac; `scripts/install.py` into a **project** `.claude/`; run one workflow end to end in Claude Code
       (suggested: `sales-performance-analysis` on a real, anonymised export)
 - [ ] Confirm or replace every assumption in `companies/honeish-example/company.json`; create the real HONEISH
