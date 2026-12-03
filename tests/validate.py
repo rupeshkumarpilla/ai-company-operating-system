@@ -24,6 +24,9 @@ KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ACTIONS = {"research", "analysis", "draft", "review", "external_action"}
 VALID_TOOLS = {"Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebFetch", "WebSearch", "Skill",
                "NotebookEdit", "TodoWrite", "Task", "Agent"}
+SKILL_SECTIONS = ["When to use", "Inputs", "Method", "Decision rules", "Quality bar", "Failure modes", "Output"]
+AGENT_SECTIONS = ["Mandate", "Operating principles", "Method", "Standards of evidence", "Deliverables",
+                  "Self-review", "Escalate when", "Collaboration"]
 TEXT_EXT = {".md", ".json", ".py", ".txt", ".sh", ".yml", ".yaml", ".js", ".mjs", ".ts", ".html", ".css", ".csv", ".toml"}
 
 
@@ -78,6 +81,13 @@ def check_skills():
                 err("licences", f"{rel}: original skill must declare license: MIT")
             if "original" not in sk.read_text().split("---")[1]:
                 err("skill-structure", f"{rel}: original skill must set metadata.origin")
+            body = sk.read_text()
+            for h in SKILL_SECTIONS:
+                if not re.search(rf"^## {re.escape(h)}\b", body, re.M):
+                    err("expert-standard", f"{rel}: missing section '## {h}'")
+            for ref in re.findall(r"`(references/[^`]+)`", body):
+                if not (folder / ref).exists():
+                    err("links", f"{rel}: referenced file {ref} missing")
         for script in folder.glob("scripts/*.py"):
             try:
                 compile(script.read_text(), str(script), "exec")
@@ -132,6 +142,10 @@ def check_agents():
         bad = {t for t in tools if t not in VALID_TOOLS and not t.startswith("mcp__")}
         if bad:
             err("agents", f"{rel}: unknown tools {sorted(bad)}")
+        if "Third-party agent:" not in ag.read_text():
+            for h in AGENT_SECTIONS:
+                if not re.search(rf"^## {re.escape(h)}\b", ag.read_text(), re.M):
+                    err("expert-standard", f"{rel}: missing section '## {h}'")
         if name in names:
             err("duplicates", f"agent name '{name}' duplicated")
         names.add(name)
@@ -295,7 +309,7 @@ def check_links():
 REQUIRED_DOCS = ["README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md",
                  "GITHUB_BUILD_REPORT.md", "PROGRESS.md", "docs/architecture/overview.md", "docs/installation/claude-code.md",
                  "docs/operating-guide/running-workflows.md", "docs/permissions/permission-model.md",
-                 "docs/permissions/approval-gates.md", "docs/integrations/README.md", "workflows/schema.md",
+                 "docs/permissions/approval-gates.md", "docs/quality/expert-standard.md", "evals/README.md", "evals/RESULTS.md", "docs/integrations/README.md", "workflows/schema.md",
                  "companies/README.md", "companies/company.schema.md"]
 
 
@@ -351,8 +365,23 @@ def check_catalog(skills, agents, online=False):
     PASSED.append(f"catalog: {nroles} roles, {len(repos)} repositories, {len(ext)} external skills")
 
 
+def check_evals():
+    n = 0
+    for sc in sorted((ROOT / "evals" / "scenarios").glob("*.md")):
+        n += 1
+        body = sc.read_text()
+        if "## Prompt" not in body or "## Rubric" not in body:
+            err("evals", f"{sc.relative_to(ROOT)}: needs '## Prompt' and '## Rubric'")
+        if "★" not in body:
+            err("evals", f"{sc.relative_to(ROOT)}: needs at least one critical (★) criterion")
+    if n < 8:
+        err("evals", f"expected ≥ 8 eval scenarios, found {n}")
+    PASSED.append(f"evals: {n} scenarios checked")
+
+
 def main(argv):
     skills = check_skills()
+    check_evals()
     check_manifest()
     agents = check_agents()
     check_workflows(skills, agents)

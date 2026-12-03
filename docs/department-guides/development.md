@@ -4,8 +4,8 @@
 
 ## Agents
 
-- **full-stack-developer** (original) — Frontend, Backend and Full-Stack Developer. Use to implement websites, web apps, APIs and integrations in the target project's stack, with tests. Works only ins
-- **qa-security-reviewer** (original) — QA and Security Reviewer. Use to test features (functional, regression, browser), review code for security issues (OWASP Top 10, secrets, injection, auth) and c
+- **full-stack-developer** (original) — Senior Frontend, Backend and Full-Stack Developer. Use to implement websites, web apps, APIs, data pipelines and integrations (including MCP servers) in the tar
+- **qa-security-reviewer** (original) — QA, Accessibility and Security Reviewer. Use to test features (functional, regression, cross-browser, responsive), audit accessibility (WCAG 2.2 AA) and review 
 
 ## Skills
 

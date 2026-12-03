@@ -4,7 +4,7 @@
 
 ## Agents
 
-- **sales-strategist** (original) — Sales Strategist covering B2B Sales, Lead Generation, Prospect Research, Wholesale Business Development, Sales Operations and CRM Analyst roles. Use for sales s
+- **sales-strategist** (original) — Senior Sales Strategist covering B2B Sales, Lead Generation, Prospect Research, Wholesale Business Development, Sales Operations and CRM Analyst roles. Use for 
 
 ## Skills
 
@@ -17,7 +17,7 @@
 | [revenue-operations](../../skills/sales/revenue-operations/SKILL.md) | third-party | MIT | yes | Check sales pipeline and forecasts: pipeline coverage, forecast accuracy, magic number, CAC payback. Use whenever the user asks if pipeline  |
 | [rfp-responder](../../skills/sales/rfp-responder/SKILL.md) | third-party | MIT | yes | Use when an RFP, RFI, RFQ or security or vendor questionnaire arrives. Parses mandatory vs weighted requirements with rfp_parser.py, drafts  |
 | [sales-enablement](../../skills/sales/sales-enablement/SKILL.md) | third-party | MIT | no | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pag |
-| [wholesale-b2b-sales](../../skills/sales/wholesale-b2b-sales/SKILL.md) | original | MIT (this repository) | no | Build and run a wholesale / B2B sales motion — ideal retailer or distributor profile, tiered wholesale pricing and margins, line sheet, targ |
+| [wholesale-b2b-sales](../../skills/sales/wholesale-b2b-sales/SKILL.md) | original | MIT (this repository) | no | Build and run a wholesale / B2B sales motion for a product company — channel choice (retail, distributors, HoReCa, corporate gifting, market |
 
 ## Roles (sales)
 

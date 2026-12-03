@@ -12,11 +12,11 @@
 |---|---|---|---|---|
 | [capacity-planner](../../skills/operations/capacity-planner/SKILL.md) | third-party | MIT | yes | Size an ops or support team and plan headcount: Erlang C queue models, utilization risk, hiring order. Use whenever the user asks how many a |
 | [coo-advisor](../../skills/operations/coo-advisor/SKILL.md) | third-party | MIT | yes | Use for operations leadership: process design, OKR execution, operating cadence, bottlenecks or scaling playbooks. Tracks OKRs with okr_trac |
-| [inventory-risk-analysis](../../skills/operations/inventory-risk-analysis/SKILL.md) | original | MIT (this repository) | yes | Identify inventory risks — stockouts, overstock, dead stock and expiry — from stock levels, demand and lead times (CSV or ERPNext stock data |
+| [inventory-risk-analysis](../../skills/operations/inventory-risk-analysis/SKILL.md) | original | MIT (this repository) | yes | Identify and prioritise inventory risks — stockouts, overstock, dead stock and expiry — using demand, demand variability, lead times and ser |
 | [process-mapper](../../skills/operations/process-mapper/SKILL.md) | third-party | MIT | yes | Use when documenting an end-to-end business process (procurement, onboarding, handoffs) and finding where work waits. Maps it with process_d |
 | [procurement-optimizer](../../skills/operations/procurement-optimizer/SKILL.md) | third-party | MIT | yes | Cut spend on software and suppliers: SaaS audit, category spend review, slow purchasing cycles, supplier consolidation. Use whenever the use |
-| [quality-management](../../skills/operations/quality-management/SKILL.md) | original | MIT (this repository) | no | Run practical quality management for a product business — specifications, inspection checklists, non-conformance reports (NCR), root-cause a |
-| [supplier-comparison](../../skills/operations/supplier-comparison/SKILL.md) | original | MIT (this repository) | yes | Compare and rank suppliers on price, lead time, on-time delivery, quality, MOQ and payment terms with transparent weights, plus qualitative  |
+| [quality-management](../../skills/operations/quality-management/SKILL.md) | original | MIT (this repository) | no | Run practical quality management for a product business — specifications and acceptance criteria, sampling and inspection plans, non-conform |
+| [supplier-comparison](../../skills/operations/supplier-comparison/SKILL.md) | original | MIT (this repository) | yes | Compare, rank and select suppliers on landed cost, lead time, on-time delivery, quality, MOQ and payment terms with transparent weights, a r |
 | [vendor-management](../../skills/operations/vendor-management/SKILL.md) | third-party | MIT | yes | Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or a tier-1 vendor review. Runs  |
 
 ## Roles (operations-supply-chain)

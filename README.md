@@ -36,6 +36,12 @@ See `examples/increase-sales-run.md` for a full synthetic walk-through.
 `docs/installation/claude-code.md` — clone, validate, install into a **project** `.claude/` folder, configure a
 company, connect integrations read-only.
 
+## Expert standard (Phase 2)
+Every original skill and agent follows `docs/quality/expert-standard.md`: explicit method with formulas,
+decision rules, quality bar, failure modes and output spec (skills); mandate, operating principles,
+standards of evidence, self-review and escalation rules (agents). The validator enforces the structure;
+`evals/` holds 8 judgment scenarios with rubrics to run in Claude Code.
+
 ## Quality gates
 ```bash
 python3 tests/validate.py               # structure, licences, duplicates, workflows, integrations, secrets, links, docs

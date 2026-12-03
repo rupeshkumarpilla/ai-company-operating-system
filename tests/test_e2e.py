@@ -152,6 +152,57 @@ class Scenarios(PlanMixin, unittest.TestCase):
         self.assertIn("integrations_available", p)
 
 
+class DeepMethods(unittest.TestCase):
+    """Phase 2: deeper analytical methods, checked against hand-computed values."""
+
+    def test_pvm_bridge_reconciles(self):
+        res = sales_perf.analyse(sales_perf.load(FIX / "sales.csv"))
+        b = res["pvm_bridge_last_two_months"]
+        parts = b["price"] + b["volume"] + b["mix"] + b["new_skus"] + b["lost_skus"]
+        self.assertAlmostEqual(parts, b["total_change"], places=1)
+        m = res["by_month"]
+        self.assertAlmostEqual(b["total_change"], m["2026-10"] - m["2026-09"], places=1)
+
+    def test_customer_split_and_hhi(self):
+        res = sales_perf.analyse(sales_perf.load(FIX / "sales.csv"))
+        latest = res["by_month"]["2026-10"]
+        split = res["latest_month_new_customer_revenue"] + res["latest_month_returning_customer_revenue"]
+        self.assertAlmostEqual(split, latest, places=1)
+        self.assertTrue(0 < res["customer_hhi"] <= 10000)
+
+    def test_price_change_breakeven_formula(self):
+        self.assertAlmostEqual(profit.breakeven_volume_change(0.40, -0.10), 33.3)
+        self.assertAlmostEqual(profit.breakeven_volume_change(0.40, 0.10), -20.0)
+        self.assertIsNone(profit.breakeven_volume_change(0.05, -0.10))
+
+    def test_portfolio_classes_and_pareto(self):
+        res = profit.analyse(read_csv("sales.csv"), read_csv("costs.csv"), floor_pct=35)
+        cls = {r["sku"]: r["class"] for r in res["skus"]}
+        self.assertEqual(cls["SKU-B"], "star")
+        self.assertEqual(cls["SKU-C"], "review")
+        self.assertEqual(res["pareto_80pct_contribution_skus"], ["SKU-B", "SKU-D"])
+
+    def test_statistical_safety_stock_abc_eoq(self):
+        item = {"sku": "X", "on_hand": 100, "on_order": 0, "lead_time_days": 16, "avg_daily_demand": 10,
+                "unit_cost": 2.0, "demand_std": 5, "order_cost": 50, "holding_rate": 0.25}
+        r = inventory.analyse([item], service_level=0.95, today=date(2026, 12, 1))["items"][0]
+        self.assertAlmostEqual(r["safety_stock"], round(1.6449 * 5 * 4, 1), places=0)  # z·σ·√LT = 32.9
+        self.assertAlmostEqual(r["reorder_point"], 160 + 32.9, places=0)
+        self.assertEqual(r["risks"], ["stockout"])
+        self.assertEqual(r["eoq"], round((2 * 3650 * 50 / (2.0 * 0.25)) ** 0.5))  # 854
+        abc_map = {x["sku"]: x["abc"] for x in inventory.analyse(read_csv("stock.csv"), today=date(2026, 12, 1))["items"]}
+        self.assertEqual(abc_map["SKU-D"], "A")
+        self.assertEqual(abc_map["SKU-E"], "C")
+
+    def test_supplier_landed_cost_and_sensitivity(self):
+        rows = read_csv("suppliers.csv")
+        rows[1]["freight_per_unit"], rows[1]["duty_pct"] = "1.0", "0.10"
+        ranked = {r["supplier"]: r for r in supplier.score(rows)}
+        self.assertAlmostEqual(ranked["Supplier Beta (synthetic)"]["landed_cost"], 5.2 * 1.1 + 1.0)
+        sens = supplier.sensitivity(read_csv("suppliers.csv"))
+        self.assertFalse(sens["robust"])  # Alpha vs Gamma is a near tie in the fixture
+
+
 class Units(unittest.TestCase):
     def test_supplier_ranking_and_weights(self):
         res = supplier.score(read_csv("suppliers.csv"))
