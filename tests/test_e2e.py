@@ -1,0 +1,219 @@
+"""End-to-end scenario tests (stdlib unittest, synthetic data, mock integrations only).
+
+What these prove: objectives route to the right workflow; plans reference only existing agents and
+skills; dependencies and approval gates are correct; the bundled analysis scripts produce correct
+numbers on synthetic data; the ERPNext mock is read-only; company context renders.
+What they do NOT prove: the quality of LLM research, drafting or judgement inside Claude Code.
+"""
+import csv
+import importlib.util
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIX = ROOT / "tests" / "fixtures"
+sys.path.insert(0, str(ROOT / "scripts"))
+import orchestrate  # noqa: E402
+import company_config  # noqa: E402
+
+HONEISH = ROOT / "companies/honeish-example/company.json"
+
+
+def load(rel):
+    spec = importlib.util.spec_from_file_location(Path(rel).stem, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+sales_perf = load("skills/business-intelligence/sales-performance-analysis/scripts/sales_performance.py")
+profit = load("skills/finance/product-profitability-analysis/scripts/profitability.py")
+inventory = load("skills/operations/inventory-risk-analysis/scripts/inventory_risk.py")
+supplier = load("skills/operations/supplier-comparison/scripts/supplier_score.py")
+mock_erp = load("integrations/erpnext/mock/mock_client.py")
+
+
+def read_csv(name):
+    with open(FIX / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class PlanMixin:
+    def plan(self, objective, expect):
+        p = orchestrate.build_plan(objective, company=str(HONEISH))
+        self.assertEqual(p["workflow"], expect, f"'{objective}' routed to {p['workflow']}")
+        self.assertTrue(p["valid"], p)
+        self.assertEqual(p["company"], "HONEISH")
+        return p
+
+    def wave_of(self, p, step):
+        return next(i for i, w in enumerate(p["waves"]) if step in w)
+
+    def assertGatedLast(self, p, step, before):
+        self.assertTrue(p["steps"][step]["requires_approval"])
+        for b in before:
+            self.assertLess(self.wave_of(p, b), self.wave_of(p, step))
+
+
+class Scenarios(PlanMixin, unittest.TestCase):
+    def test_01_research_startup_idea(self):
+        p = self.plan("Validate this startup idea: subscription honey boxes", "startup-idea-validation")
+        self.assertEqual(set(p["waves"][0]), {"market", "competition"})
+        self.assertGatedLast(p, "run-experiments", ["experiments"])
+
+    def test_02_business_plan(self):
+        p = self.plan("Write a business plan for investors", "business-plan-generation")
+        for dep in ("model", "gtm", "sales", "ops"):
+            self.assertLess(self.wave_of(p, dep), self.wave_of(p, "financials"))
+        self.assertEqual(p["waves"][-1], ["assemble"])
+
+    def test_03_design_and_build_website(self):
+        p = self.plan("Build a website landing page for the brand", "website-creation")
+        self.assertGatedLast(p, "deploy", ["build", "qa"])
+        self.assertEqual(p["steps"]["qa"]["agent"], "qa-security-reviewer")
+
+    def test_04_marketing_strategy(self):
+        p = self.plan("Create a marketing campaign plan for spring", "marketing-campaign-planning")
+        self.assertGatedLast(p, "launch", ["assets", "measurement", "budget-check"])
+        with tempfile.TemporaryDirectory() as d:
+            files = company_config.render(json.loads(HONEISH.read_text()), Path(d))
+            text = files[0].read_text()
+            self.assertIn("HONEISH", text)
+            self.assertIn("assumption", text)
+            self.assertTrue((Path(d) / "product-marketing.md").exists())
+
+    def test_05_identify_b2b_leads(self):
+        p = self.plan("Find b2b prospects for lead generation", "lead-generation")
+        self.assertGatedLast(p, "send", ["outreach", "compliance-review"])
+        externals = [s for s, v in p["steps"].items() if v["action"] == "external_action"]
+        self.assertEqual(externals, ["send"])
+
+    def test_06_analyse_sales_performance(self):
+        self.plan("How are sales? sales performance", "sales-performance-analysis")
+        rows = sales_perf.load(FIX / "sales.csv")
+        res = sales_perf.analyse(rows)
+        raw_total = round(sum(float(r["revenue"]) for r in read_csv("sales.csv")), 2)
+        self.assertAlmostEqual(res["total_revenue"], raw_total, places=2)
+        self.assertEqual(list(res["by_month"]), ["2026-08", "2026-09", "2026-10"])
+        m = res["by_month"]
+        self.assertAlmostEqual(res["latest_month_mom_growth_pct"], round((m["2026-10"] / m["2026-09"] - 1) * 100, 1))
+        self.assertAlmostEqual(sum(res["by_channel"].values()), raw_total, places=1)
+
+    def test_07_analyse_product_profitability(self):
+        self.plan("Which products make money", "product-profitability-analysis")
+        res = profit.analyse(read_csv("sales.csv"), read_csv("costs.csv"), floor_pct=35)
+        by = {r["sku"]: r for r in res["skus"]}
+        self.assertEqual(res["missing_cost_skus"], ["SKU-E"])
+        self.assertTrue(by["SKU-C"]["below_floor"])
+        self.assertFalse(by["SKU-B"]["below_floor"])
+        exp = by["SKU-A"]["revenue"] - by["SKU-A"]["qty"] * (6.0 + 1.0 + 0.4)
+        self.assertAlmostEqual(by["SKU-A"]["contribution"], round(exp, 2), places=2)
+
+    def test_08_management_report(self):
+        p = self.plan("Prepare the monthly review management report", "monthly-business-review")
+        self.assertEqual(set(p["waves"][0]), {"sales", "finance", "marketing", "ops", "customers"})
+        self.assertEqual(p["waves"][-1], ["exec-review"])
+        kpis = {"revenue": sales_perf.analyse(sales_perf.load(FIX / "sales.csv"))["total_revenue"],
+                "margin_pct": profit.analyse(read_csv("sales.csv"), read_csv("costs.csv"))["blended_margin_pct"],
+                "skus_at_risk": len(inventory.analyse(read_csv("stock.csv"), today=date(2026, 12, 1))["at_risk"])}
+        self.assertGreater(kpis["revenue"], 0)
+        self.assertTrue(0 < kpis["margin_pct"] < 100)
+        self.assertEqual(kpis["skus_at_risk"], 4)
+
+    def test_09_inventory_risks_via_mock_erpnext(self):
+        self.plan("Check inventory risks: what will run out", "inventory-monitoring")
+        client = mock_erp.MockERPNext()
+        bins = client.get_list("Bin")["data"]
+        items = [{"sku": b["item_code"], "on_hand": b["actual_qty"], "on_order": b["ordered_qty"],
+                  "lead_time_days": b["lead_time_days"], "avg_daily_demand": b["avg_daily_demand"],
+                  "unit_cost": b["valuation_rate"], "expiry_date": b.get("expiry_date", "")} for b in bins]
+        res = {r["sku"]: r for r in inventory.analyse(items, today=date(2026, 12, 1))["items"]}
+        self.assertEqual(res["SKU-A"]["risks"], ["stockout"])
+        self.assertEqual(res["SKU-A"]["suggested_reorder_qty"], 6 * (14 + 7) - 40)
+        self.assertIn("expiry", res["SKU-C"]["risks"])
+        self.assertEqual(res["SKU-B"]["risks"], ["overstock"])
+        self.assertEqual(res["SKU-E"]["risks"], ["no_demand"])
+        self.assertEqual(res["SKU-D"]["risks"], [])
+        with self.assertRaises(PermissionError):
+            client.insert("Purchase Order", {})
+
+    def test_10_multi_department_growth(self):
+        p = self.plan("Increase company sales", "company-growth-program")
+        agents = {v["agent"] for v in p["steps"].values()}
+        self.assertGreaterEqual(len(agents), 7)
+        self.assertGreaterEqual(len(p["waves"][0]), 3, "independent research should run in parallel")
+        for dep in ("finance", "ops"):
+            self.assertLess(self.wave_of(p, dep), self.wave_of(p, "synthesis"))
+        self.assertIn("integrations_available", p)
+
+
+class Units(unittest.TestCase):
+    def test_supplier_ranking_and_weights(self):
+        res = supplier.score(read_csv("suppliers.csv"))
+        self.assertEqual(res[-1]["supplier"], "Supplier Beta (synthetic)")
+        with self.assertRaises(SystemExit):
+            supplier.score(read_csv("suppliers.csv"), {"unit_price": 0.5})
+
+    def test_unknown_objective_does_not_crash(self):
+        p = orchestrate.build_plan("zzzz qqqq")
+        self.assertIsNone(p["workflow"])
+
+    def test_company_config_rejects_unsafe(self):
+        cfg = json.loads(HONEISH.read_text())
+        cfg["data_classification"] = "real-private"
+        cfg["approvals"]["always_require_approval_for"] = ["send"]
+        errs = company_config.validate(cfg)
+        self.assertTrue(any("real-private" in e for e in errs))
+        self.assertTrue(any("approvals must include" in e for e in errs))
+        self.assertEqual(company_config.validate(json.loads(HONEISH.read_text())), [])
+
+    def test_installer_into_temp_dir(self):
+        with tempfile.TemporaryDirectory() as d:
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/install.py"), "--target", d,
+                                "--departments", "finance", "--mode", "copy"], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue((Path(d) / "skills/product-profitability-analysis/SKILL.md").exists())
+            self.assertTrue((Path(d) / "skills/company-orchestrator/SKILL.md").exists())  # executive always
+            self.assertTrue((Path(d) / "agents/finance-lead.md").exists())
+            self.assertFalse((Path(d) / "skills/seo-audit").exists())
+            r2 = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/install.py"), "--target", d,
+                                 "--departments", "finance", "--mode", "copy"], capture_output=True, text=True)
+            self.assertIn("skipped-exists", r2.stdout)
+
+    def test_secret_scanner_detects_tokens(self):
+        import validate
+        fake = {"github-token": "ghp_" + "a1B2" * 9, "aws-access-key": "AKIA" + "ABCDEFGHIJKLMNOP",
+                "private-key": "-----BEGIN " + "RSA PRIVATE KEY-----"}
+        pats = dict(validate.SECRET_PATTERNS)
+        for label, value in fake.items():
+            self.assertTrue(pats[label].search(f"x = {value}"), label)
+        self.assertFalse(pats["generic-assignment"].search("api_key = os.environ['API_KEY']"))
+
+    def test_validator_rejects_ungated_external_action(self):
+        import validate
+        wf = json.loads((ROOT / "workflows/sales-growth/lead-generation.workflow.json").read_text())
+        wf["approval_gates"] = []
+        with tempfile.TemporaryDirectory() as d:
+            sub = Path(d) / "workflows" / "sales-growth"
+            sub.mkdir(parents=True)
+            (sub / "lead-generation.workflow.json").write_text(json.dumps(wf))
+            old_root, validate.ROOT, validate.ERRORS[:] = validate.ROOT, Path(d), []
+            try:
+                validate.check_workflows(orchestrate.skill_names(), orchestrate.agent_names())
+            finally:
+                validate.ROOT = old_root
+            self.assertTrue(any("without human approval gate" in e for e in validate.ERRORS), validate.ERRORS)
+            validate.ERRORS[:] = []
+
+    def test_repository_validation_passes(self):
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "tests/validate.py")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-3000:])
+
+
+if __name__ == "__main__":
+    unittest.main()

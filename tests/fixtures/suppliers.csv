@@ -1,0 +1,4 @@
+supplier,unit_price,lead_time_days,on_time_rate,defect_rate,moq,payment_terms_days
+Supplier Alpha (synthetic),5.8,21,0.96,0.01,500,30
+Supplier Beta (synthetic),5.2,35,0.88,0.025,1000,45
+Supplier Gamma (synthetic),6.4,10,0.99,0.005,200,15
