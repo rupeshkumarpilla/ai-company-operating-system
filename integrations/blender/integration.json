@@ -1,0 +1,54 @@
+{
+  "id": "blender",
+  "name": "Blender",
+  "purpose": "3D product models, renders and web-ready glTF assets.",
+  "capabilities": [
+    "inspect scene",
+    "model/material/lighting via Python",
+    "render",
+    "export glTF/GLB"
+  ],
+  "permissions": {
+    "read": [
+      "local Blender scene"
+    ],
+    "write": [
+      "local .blend and exported files"
+    ]
+  },
+  "authentication": "local add-on; no account for core features",
+  "dependencies": [
+    {
+      "name": "Blender",
+      "url": "https://www.blender.org",
+      "type": "app",
+      "licence": "GPL-2.0-or-later",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "type": "mcp",
+      "licence": "GPL-3.0",
+      "official": false,
+      "note": "community; copyleft licence \u2014 referenced, not vendored"
+    }
+  ],
+  "setup": [
+    "Install Blender and the MCP add-on per upstream README",
+    "Connect the MCP server in Claude Code"
+  ],
+  "security": [
+    "execute_blender_code runs arbitrary Python in Blender \u2014 review scripts",
+    "Optional generators may cost credits; require approval"
+  ],
+  "status": "documented",
+  "paid_requirements": "optional third-party asset/AI generators are paid",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "design-lead"
+  ],
+  "secrets_in_repo": false
+}

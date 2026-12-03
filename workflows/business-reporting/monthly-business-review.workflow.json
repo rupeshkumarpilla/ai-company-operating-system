@@ -1,0 +1,174 @@
+{
+  "id": "monthly-business-review",
+  "name": "Monthly business review",
+  "version": "1.0.0",
+  "category": "business-reporting",
+  "description": "Cross-department management report.",
+  "triggers": [
+    "monthly review",
+    "management report",
+    "how did we do this month"
+  ],
+  "inputs": [
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "month"
+    },
+    {
+      "name": "data_dir",
+      "type": "string",
+      "required": true,
+      "description": "folder with exports (sales, finance, stock, marketing, feedback)"
+    }
+  ],
+  "agents": [
+    "ai-ceo-strategist",
+    "bi-analyst",
+    "chief-of-staff",
+    "customer-experience-lead",
+    "finance-lead",
+    "marketing-analytics-specialist",
+    "operations-manager"
+  ],
+  "skills": [
+    "campaign-analytics",
+    "customer-feedback-analysis",
+    "decision-logger",
+    "financial-analyst",
+    "inventory-risk-analysis",
+    "monthly-business-review",
+    "product-profitability-analysis",
+    "quality-management",
+    "sales-performance-analysis"
+  ],
+  "steps": [
+    {
+      "id": "sales",
+      "name": "Sales section",
+      "agent": "bi-analyst",
+      "skills": [
+        "sales-performance-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "sales.md"
+      ]
+    },
+    {
+      "id": "finance",
+      "name": "Finance section",
+      "agent": "finance-lead",
+      "skills": [
+        "financial-analyst",
+        "product-profitability-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "finance.md"
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing section",
+      "agent": "marketing-analytics-specialist",
+      "skills": [
+        "campaign-analytics"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "marketing.md"
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Operations section",
+      "agent": "operations-manager",
+      "skills": [
+        "inventory-risk-analysis",
+        "quality-management"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "ops.md"
+      ]
+    },
+    {
+      "id": "customers",
+      "name": "Customer section",
+      "agent": "customer-experience-lead",
+      "skills": [
+        "customer-feedback-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "customers.md"
+      ]
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble MBR",
+      "agent": "chief-of-staff",
+      "skills": [
+        "monthly-business-review"
+      ],
+      "depends_on": [
+        "sales",
+        "finance",
+        "marketing",
+        "ops",
+        "customers"
+      ],
+      "action": "draft",
+      "outputs": [
+        "mbr.md"
+      ]
+    },
+    {
+      "id": "exec-review",
+      "name": "Executive review and decisions",
+      "agent": "ai-ceo-strategist",
+      "skills": [
+        "decision-logger"
+      ],
+      "depends_on": [
+        "assemble"
+      ],
+      "action": "review",
+      "outputs": [
+        "mbr-final.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "mbr-final.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "KPI table has actual, target, variance for each objective",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

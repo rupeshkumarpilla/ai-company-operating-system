@@ -1,0 +1,45 @@
+{
+  "id": "social-media",
+  "name": "Social media",
+  "purpose": "Plan and draft posts; read engagement metrics.",
+  "capabilities": [
+    "read post metrics",
+    "draft content",
+    "schedule (approval)"
+  ],
+  "permissions": {
+    "read": [
+      "account insights"
+    ],
+    "write": [
+      "publish/schedule posts (approval)"
+    ]
+  },
+  "authentication": "Platform business APIs (Meta Graph API, LinkedIn, etc.) via OAuth apps owned by the company",
+  "dependencies": [
+    {
+      "name": "Meta Graph API",
+      "url": "https://developers.facebook.com/docs/graph-api",
+      "type": "api",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Register business app per platform",
+    "Use a scheduling tool the company already licenses"
+  ],
+  "security": [
+    "Publishing is always human-approved",
+    "No automated DMs or follow/unfollow automation"
+  ],
+  "status": "documented",
+  "paid_requirements": "some schedulers and APIs are paid",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "marketing-strategist"
+  ],
+  "secrets_in_repo": false
+}

@@ -1,0 +1,128 @@
+{
+  "id": "financial-reporting",
+  "name": "Financial reporting",
+  "version": "1.0.0",
+  "category": "financial-analysis",
+  "description": "Monthly financial pack from read-only accounting exports.",
+  "triggers": [
+    "financial report",
+    "month end",
+    "p&l report"
+  ],
+  "inputs": [
+    {
+      "name": "trial_balance",
+      "type": "string",
+      "required": true,
+      "description": "trial balance or P&L export"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "period"
+    },
+    {
+      "name": "budget",
+      "type": "string",
+      "required": false,
+      "description": "budget file"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "finance-lead"
+  ],
+  "skills": [
+    "cfo-advisor",
+    "chief-of-staff",
+    "financial-analyst",
+    "month-end-close"
+  ],
+  "steps": [
+    {
+      "id": "close-check",
+      "name": "Month-end close checklist",
+      "agent": "finance-lead",
+      "skills": [
+        "month-end-close"
+      ],
+      "depends_on": [],
+      "action": "review",
+      "outputs": [
+        "close-checklist.md"
+      ]
+    },
+    {
+      "id": "pack",
+      "name": "P&L, balance sheet, cash flow analysis",
+      "agent": "finance-lead",
+      "skills": [
+        "financial-analyst"
+      ],
+      "depends_on": [
+        "close-check"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "financial-pack.md"
+      ]
+    },
+    {
+      "id": "variance",
+      "name": "Budget variance commentary",
+      "agent": "finance-lead",
+      "skills": [
+        "cfo-advisor"
+      ],
+      "depends_on": [
+        "pack"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "variance.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "variance"
+      ],
+      "action": "review",
+      "outputs": [
+        "financial-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "financial-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "statements reconcile to trial balance",
+    "report states it is not audited",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

@@ -1,0 +1,372 @@
+{
+  "$comment": "Pinned list of third-party skills/agents vendored into this repo. Re-run scripts/import_skills.py against local clones at these commits to reproduce. Only sources with a LICENSE file permitting redistribution appear here.",
+  "sources": {
+    "marketingskills": {
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "copyright": "Copyright (c) 2025 Corey Haines"
+    },
+    "claude-skills": {
+      "repo": "https://github.com/alirezarezvani/claude-skills",
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "copyright": "Copyright (c) 2025 Alireza Rezvani"
+    },
+    "anthropic-skills": {
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "licence": "Apache-2.0",
+      "licence_file": "<skill>/LICENSE.txt",
+      "copyright": "Copyright Anthropic, PBC"
+    },
+    "awesome-claude-code-subagents": {
+      "repo": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+      "commit": "ed74d115b7fb7026a22a4f816a8e3250f425e3b4",
+      "licence": "MIT",
+      "licence_file": "LICENSE",
+      "copyright": "Copyright (c) VoltAgent contributors (see upstream LICENSE)"
+    }
+  },
+  "skills": [
+    {
+      "source": "marketingskills",
+      "path": "skills/marketing-plan",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/seo-audit",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/ai-seo",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/content-strategy",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/copywriting",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/copy-editing",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/social",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/emails",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/cro",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/analytics",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/ads",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/product-marketing",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/customer-research",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/competitors",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/pricing",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/launch",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/conversion-tracking",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/competitor-profiling",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/ad-creative",
+      "department": "marketing"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/prospecting",
+      "department": "sales"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/cold-email",
+      "department": "sales"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/sales-enablement",
+      "department": "sales"
+    },
+    {
+      "source": "marketingskills",
+      "path": "skills/churn-prevention",
+      "department": "customer-success"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/ceo-advisor",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/chief-of-staff",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/competitive-intel",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/strategic-alignment",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/scenario-war-room",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/decision-logger",
+      "department": "executive"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/product-manager-toolkit",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/product-discovery",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/product-strategist",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/roadmap-communicator",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/experiment-designer",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/competitive-teardown",
+      "department": "product"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/ux-researcher-designer",
+      "department": "design"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/ui-design-system",
+      "department": "design"
+    },
+    {
+      "source": "claude-skills",
+      "path": "finance/skills/financial-analyst",
+      "department": "finance"
+    },
+    {
+      "source": "claude-skills",
+      "path": "finance/skills/month-end-close",
+      "department": "finance"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/cfo-advisor",
+      "department": "finance"
+    },
+    {
+      "source": "claude-skills",
+      "path": "commercial/skills/commercial-forecaster",
+      "department": "finance"
+    },
+    {
+      "source": "claude-skills",
+      "path": "commercial/skills/channel-economics",
+      "department": "sales"
+    },
+    {
+      "source": "claude-skills",
+      "path": "commercial/skills/deal-desk",
+      "department": "sales"
+    },
+    {
+      "source": "claude-skills",
+      "path": "commercial/skills/rfp-responder",
+      "department": "sales"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-growth/skills/revenue-operations",
+      "department": "sales"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-growth/skills/customer-success-manager",
+      "department": "customer-success"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-operations/skills/procurement-optimizer",
+      "department": "operations"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-operations/skills/vendor-management",
+      "department": "operations"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-operations/skills/capacity-planner",
+      "department": "operations"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-operations/skills/process-mapper",
+      "department": "operations"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/coo-advisor",
+      "department": "operations"
+    },
+    {
+      "source": "claude-skills",
+      "path": "product-team/skills/product-analytics",
+      "department": "business-intelligence"
+    },
+    {
+      "source": "claude-skills",
+      "path": "marketing-skill/skills/campaign-analytics",
+      "department": "business-intelligence"
+    },
+    {
+      "source": "claude-skills",
+      "path": "c-level-advisor/skills/chro-advisor",
+      "department": "hr"
+    },
+    {
+      "source": "claude-skills",
+      "path": "business-operations/skills/knowledge-ops",
+      "department": "hr"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/frontend-design",
+      "department": "design"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/webapp-testing",
+      "department": "development"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/mcp-builder",
+      "department": "development"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/xlsx",
+      "department": "shared"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/docx",
+      "department": "shared"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/pdf",
+      "department": "shared"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/pptx",
+      "department": "shared"
+    },
+    {
+      "source": "anthropic-skills",
+      "path": "skills/skill-creator",
+      "department": "shared"
+    }
+  ],
+  "agents": [
+    {
+      "source": "awesome-claude-code-subagents",
+      "path": "categories/08-business-product/business-analyst.md",
+      "department": "business-intelligence"
+    },
+    {
+      "source": "awesome-claude-code-subagents",
+      "path": "categories/08-business-product/legal-advisor.md",
+      "department": "hr"
+    },
+    {
+      "source": "awesome-claude-code-subagents",
+      "path": "categories/08-business-product/technical-writer.md",
+      "department": "hr"
+    },
+    {
+      "source": "awesome-claude-code-subagents",
+      "path": "categories/09-meta-orchestration/agent-organizer.md",
+      "department": "executive"
+    }
+  ]
+}

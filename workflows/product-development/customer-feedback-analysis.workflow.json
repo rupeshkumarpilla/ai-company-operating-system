@@ -1,0 +1,142 @@
+{
+  "id": "customer-feedback-analysis",
+  "name": "Customer feedback analysis",
+  "version": "1.0.0",
+  "category": "product-development",
+  "description": "Voice-of-customer insights routed to owners.",
+  "triggers": [
+    "customer feedback",
+    "reviews analysis",
+    "what are customers saying"
+  ],
+  "inputs": [
+    {
+      "name": "feedback_files",
+      "type": "array",
+      "required": true,
+      "description": "reviews/tickets/survey exports"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "period"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "customer-experience-lead",
+    "operations-manager",
+    "product-manager"
+  ],
+  "skills": [
+    "chief-of-staff",
+    "churn-prevention",
+    "customer-feedback-analysis",
+    "product-discovery",
+    "quality-management"
+  ],
+  "steps": [
+    {
+      "id": "code",
+      "name": "Anonymise and theme feedback",
+      "agent": "customer-experience-lead",
+      "skills": [
+        "customer-feedback-analysis"
+      ],
+      "depends_on": [],
+      "action": "analysis",
+      "outputs": [
+        "themes.md"
+      ]
+    },
+    {
+      "id": "product",
+      "name": "Product implications",
+      "agent": "product-manager",
+      "skills": [
+        "product-discovery"
+      ],
+      "depends_on": [
+        "code"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "product-actions.md"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "Quality issues and CAPA",
+      "agent": "operations-manager",
+      "skills": [
+        "quality-management"
+      ],
+      "depends_on": [
+        "code"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "quality-actions.md"
+      ]
+    },
+    {
+      "id": "retention",
+      "name": "Retention actions",
+      "agent": "customer-experience-lead",
+      "skills": [
+        "churn-prevention"
+      ],
+      "depends_on": [
+        "code"
+      ],
+      "action": "draft",
+      "outputs": [
+        "retention.md"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Consolidate",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "product",
+        "quality",
+        "retention"
+      ],
+      "action": "review",
+      "outputs": [
+        "feedback-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "feedback-report.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "personal data removed",
+    "sample size and sources stated",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

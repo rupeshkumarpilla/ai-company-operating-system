@@ -1,0 +1,60 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "purpose": "Source control, issues, PRs and this repository itself.",
+  "capabilities": [
+    "read repos/issues/PRs",
+    "create branches and PRs (approval)",
+    "CI status"
+  ],
+  "permissions": {
+    "read": [
+      "repo contents",
+      "issues",
+      "pull requests",
+      "actions status"
+    ],
+    "write": [
+      "push branch",
+      "open PR",
+      "comment"
+    ]
+  },
+  "authentication": "gh CLI login or fine-grained PAT scoped to the needed repos (env GITHUB_TOKEN, never committed)",
+  "dependencies": [
+    {
+      "name": "gh CLI",
+      "url": "https://cli.github.com",
+      "type": "cli",
+      "licence": "MIT",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server",
+      "type": "mcp",
+      "licence": "MIT",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Install gh and run `gh auth login`, or configure github-mcp-server with a fine-grained PAT",
+    "Grant only the repositories the company uses"
+  ],
+  "security": [
+    "Use fine-grained tokens with minimum repos and scopes",
+    "Never push to default branch without review",
+    "Never commit secrets; CI secret scan in tests/validate.py"
+  ],
+  "status": "tested-live (repository creation, push and CI in this build)",
+  "paid_requirements": "none",
+  "risk": "medium",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "full-stack-developer",
+    "qa-security-reviewer"
+  ],
+  "secrets_in_repo": false
+}

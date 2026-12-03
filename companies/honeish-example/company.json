@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "data_classification": "synthetic-example",
+  "_notice": "Demonstration only. Values are placeholders or labelled assumptions, not HONEISH business records. Confirm or replace every field marked assumption before real use.",
+  "company": {
+    "name": "HONEISH",
+    "slug": "honeish-example",
+    "industry": "Consumer food products — honey-based (assumption, confirm)",
+    "description": "Illustrative: a brand selling honey-based products direct to consumers online and to retail/wholesale partners. Assumption for demonstration.",
+    "stage": "startup",
+    "website": "TBD",
+    "assumption": true
+  },
+  "offering": {
+    "products": [
+      {"name": "Sample Product A (placeholder)", "category": "honey", "price_range": "TBD", "sku": "SKU-A"},
+      {"name": "Sample Product B (placeholder)", "category": "honey gift set", "price_range": "TBD", "sku": "SKU-B"}
+    ],
+    "services": []
+  },
+  "customers": {
+    "segments": [
+      {"name": "Health-conscious home cooks (assumption)", "description": "Buy premium natural food online", "type": "B2C"},
+      {"name": "Independent retailers and cafés (assumption)", "description": "Wholesale accounts", "type": "B2B"},
+      {"name": "Corporate gifting (assumption)", "description": "Seasonal gift orders", "type": "B2B"}
+    ],
+    "pain_points": ["TBD — validate with customer research"]
+  },
+  "business_model": {
+    "type": "mixed",
+    "revenue_streams": ["D2C ecommerce", "wholesale"],
+    "channels": ["own website", "retail partners", "social media"]
+  },
+  "brand": {
+    "positioning": "TBD — premium, natural (assumption)",
+    "voice": ["warm", "honest", "simple"],
+    "values": ["TBD"],
+    "visual_identity_ref": "TBD"
+  },
+  "objectives": [
+    {"id": "obj-1", "statement": "Grow monthly revenue (example objective)", "metric": "monthly revenue", "target": "+20% in 6 months (example)", "deadline": "2027-06-30"},
+    {"id": "obj-2", "statement": "Open a wholesale channel (example objective)", "metric": "active wholesale accounts", "target": "10 (example)", "deadline": "2027-06-30"}
+  ],
+  "markets": {"primary": ["TBD"], "secondary": [], "currency": "TBD", "languages": ["en"]},
+  "competitors": [],
+  "integrations": {
+    "available": ["github", "claude-code", "browser", "erpnext", "figma", "blender"],
+    "notes": "Listed as available for demonstration of routing only; nothing is connected by this repository. ERPNext access must be read-only by default."
+  },
+  "constraints": {
+    "min_gross_margin_pct": 35,
+    "monthly_marketing_budget": null,
+    "compliance": ["food labelling and food safety rules of each target market (to be confirmed by a qualified person)", "data protection law for customer data"],
+    "operational": ["inventory and orders managed in ERPNext (assumption)"]
+  },
+  "approvals": {
+    "approvers": ["owner"],
+    "always_require_approval_for": ["send", "publish", "spend", "pay", "erp_write", "crm_write", "production_change"]
+  }
+}

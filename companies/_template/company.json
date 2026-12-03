@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "data_classification": "template",
+  "company": {
+    "name": "TBD",
+    "slug": "tbd",
+    "industry": "TBD",
+    "description": "TBD — one paragraph on what the company does",
+    "stage": "idea | startup | growth | established",
+    "website": "TBD"
+  },
+  "offering": {
+    "products": [{"name": "TBD", "category": "TBD", "price_range": "TBD"}],
+    "services": []
+  },
+  "customers": {
+    "segments": [{"name": "TBD", "description": "TBD", "type": "B2C | B2B"}],
+    "pain_points": ["TBD"]
+  },
+  "business_model": {
+    "type": "D2C | wholesale | marketplace | subscription | services | mixed",
+    "revenue_streams": ["TBD"],
+    "channels": ["TBD"]
+  },
+  "brand": {
+    "positioning": "TBD",
+    "voice": ["TBD"],
+    "values": ["TBD"],
+    "visual_identity_ref": "path or URL to brand guidelines (no secrets)"
+  },
+  "objectives": [
+    {"id": "obj-1", "statement": "TBD", "metric": "TBD", "target": "TBD", "deadline": "YYYY-MM-DD"}
+  ],
+  "markets": {"primary": ["TBD"], "secondary": [], "currency": "TBD", "languages": ["en"]},
+  "competitors": [],
+  "integrations": {
+    "available": [],
+    "notes": "List integration ids from integrations/ that are actually connected. Credentials never go here."
+  },
+  "constraints": {
+    "min_gross_margin_pct": 30,
+    "monthly_marketing_budget": null,
+    "compliance": [],
+    "operational": []
+  },
+  "approvals": {
+    "approvers": ["owner"],
+    "always_require_approval_for": ["send", "publish", "spend", "pay", "erp_write", "crm_write", "production_change"]
+  }
+}

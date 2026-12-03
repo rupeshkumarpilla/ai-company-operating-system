@@ -1,0 +1,193 @@
+{
+  "id": "business-plan-generation",
+  "name": "Business plan generation",
+  "version": "1.0.0",
+  "category": "business-planning",
+  "description": "Investor- or bank-ready business plan draft from company config and research.",
+  "triggers": [
+    "business plan",
+    "write a plan for investors"
+  ],
+  "inputs": [
+    {
+      "name": "company",
+      "type": "string",
+      "required": true,
+      "description": "path to company.json"
+    },
+    {
+      "name": "purpose",
+      "type": "string",
+      "required": true,
+      "description": "investor, bank, internal"
+    },
+    {
+      "name": "horizon_years",
+      "type": "number",
+      "required": false,
+      "description": "plan horizon"
+    }
+  ],
+  "agents": [
+    "chief-of-staff",
+    "finance-lead",
+    "market-research-analyst",
+    "marketing-strategist",
+    "operations-manager",
+    "sales-strategist",
+    "startup-validation-specialist"
+  ],
+  "skills": [
+    "business-model-analysis",
+    "capacity-planner",
+    "cfo-advisor",
+    "chief-of-staff",
+    "competitive-intel",
+    "competitors",
+    "financial-analyst",
+    "marketing-plan",
+    "product-marketing",
+    "revenue-operations",
+    "supplier-comparison",
+    "wholesale-b2b-sales"
+  ],
+  "steps": [
+    {
+      "id": "research",
+      "name": "Market and competitor research",
+      "agent": "market-research-analyst",
+      "skills": [
+        "competitive-intel",
+        "competitors"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "market.md"
+      ]
+    },
+    {
+      "id": "model",
+      "name": "Business model",
+      "agent": "startup-validation-specialist",
+      "skills": [
+        "business-model-analysis"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "model.md"
+      ]
+    },
+    {
+      "id": "gtm",
+      "name": "Go-to-market plan",
+      "agent": "marketing-strategist",
+      "skills": [
+        "marketing-plan",
+        "product-marketing"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "action": "draft",
+      "outputs": [
+        "gtm.md"
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales plan",
+      "agent": "sales-strategist",
+      "skills": [
+        "wholesale-b2b-sales",
+        "revenue-operations"
+      ],
+      "depends_on": [
+        "research"
+      ],
+      "action": "draft",
+      "outputs": [
+        "sales-plan.md"
+      ]
+    },
+    {
+      "id": "ops",
+      "name": "Operations plan",
+      "agent": "operations-manager",
+      "skills": [
+        "capacity-planner",
+        "supplier-comparison"
+      ],
+      "depends_on": [
+        "model"
+      ],
+      "action": "draft",
+      "outputs": [
+        "ops-plan.md"
+      ]
+    },
+    {
+      "id": "financials",
+      "name": "Financial projections",
+      "agent": "finance-lead",
+      "skills": [
+        "financial-analyst",
+        "cfo-advisor"
+      ],
+      "depends_on": [
+        "model",
+        "gtm",
+        "sales",
+        "ops"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "financials.md"
+      ]
+    },
+    {
+      "id": "assemble",
+      "name": "Assemble and review plan",
+      "agent": "chief-of-staff",
+      "skills": [
+        "chief-of-staff"
+      ],
+      "depends_on": [
+        "financials"
+      ],
+      "action": "review",
+      "outputs": [
+        "business-plan.md"
+      ]
+    }
+  ],
+  "approval_gates": [],
+  "outputs": [
+    "business-plan.md (templates/business-plans/business-plan.md)"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "projections reconcile: revenue drivers match sales and marketing plans",
+    "assumptions table present",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

@@ -1,0 +1,181 @@
+{
+  "id": "marketing-campaign-planning",
+  "name": "Marketing campaign planning",
+  "version": "1.0.0",
+  "category": "marketing-campaigns",
+  "description": "Campaign plan from objective to channel plan, assets and measurement.",
+  "triggers": [
+    "marketing campaign",
+    "campaign plan"
+  ],
+  "inputs": [
+    {
+      "name": "objective",
+      "type": "string",
+      "required": true,
+      "description": "campaign objective and KPI"
+    },
+    {
+      "name": "budget",
+      "type": "number",
+      "required": true,
+      "description": "budget"
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "campaign dates"
+    }
+  ],
+  "agents": [
+    "finance-lead",
+    "marketing-analytics-specialist",
+    "marketing-strategist"
+  ],
+  "skills": [
+    "ads",
+    "analytics",
+    "campaign-analytics",
+    "copywriting",
+    "customer-research",
+    "emails",
+    "financial-analyst",
+    "launch",
+    "marketing-plan",
+    "product-marketing",
+    "social"
+  ],
+  "steps": [
+    {
+      "id": "audience",
+      "name": "Audience and insight",
+      "agent": "marketing-strategist",
+      "skills": [
+        "customer-research",
+        "product-marketing"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "audience.md"
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Channel plan and budget split",
+      "agent": "marketing-strategist",
+      "skills": [
+        "marketing-plan",
+        "ads"
+      ],
+      "depends_on": [
+        "audience"
+      ],
+      "action": "draft",
+      "outputs": [
+        "campaign-plan.md"
+      ]
+    },
+    {
+      "id": "budget-check",
+      "name": "Budget and ROI sanity check",
+      "agent": "finance-lead",
+      "skills": [
+        "financial-analyst"
+      ],
+      "depends_on": [
+        "plan"
+      ],
+      "action": "review",
+      "outputs": [
+        "budget-check.md"
+      ]
+    },
+    {
+      "id": "assets",
+      "name": "Copy and creative briefs",
+      "agent": "marketing-strategist",
+      "skills": [
+        "copywriting",
+        "emails",
+        "social"
+      ],
+      "depends_on": [
+        "plan"
+      ],
+      "action": "draft",
+      "outputs": [
+        "assets.md"
+      ]
+    },
+    {
+      "id": "measurement",
+      "name": "Tracking and KPI plan",
+      "agent": "marketing-analytics-specialist",
+      "skills": [
+        "analytics",
+        "campaign-analytics"
+      ],
+      "depends_on": [
+        "plan"
+      ],
+      "action": "draft",
+      "outputs": [
+        "measurement.md"
+      ]
+    },
+    {
+      "id": "launch",
+      "name": "Launch campaign",
+      "agent": "marketing-strategist",
+      "skills": [
+        "launch"
+      ],
+      "depends_on": [
+        "assets",
+        "measurement",
+        "budget-check"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "launch-log.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-launch",
+      "before_step": "launch",
+      "reason": "spends budget and publishes content",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "campaign-plan.md",
+    "assets.md",
+    "measurement.md"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "budget split sums to total",
+    "each channel has KPI and stop-loss rule",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

@@ -1,0 +1,183 @@
+{
+  "id": "startup-idea-validation",
+  "name": "Startup idea validation",
+  "version": "1.0.0",
+  "category": "startup-launch",
+  "description": "Evidence-based go/pivot/stop on a new venture or product idea.",
+  "triggers": [
+    "validate idea",
+    "is this a good business idea",
+    "new venture"
+  ],
+  "inputs": [
+    {
+      "name": "idea",
+      "type": "string",
+      "required": true,
+      "description": "one-sentence idea"
+    },
+    {
+      "name": "target_customer",
+      "type": "string",
+      "required": true,
+      "description": "who it is for"
+    },
+    {
+      "name": "geography",
+      "type": "string",
+      "required": true,
+      "description": "market(s)"
+    },
+    {
+      "name": "budget",
+      "type": "number",
+      "required": false,
+      "description": "validation budget"
+    }
+  ],
+  "agents": [
+    "ai-ceo-strategist",
+    "market-research-analyst",
+    "marketing-strategist",
+    "startup-validation-specialist"
+  ],
+  "skills": [
+    "business-model-analysis",
+    "ceo-advisor",
+    "competitive-teardown",
+    "competitors",
+    "copywriting",
+    "customer-research",
+    "decision-logger",
+    "experiment-designer",
+    "launch",
+    "startup-idea-validation"
+  ],
+  "steps": [
+    {
+      "id": "market",
+      "name": "Market and problem research",
+      "agent": "market-research-analyst",
+      "skills": [
+        "startup-idea-validation",
+        "customer-research"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "market-research.md"
+      ]
+    },
+    {
+      "id": "competition",
+      "name": "Competitor scan",
+      "agent": "market-research-analyst",
+      "skills": [
+        "competitors",
+        "competitive-teardown"
+      ],
+      "depends_on": [],
+      "action": "research",
+      "outputs": [
+        "competitors.md"
+      ]
+    },
+    {
+      "id": "model",
+      "name": "Business model and unit economics",
+      "agent": "startup-validation-specialist",
+      "skills": [
+        "business-model-analysis"
+      ],
+      "depends_on": [
+        "market",
+        "competition"
+      ],
+      "action": "analysis",
+      "outputs": [
+        "business-model.md"
+      ]
+    },
+    {
+      "id": "experiments",
+      "name": "Riskiest assumptions and experiment designs",
+      "agent": "startup-validation-specialist",
+      "skills": [
+        "startup-idea-validation",
+        "experiment-designer"
+      ],
+      "depends_on": [
+        "model"
+      ],
+      "action": "draft",
+      "outputs": [
+        "experiments.md"
+      ]
+    },
+    {
+      "id": "run-experiments",
+      "name": "Launch smoke test / outreach experiments",
+      "agent": "marketing-strategist",
+      "skills": [
+        "launch",
+        "copywriting"
+      ],
+      "depends_on": [
+        "experiments"
+      ],
+      "action": "external_action",
+      "outputs": [
+        "experiment-log.md"
+      ]
+    },
+    {
+      "id": "verdict",
+      "name": "Verdict and review",
+      "agent": "ai-ceo-strategist",
+      "skills": [
+        "ceo-advisor",
+        "decision-logger"
+      ],
+      "depends_on": [
+        "experiments"
+      ],
+      "action": "review",
+      "outputs": [
+        "idea-validation-report.md"
+      ]
+    }
+  ],
+  "approval_gates": [
+    {
+      "id": "gate-run-experiments",
+      "before_step": "run-experiments",
+      "reason": "spends money and/or publishes pages or contacts people",
+      "approver": "human"
+    }
+  ],
+  "outputs": [
+    "idea-validation-report.md (go/pivot/stop, confidence, evidence)"
+  ],
+  "failure_handling": [
+    {
+      "when": "required input or data export missing",
+      "then": "stop the step, list what is missing, ask the user; do not fabricate data"
+    },
+    {
+      "when": "a step output fails its verification",
+      "then": "retry once with the reviewer's notes; if it fails again escalate to the user"
+    },
+    {
+      "when": "departments recommend conflicting actions",
+      "then": "apply skills/executive/company-orchestrator/references/conflict-resolution.md"
+    }
+  ],
+  "verification": [
+    "pass/fail thresholds were written before experiments ran",
+    "TAM/SAM/SOM shows formula and sources",
+    "every quantitative claim cites a source file, dataset or URL, or is labelled assumption",
+    "no personal data, credentials or confidential records appear in outputs",
+    "every external action is listed under approvals and none was executed without approval"
+  ],
+  "data_policy": "synthetic or user-provided exports only; read-only integrations unless a gate approves a write"
+}

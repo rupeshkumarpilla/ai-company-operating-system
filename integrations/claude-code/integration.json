@@ -1,0 +1,45 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "purpose": "Host runtime that loads skills, agents and runs the orchestrator.",
+  "capabilities": [
+    "load skills and agents",
+    "run workflows",
+    "subagent dispatch (main session only)"
+  ],
+  "permissions": {
+    "read": [
+      "project files"
+    ],
+    "write": [
+      "project files in the working repo"
+    ]
+  },
+  "authentication": "Anthropic account login in Claude Code",
+  "dependencies": [
+    {
+      "name": "Claude Code",
+      "url": "https://docs.claude.com/en/docs/claude-code",
+      "type": "cli",
+      "licence": "proprietary",
+      "official": true,
+      "note": ""
+    }
+  ],
+  "setup": [
+    "Clone repo",
+    "Run `python3 scripts/install.py --target <project>/.claude --departments ...`",
+    "Open the project in Claude Code"
+  ],
+  "security": [
+    "Use project-level install, not global, until reviewed",
+    "Keep permission mode at default/ask for external tools",
+    "Review .claude/settings.json allow-lists"
+  ],
+  "status": "documented (install script tested against a temp directory; not tested inside Claude Code in CI)",
+  "paid_requirements": "none",
+  "risk": "medium",
+  "write_actions_require_approval": true,
+  "used_by_agents": [],
+  "secrets_in_repo": false
+}

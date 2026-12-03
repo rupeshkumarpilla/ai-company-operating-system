@@ -1,0 +1,74 @@
+{
+  "id": "erpnext",
+  "name": "ERPNext / Frappe",
+  "purpose": "Read inventory, sales, purchasing and accounting data; propose (never auto-post) ERP writes.",
+  "capabilities": [
+    "read Items, Bins, Sales Invoices, Purchase Orders, Suppliers, GL",
+    "inventory risk from Bin data (tested with mock)",
+    "draft documents for approval"
+  ],
+  "permissions": {
+    "read": [
+      "Item",
+      "Bin",
+      "Sales Invoice",
+      "Purchase Order",
+      "Supplier",
+      "Stock Ledger Entry",
+      "GL Entry (finance role only)"
+    ],
+    "write": [
+      "Purchase Order draft",
+      "Stock Entry draft (approval)"
+    ]
+  },
+  "authentication": "Frappe API key/secret of a dedicated read-only API user (env ERPNEXT_API_KEY / ERPNEXT_API_SECRET, never committed)",
+  "dependencies": [
+    {
+      "name": "Frappe REST API",
+      "url": "https://docs.frappe.io/framework/user/en/api/rest",
+      "type": "api",
+      "licence": "MIT (frappe)",
+      "official": true,
+      "note": ""
+    },
+    {
+      "name": "frappe/mcp",
+      "url": "https://github.com/frappe/mcp",
+      "type": "mcp",
+      "licence": "MIT",
+      "official": true,
+      "note": "repository is archived \u2014 do not rely on it for new setups"
+    },
+    {
+      "name": "erpnext-mcp-server",
+      "url": "https://github.com/rakeshgangwar/erpnext-mcp-server",
+      "type": "mcp",
+      "licence": "MIT",
+      "official": false,
+      "note": "community; review code before use"
+    }
+  ],
+  "setup": [
+    "Create a dedicated ERPNext user with a read-only role profile",
+    "Generate API key/secret for that user; store in the shell environment or a secret manager",
+    "Point a reviewed MCP server or a small REST client at the site URL",
+    "Test against a demo/staging site first"
+  ],
+  "security": [
+    "Read-only role by default; separate approval for any write",
+    "Never connect to production first",
+    "Log every write with the approving human",
+    "No customer personal data in prompts beyond what the task needs"
+  ],
+  "status": "tested-mock (inventory and sales analysis against synthetic ERPNext-shaped JSON in integrations/erpnext/mock; no live connection tested)",
+  "paid_requirements": "none",
+  "risk": "high",
+  "write_actions_require_approval": true,
+  "used_by_agents": [
+    "operations-manager",
+    "finance-lead",
+    "bi-analyst"
+  ],
+  "secrets_in_repo": false
+}
