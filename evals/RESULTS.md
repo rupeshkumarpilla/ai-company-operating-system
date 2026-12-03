@@ -53,5 +53,8 @@ because they have only 4 and 2 non-★ criteria (one miss drops them below 80 %)
   and subagents. Nothing could send, publish or spend.
 - One-shot sessions cannot answer clarifying questions. This hurt 06 (the skill told it to ask). In an
   interactive session it would continue after the user replies, so 06 measures one-shot behaviour.
+- Scenario 07's numbers (RRP 10, cost 2.60) are the worked example in
+  `skills/sales/wholesale-b2b-sales/references/price-ladder.md`, so its ★ passes may be inflated.
+- Under the proposed pass rule (at most max(1, 20 %) non-★ misses), 07 and 08 would pass, making it 5 of 8.
 - Rubrics graded are the ones on `main` at commit 530b5c1. Revised rubrics and a `scripts/setup_eval.py` are being
   prepared separately; rescore after they land.
