@@ -85,7 +85,7 @@
       "repo": "https://github.com/alirezarezvani/claude-skills",
       "licence": "MIT",
       "status": "install-as-plugin",
-      "reason": "Only 33 business skills vendored; the rest (engineering, regulated-industry QMS, research) can be installed per plugin.",
+      "reason": "Only 32 business skills vendored; the rest (engineering, regulated-industry QMS, research) can be installed per plugin.",
       "install": "/plugin marketplace add alirezarezvani/claude-skills  then  /plugin install <plugin>@claude-code-skills",
       "verified": "VERIFIED.md and tree inspected 2026-12-03"
     }

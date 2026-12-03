@@ -36,11 +36,11 @@ standard library only (nothing was installed on your Mac).
 | Repository | Licence | Decision |
 |---|---|---|
 | VoltAgent/awesome-agent-skills | MIT | referenced (index only, no skills) |
-| alirezarezvani/claude-skills | MIT | **imported** 33 skills |
+| alirezarezvani/claude-skills | MIT | **imported** 32 skills |
 | coreyhaines31/marketingskills | MIT | **imported** 23 skills |
 | bwerneckm/startup-skills | unclear: README says MIT, no LICENSE file | referenced only |
 | astDeniss/business-skills | unclear: README says MIT, no LICENSE file or copyright holder | referenced only |
-| anthropics/skills | Apache-2.0 per skill | **imported** 7 skills |
+| anthropics/skills | Apache-2.0 per skill | **imported** 8 skills |
 | vercel-labs/agent-skills | unclear at repo level | referenced; guideline text taken from the MIT repo below |
 | vercel-labs/web-interface-guidelines | MIT | **imported** guideline document |
 | Leonxlnx/taste-skill | MIT | referenced (39 MB of assets) |
@@ -59,13 +59,13 @@ gaps are filled with original skills.
 - **marketingskills (MIT, 23):** marketing-plan, seo-audit, ai-seo, content-strategy, copywriting, copy-editing,
   social, emails, cro, analytics, ads, ad-creative, competitor-profiling, conversion-tracking, product-marketing,
   customer-research, competitors, pricing, launch, prospecting, cold-email, sales-enablement, churn-prevention
-- **claude-skills (MIT, 33):** ceo-advisor, chief-of-staff, competitive-intel, strategic-alignment,
+- **claude-skills (MIT, 32):** ceo-advisor, chief-of-staff, competitive-intel, strategic-alignment,
   scenario-war-room, decision-logger, product-manager-toolkit, product-discovery, product-strategist,
   roadmap-communicator, experiment-designer, competitive-teardown, ux-researcher-designer, ui-design-system,
   financial-analyst, month-end-close, cfo-advisor, commercial-forecaster, channel-economics, deal-desk,
   rfp-responder, revenue-operations, customer-success-manager, procurement-optimizer, vendor-management,
   capacity-planner, process-mapper, coo-advisor, product-analytics, campaign-analytics, chro-advisor, knowledge-ops
-- **anthropics/skills (Apache-2.0, 7):** frontend-design, webapp-testing, mcp-builder, xlsx, docx, pdf, pptx, skill-creator
+- **anthropics/skills (Apache-2.0, 8):** frontend-design, webapp-testing, mcp-builder, xlsx, docx, pdf, pptx, skill-creator
 
 Security review: all vendored Python scripts use only the standard library and make no network calls.
 Paid or external mentions: optional Ahrefs (marketing-plan), optional ElevenLabs and similar (ad-creative),
