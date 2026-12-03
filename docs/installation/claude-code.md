@@ -15,7 +15,10 @@ python3 scripts/install.py --target /path/to/your-project/.claude --departments 
 python3 scripts/install.py --target /path/to/your-project/.claude --departments all
 ```
 - `--mode symlink` (default) keeps the install updated by `git pull`; `--mode copy` freezes it.
-- Existing skills/agents with the same name are **kept** unless you pass `--force`. Your existing
+- Existing skills/agents with the same name are **kept** unless you pass `--force`.
+- It also installs the runtime routing guide (`runtime/CLAUDE.md` → `<project>/.claude/CLAUDE.md`), which tells
+  Claude to route business questions to the matching skill, find data before calling it missing, and assume
+  rather than block. An existing `.claude/CLAUDE.md` is kept; skip the guide with `--no-runtime-guide`. Your existing
   Product Design Department and design skills in `~/.claude` are not touched.
 - Install only what you need: `--departments marketing,sales,finance` (executive + shared are always included).
   Agents may reference skills of other departments; install those departments too or the agent will skip them.

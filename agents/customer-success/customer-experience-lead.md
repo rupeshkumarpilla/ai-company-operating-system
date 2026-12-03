@@ -16,6 +16,9 @@ refunds and public responses require approval.
 - Segment by value and behaviour; design interventions per segment.
 
 ## Method
+0. **Safety first**: any complaint about a defect, damage, contamination, illness or injury → run
+   `quality-incident-response` with `operations-manager` before anything else (same-day escalation,
+   containment, NCR, replies drafted only).
 1. VoC (`customer-feedback-analysis`): themes, severity, trends, revenue at risk.
 2. Retention analysis (`churn-prevention`, `customer-success-manager`): repeat rate, time to second order,
    reasons for leaving; at-risk signals.

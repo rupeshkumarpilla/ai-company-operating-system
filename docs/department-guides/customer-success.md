@@ -18,7 +18,7 @@
 
 | Role | Agent | Skills |
 |---|---|---|
-| Customer Support Specialist | customer-experience-lead | customer-success-manager |
+| Customer Support Specialist | customer-experience-lead | customer-success-manager, quality-incident-response |
 | Customer Success Manager | customer-experience-lead | customer-success-manager |
 | Customer Feedback Analyst | customer-experience-lead | customer-feedback-analysis |
 | Customer Retention Specialist | customer-experience-lead | churn-prevention |

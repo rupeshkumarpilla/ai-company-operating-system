@@ -266,5 +266,47 @@ class Units(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-3000:])
 
 
+
+class RuntimeGuide(unittest.TestCase):
+    """Eval run 1 fixes: routing guide installed with the skills."""
+
+    def run_install(self, d, *extra):
+        return subprocess.run([sys.executable, "-I", str(ROOT / "scripts/install.py"), "--target", d,
+                               "--departments", "operations", "--mode", "copy", *extra], capture_output=True, text=True)
+
+    def test_installer_adds_guide_and_keeps_existing(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_install(d).returncode, 0)
+            guide = Path(d) / "CLAUDE.md"
+            self.assertIn("Route every business question", guide.read_text())
+            self.assertTrue((Path(d) / "skills/quality-incident-response/SKILL.md").exists())
+            guide.write_text("my own instructions")
+            self.run_install(d)
+            self.assertEqual(guide.read_text(), "my own instructions")  # never overwritten without --force
+
+    def test_installer_can_skip_guide(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.run_install(d, "--no-runtime-guide")
+            self.assertFalse((Path(d) / "CLAUDE.md").exists())
+
+    def test_guide_routes_failed_eval_topics(self):
+        text = (ROOT / "runtime/CLAUDE.md").read_text()
+        for skill in ("sales-performance-analysis", "quality-incident-response", "startup-idea-validation",
+                      "company-orchestrator", "wholesale-b2b-sales"):
+            self.assertIn(f"`{skill}`", text)
+        self.assertIn("tests/fixtures/", text)  # data-discovery rule
+
+    def test_skill_fixes_present(self):
+        read = lambda p: (ROOT / p).read_text()
+        self.assertNotIn("blocks the work", read("skills/startup/startup-idea-validation/SKILL.md"))
+        self.assertIn("category- and country-dependent", read("skills/sales/wholesale-b2b-sales/SKILL.md"))
+        orch = read("skills/executive/company-orchestrator/SKILL.md")
+        self.assertIn("Never call a\n   baseline \"missing\"", orch)
+        self.assertLess(orch.index("Baseline research"), orch.index("**Frame**"))
+        self.assertIn("barely moved", read("skills/business-intelligence/sales-performance-analysis/SKILL.md"))
+        qir = read("skills/operations/quality-incident-response/SKILL.md")
+        for must in ("is / is-not", "**supplier**", "NCR", "qualified human"):
+            self.assertIn(must, qir)
+
 if __name__ == "__main__":
     unittest.main()

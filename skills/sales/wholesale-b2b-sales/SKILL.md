@@ -4,7 +4,7 @@ description: Build and run a wholesale / B2B sales motion for a product company 
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Wholesale & B2B Sales
@@ -21,6 +21,8 @@ target channels/regions, brand rules (where the brand must not appear, e.g. deep
 1. **Price ladder** (`references/price-ladder.md`): build it backwards from the intended shelf price:
    retail price → retailer margin → (distributor margin) → our wholesale price → our contribution after
    freight, samples, promo support and payment terms. Check our margin ≥ company floor at **every** tier.
+   Retailer and distributor margins are **category- and country-dependent**: state the range you used, where it
+   came from, and ask the user to verify it with real buyers before quoting prices.
 2. **Channel choice**: score each channel on margin per unit, volume potential, brand fit, cash cycle,
    operational load (EDI, labelling, compliance), and sales effort. Start with 1–2 channels.
 3. **Terms**: MOQ (≥ a case pack and covering pick-and-pack cost), volume tiers (discount funded by real
@@ -46,7 +48,8 @@ target channels/regions, brand rules (where the brand must not appear, e.g. deep
 - Distributor only when you cannot reach accounts directly at acceptable cost; their margin must be budgeted.
 
 ## Quality bar
-- [ ] Price ladder table with every party's margin and our contribution per tier.
+- [ ] Price ladder table with every party's margin and our contribution per tier; margin assumptions flagged as
+  category/country-dependent and to be verified with buyers.
 - [ ] Terms sheet complete and cash impact quantified.
 - [ ] Target list scored, sourced, business data only.
 - [ ] Pipeline maths from target back to activity per week.

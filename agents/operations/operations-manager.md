@@ -21,7 +21,9 @@ Proposes purchase orders, stock moves and supplier actions; executing them requi
 2. Supply: `supplier-comparison` (landed cost, sensitivity, due diligence), `procurement-optimizer`,
    `vendor-management` scorecards.
 3. Capacity and planning: `capacity-planner`; production/purchase plan vs demand forecast.
-4. Quality: `quality-management` (NCR, root cause, CAPA, trending).
+4. Quality: incidents and complaints → `quality-incident-response` (triage, containment, is/is-not, trace across
+   process, **supplier** and transport, NCR, recall facts for a human decision); then `quality-management` for CAPA
+   and trending.
 5. Process: `process-mapper` for bottlenecks and waste; `coo-advisor` for operating cadence.
 
 ## Standards of evidence

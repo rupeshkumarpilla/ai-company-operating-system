@@ -34,7 +34,7 @@ value. Personal data must be removed before analysis (names, emails, phones, add
    operations; expectations/messaging → marketing; service → CX. Each with metric and owner.
 
 ## Decision rules
-- Any safety or health mention → escalate same day regardless of frequency.
+- Any safety or health mention → escalate same day regardless of frequency and run `quality-incident-response`.
 - n < 30 for a segment → directional only; don't compare percentages.
 - A theme rising ≥ 50 % period-on-period with n ≥ 20 → investigate root cause this cycle.
 - Praise themes are inputs to marketing copy (with permission rules) — not only complaints matter.

@@ -411,6 +411,7 @@
         "role": "Quality Management Specialist",
         "agent": "operations-manager",
         "skills": [
+          "quality-incident-response",
           "quality-management"
         ]
       },
@@ -436,7 +437,8 @@
         "role": "Customer Support Specialist",
         "agent": "customer-experience-lead",
         "skills": [
-          "customer-success-manager"
+          "customer-success-manager",
+          "quality-incident-response"
         ]
       },
       {
