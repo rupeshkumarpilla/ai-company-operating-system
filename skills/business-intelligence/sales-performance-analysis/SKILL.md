@@ -1,30 +1,55 @@
 ---
 name: sales-performance-analysis
-description: Analyse sales performance from transaction exports (ERPNext, Shopify, CSV) — revenue trend, month-on-month growth, channel/region mix, top and bottom SKUs, customer concentration — and turn it into findings and actions. Use when asked how sales are doing, why sales dropped or grew, or for a sales performance report.
+description: Diagnose sales performance from transaction exports (ERPNext, Shopify, CSV) — trend and growth, price-volume-mix revenue bridge, new vs returning customers, channel/region/SKU mix, customer concentration (top-5 share, HHI) and data quality — and turn it into quantified findings and actions. Use when asked how sales are doing, why sales dropped or grew, for a sales performance report, or before setting sales targets.
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 1.0.0
+  version: 2.0.0
 ---
 
 # Sales Performance Analysis
 
-## Inputs
-A CSV with `date, sku, qty, revenue` (+ optional `channel, region, customer`). Export from the ERP/ecommerce
-integration in read-only mode, or use synthetic data in `tests/fixtures/` for practice.
+## When to use
+Any "how are sales / why did revenue change" question. For margin questions add
+`product-profitability-analysis`; for pipeline/forecast use `revenue-operations` / `commercial-forecaster`.
 
-## Process
-1. Run `python3 scripts/sales_performance.py <file.csv> --json`.
-2. Check data quality first: date range, gaps, returns/negative lines, currency consistency. State issues.
-3. Interpret: trend (≥ 3 months before calling a trend), seasonality, mix shifts, concentration risk
-   (top-5 customer share > 50 % is a risk), SKU long tail.
-4. Explain *why* with evidence (price, volume, mix, new/lost customers). Separate facts from hypotheses.
-5. Recommend 3–5 actions, each with owner department, expected impact, metric and confidence.
+## Inputs
+Transaction lines `date, sku, qty, revenue` + optional `channel, region, customer` (net of discounts; state
+whether returns and tax are included). ≥ 3 months for trends; 13+ months to separate seasonality.
+
+## Method
+1. `python3 scripts/sales_performance.py sales.csv --json`.
+2. **Data quality first**: months covered, zero/negative lines, gaps, currency mixing, duplicate orders,
+   definition changes. If quality issues touch > 2 % of revenue, report them before any conclusion.
+3. **Revenue bridge** (last two months, from `pvm_bridge_last_two_months`): price + volume + mix + new SKUs +
+   lost SKUs = total change. The largest absolute component is the headline driver.
+4. **Customer engine**: revenue from new vs returning customers; if growth relies on new customers while
+   returning revenue falls, flag retention (route to `churn-prevention`).
+5. **Concentration**: top-5 share and HHI (< 1,500 unconcentrated; 1,500–2,500 moderate; > 2,500 high —
+   antitrust convention, used here as a heuristic). High concentration = key-account risk.
+6. **Mix**: channel/region/SKU shares and their change; Pareto of SKUs.
+7. **Root cause**: for the headline driver, drill down one level (which SKU/channel/region/customer) and
+   check one external cause (seasonality, price change, stockout from `inventory-risk-analysis`, campaign
+   timing). Separate facts from hypotheses.
+8. **Actions**: 3–5, each tied to a driver with sized impact (e.g. "recover volume on SKU-A: +X/month if
+   stock-outs eliminated [calc]"), owner, metric, date.
+
+## Decision rules
+- < 3 months of data → no trend claims; describe only.
+- Growth explained mostly by price with falling volume → warn about elasticity and churn risk.
+- Volume decline concentrated in one SKU with stock-outs → supply problem, not demand; route to operations.
+- Top-5 share > 50 % or HHI > 2,500 → add a key-account risk and diversification action.
+- Month-on-month moves within normal noise (compare to the typical monthly change) → don't over-interpret.
+
+## Quality bar
+- [ ] Data-quality note first. [ ] Bridge components sum to total change.
+- [ ] Headline driver identified with drill-down evidence. [ ] Concentration quantified.
+- [ ] Actions sized, owned, dated. [ ] No customer personal data in the report.
+
+## Failure modes
+Calling a trend from one month; confusing price with mix effects; ignoring stock-outs as a cause; averaging
+away a big-customer loss; presenting gross revenue as net; correlation stories without a mechanism.
 
 ## Output
-`templates/financial-reports/sales-performance-report.md` structure: headline, KPIs table, findings, actions,
-data caveats.
-
-## Do not
-- Do not extrapolate a trend from one month.
-- Do not include customer personal data in reports; aggregate or pseudonymize.
+`templates/financial-reports/sales-performance-report.md`: headline, KPI table, revenue bridge table,
+drivers with evidence, actions, data caveats.

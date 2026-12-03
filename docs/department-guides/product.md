@@ -4,7 +4,7 @@
 
 ## Agents
 
-- **product-manager** (original) — Product Manager, Product Researcher and Roadmap Planner. Use for product requirements (PRDs), discovery, prioritisation, roadmaps, launch readiness and product 
+- **product-manager** (original) — Senior Product Manager (also Product Researcher and Roadmap Planner). Use for problem discovery, product requirements (PRDs) with acceptance criteria, prioritis
 
 ## Skills
 

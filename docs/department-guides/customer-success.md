@@ -4,14 +4,14 @@
 
 ## Agents
 
-- **customer-experience-lead** (original) — Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for feedback and review analysis, support playb
+- **customer-experience-lead** (original) — Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for voice-of-customer analysis, support playboo
 
 ## Skills
 
 | Skill | Origin | Licence | Scripts | Use when |
 |---|---|---|---|---|
 | [churn-prevention](../../skills/customer-success/churn-prevention/SKILL.md) | third-party | MIT | no | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, s |
-| [customer-feedback-analysis](../../skills/customer-success/customer-feedback-analysis/SKILL.md) | original | MIT (this repository) | no | Turn customer feedback — reviews, support tickets, surveys, NPS comments, returns reasons — into themed, quantified insights with representa |
+| [customer-feedback-analysis](../../skills/customer-success/customer-feedback-analysis/SKILL.md) | original | MIT (this repository) | no | Turn customer feedback — reviews, support tickets, surveys, NPS/CSAT comments, returns reasons — into a quantified voice-of-customer analysi |
 | [customer-success-manager](../../skills/customer-success/customer-success-manager/SKILL.md) | third-party | MIT | yes | Use when reviewing customer accounts for health, churn risk or expansion. Scores health with health_score_calculator.py, churn with churn_ri |
 
 ## Roles (customer-experience)

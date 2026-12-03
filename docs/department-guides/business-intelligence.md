@@ -4,7 +4,7 @@
 
 ## Agents
 
-- **bi-analyst** (original) — Business Intelligence lead covering Data Analyst, BI Analyst, Sales Intelligence, Forecasting and Dashboard Specialist roles. Use for KPI definitions, sales and
+- **bi-analyst** (original) — Business Intelligence lead covering Data Analyst, BI Analyst, Sales Intelligence, Forecasting and Dashboard Specialist roles. Use for KPI design and definitions
 - **business-analyst** (third-party) — Use when analyzing business processes, gathering requirements from stakeholders, or identifying process improvement opportunities to drive operational efficienc
 
 ## Skills
@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | [campaign-analytics](../../skills/business-intelligence/campaign-analytics/SKILL.md) | third-party | MIT | yes | Analyze campaign performance on the user's numbers: ROAS, CPA, ROI, multi-touch attribution and funnel drop-off. Use whenever the user asks  |
 | [product-analytics](../../skills/business-intelligence/product-analytics/SKILL.md) | third-party | MIT | yes | Use when defining product KPIs, building metric dashboards, running cohort or retention analysis, or interpreting feature adoption trends ac |
-| [sales-performance-analysis](../../skills/business-intelligence/sales-performance-analysis/SKILL.md) | original | MIT (this repository) | yes | Analyse sales performance from transaction exports (ERPNext, Shopify, CSV) — revenue trend, month-on-month growth, channel/region mix, top a |
+| [sales-performance-analysis](../../skills/business-intelligence/sales-performance-analysis/SKILL.md) | original | MIT (this repository) | yes | Diagnose sales performance from transaction exports (ERPNext, Shopify, CSV) — trend and growth, price-volume-mix revenue bridge, new vs retu |
 
 ## Roles (business-intelligence)
 

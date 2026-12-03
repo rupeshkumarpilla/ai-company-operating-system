@@ -5,9 +5,9 @@
 ## Agents
 
 - **agent-organizer** (third-party) — Use when you need to break a complex task into subtasks, match each to the capabilities of available subagents, and write a concrete team/workflow plan as Markd
-- **ai-ceo-strategist** (original) — AI CEO / Business Strategist. Use for company-level strategy, strategic planning, business development strategy, prioritising objectives and making trade-offs a
-- **chief-of-staff** (original) — Chief of Staff. Use to turn a consolidated plan into an execution tracker — owners, deadlines, dependencies, meeting agendas, status updates and decision logs —
-- **market-research-analyst** (original) — Market Intelligence and Business Research Analyst. Use for market sizing, industry and trend research, competitor landscapes, customer segment research and evid
+- **ai-ceo-strategist** (original) — AI CEO / Business Strategist (also Strategic Planning and Business Development strategy). Use for company-level strategy, where-to-play/how-to-win choices, prio
+- **chief-of-staff** (original) — Chief of Staff. Use to turn plans into execution — owners, deadlines, dependencies, operating cadence, meeting agendas, status reports and decision logs — and a
+- **market-research-analyst** (original) — Market Intelligence, Business Research, Prospect and Supplier desk research. Use for market sizing, industry and trend analysis, competitor landscapes and teard
 
 ## Skills
 
@@ -18,7 +18,7 @@
 | [company-orchestrator](../../skills/executive/company-orchestrator/SKILL.md) | original | MIT (this repository) | no | Coordinate the AI Company OS across departments for a business objective (e.g. "increase company sales", "launch product X", "prepare the mo |
 | [competitive-intel](../../skills/executive/competitive-intel/SKILL.md) | third-party | MIT | no | Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracking system that feeds positioni |
 | [decision-logger](../../skills/executive/decision-logger/SKILL.md) | third-party | MIT | yes | Use when logging a decision after a board meeting, reviewing past decisions or checking overdue actions. Keeps raw transcripts and approved  |
-| [monthly-business-review](../../skills/executive/monthly-business-review/SKILL.md) | original | MIT (this repository) | no | Prepare a monthly business review / management report that consolidates sales, marketing, finance, operations, customer and quality results  |
+| [monthly-business-review](../../skills/executive/monthly-business-review/SKILL.md) | original | MIT (this repository) | no | Prepare a monthly or quarterly business review / management report that consolidates sales, marketing, finance, operations, customer and qua |
 | [scenario-war-room](../../skills/executive/scenario-war-room/SKILL.md) | third-party | MIT | yes | Use for compound what-if questions ('what if X and Y both happen?') with major downside across functions. Models cascading scenarios with sc |
 | [strategic-alignment](../../skills/executive/strategic-alignment/SKILL.md) | third-party | MIT | yes | Use when teams pull in different directions, OKRs don't connect or departments optimize locally. Maps the strategy cascade and finds orphan  |
 

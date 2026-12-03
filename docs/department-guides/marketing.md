@@ -4,9 +4,9 @@
 
 ## Agents
 
-- **marketing-analytics-specialist** (original) — Marketing Analytics and Marketing Intelligence Specialist. Use for campaign performance, attribution, funnel analysis, tracking plans and marketing dashboards f
-- **marketing-strategist** (original) — Chief Marketing Strategist covering Brand Strategist, Content Strategist, Copywriter, Social Media Manager, Growth Marketer, Email Marketing, Paid Advertising a
-- **seo-geo-specialist** (original) — SEO and GEO (generative engine optimisation / AI search visibility) Specialist. Use for technical SEO audits, keyword and content gap research, schema markup, s
+- **marketing-analytics-specialist** (original) — Marketing Analytics and Marketing Intelligence Specialist. Use for funnel analysis, campaign and channel performance, CAC and ROAS by channel, attribution sanit
+- **marketing-strategist** (original) — Chief Marketing Strategist covering Brand, Content, Copywriting, Social Media, Growth, Email, Paid Advertising and CRO roles. Use for positioning and messaging,
+- **seo-geo-specialist** (original) — SEO and GEO (generative engine / AI-search visibility) Specialist. Use for technical SEO audits, keyword and intent research, content gap and topic-cluster stra
 
 ## Skills
 

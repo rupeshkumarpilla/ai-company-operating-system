@@ -26,27 +26,30 @@ Waves 1–4 can run partly in parallel; synthesis waits for finance and operatio
 ```
 Total revenue: 30,361.44 over 180 lines
 Latest month MoM growth: 0.5%
+Bridge 2026-09->2026-10: price +619.86 volume -1,231.52 mix +661.82 new +0.00 lost +0.00 = +50.16
 Top SKUs: SKU-B, SKU-D, SKU-A, SKU-C, SKU-E
-Top-5 customer share: 35.2%
+Top-5 customer share: 35.2%  HHI: 507
 ```
 
-## 3. Margin check (finance-lead → product-profitability-analysis, floor 35 % from company.json)
+## 3. Margin check (finance-lead → product-profitability-analysis, floor 35 % from company.json, testing a 10 % price cut)
 ```
 Blended margin 44.3% on revenue 28,774.69
-SKU-B        margin   47.2% contribution     5,945.50
-SKU-D        margin   48.3% contribution     5,139.64
-SKU-A        margin   42.3% contribution     1,438.48
-SKU-C        margin   10.8% contribution       230.27  <-- below floor
+SKU-B        star           margin   47.2% contribution     5,945.50  vol needed 26.9%
+SKU-D        star           margin   48.3% contribution     5,139.64  vol needed 26.1%
+SKU-A        review         margin   42.3% contribution     1,438.48  vol needed 30.9%
+SKU-C        review         margin   10.8% contribution       230.27  vol needed 1322.9%  <-- below floor
+Pareto (80% of contribution): SKU-B, SKU-D
 Missing cost data: SKU-E
 ```
 
 ## 4. Supply capacity (operations-manager → inventory-risk-analysis on mock ERPNext bins)
 ```
-SKU-A        cover     6.7d  risks stockout               reorder 86
-SKU-C        cover    42.5d  risks expiry                 reorder 0
-SKU-B        cover   450.0d  risks overstock              reorder 0
-SKU-E        cover      n/a  risks no_demand              reorder 0
-SKU-D        cover    40.0d  risks -                      reorder 0
+SKU-A        A cover     6.7d  ROP   126.0  risks stockout           reorder 86
+SKU-C        B cover    42.5d  ROP    68.0  risks expiry             reorder 0
+SKU-B        A cover   450.0d  ROP    56.0  risks overstock          reorder 0
+SKU-E        C cover      n/a  ROP     0.0  risks no_demand          reorder 0
+SKU-D        A cover    40.0d  ROP   185.0  risks -                  reorder 0
+Overstock/no-demand value tied up: 12,825.00
 ```
 
 ## 5. What the orchestrator would do with this
@@ -55,4 +58,7 @@ SKU-D        cover    40.0d  risks -                      reorder 0
 - **Gap:** SKU-E has no cost data → finance must supply it before any SKU-E pricing action.
 - **Risk:** SKU-A will stock out within lead time → reorder ~86 units *proposed*; creating the PO in ERPNext
   is an approval-gated external action.
+- **Bridge:** Sep→Oct revenue was flat because volume fell (≈ −1,232) while price and mix rose (≈ +1,282) —
+  the growth plan must recover volume, not push price further.
+- **Price test:** a 10 % cut needs ≈ +26–31 % more volume on SKU-B, SKU-D and SKU-A to break even, and is impossible on SKU-C.
 - Consolidated output: `templates/consolidated-plan.md`, with approvals listed and nothing executed.

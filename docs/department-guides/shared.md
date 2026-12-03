@@ -10,10 +10,10 @@
 
 | Skill | Origin | Licence | Scripts | Use when |
 |---|---|---|---|---|
-| [company-context](../../skills/shared/company-context/SKILL.md) | original | MIT (this repository) | no | Load, validate or create the active company's business context (company.json) and render the context files other skills read, such as .agent |
+| [company-context](../../skills/shared/company-context/SKILL.md) | original | MIT (this repository) | no | Load, validate, create or improve the active company's business context (company.json) and render the context files other skills read, such  |
 | [docx](../../skills/shared/docx/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Tr |
 | [pdf](../../skills/shared/pdf/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o |
 | [pptx](../../skills/shared/pptx/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch |
 | [skill-creator](../../skills/shared/skill-creator/SKILL.md) | third-party | Apache-2.0 | yes | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, ed |
-| [token-economy](../../skills/shared/token-economy/SKILL.md) | original | MIT (this repository) | no | Keep AI Company OS sessions cheap and focused — progressive skill discovery, selective loading, short agent briefs, file-based hand-offs and |
+| [token-economy](../../skills/shared/token-economy/SKILL.md) | original | MIT (this repository) | no | Keep AI Company OS sessions fast, cheap and focused without losing quality — progressive skill discovery, selective loading, short agent bri |
 | [xlsx](../../skills/shared/xlsx/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or |

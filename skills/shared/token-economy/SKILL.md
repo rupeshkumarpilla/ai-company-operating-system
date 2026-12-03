@@ -1,20 +1,44 @@
 ---
 name: token-economy
-description: Keep AI Company OS sessions cheap and focused — progressive skill discovery, selective loading, short agent briefs, file-based hand-offs and minimal agent spawning. Use when planning a multi-department run, when context is getting long, or when choosing which skills and agents to load.
+description: Keep AI Company OS sessions fast, cheap and focused without losing quality — progressive skill discovery, selective loading, short agent briefs, file-based hand-offs, deciding when to spawn subagents and when to work inline. Use when planning a multi-department run, when context is getting long, or when choosing which skills and agents to load.
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 1.0.0
+  version: 2.0.0
 ---
 
 # Token Economy
 
-1. **Discover progressively**: read `catalog/skills.json` (names + one-line descriptions) or
-   `docs/department-guides/<dept>.md`; open a SKILL.md only when it will be used now. Skill `references/` are
-   loaded only when the SKILL.md points to them for the current step.
-2. **Brief by reference**: agent briefs name skills and file paths; never paste skill or file bodies.
-3. **Hand off through files**: each step writes `out/<run-id>/<step>.md`; the next step reads only what it needs.
-   Summaries ≤ 15 lines go back to the orchestrator.
-4. **Spawn sparingly**: a subagent only for isolated heavy research or true parallelism. Short steps run inline.
-5. **Install selectively**: `scripts/install.py --departments marketing,sales` installs only what a company uses.
-6. **Never trade away** verification, security review or approval gates to save tokens.
+## When to use
+Planning any multi-step run; context above ~50 % of the window; deciding inline vs subagent.
+Not a reason to skip verification, evidence or approval gates.
+
+## Inputs
+The plan (steps, agents, skills), the size of source data, the context already loaded.
+
+## Method
+1. **Discover progressively**: `catalog/skills.json` (one-line descriptions) → department guide →
+   SKILL.md → a specific `references/` file. Stop at the shallowest level that answers the need.
+2. **Brief by reference**: paths and skill names, never pasted bodies (`company-orchestrator/references/briefing-template.md`).
+3. **Compute, don't read**: run the bundled scripts on large CSVs and read the JSON summary, not the raw rows.
+4. **Hand off through files**: `out/<run-id>/<step>.md`; return ≤ 15-line summaries upward.
+5. **Compress at milestones**: after each wave, write a 10-line state note (decisions, numbers, open questions)
+   and drop raw material from working memory.
+6. **Install selectively**: `scripts/install.py --departments …` only for departments the company uses.
+
+## Decision rules
+- Subagent only if the step is heavy (lots of reading/research) **and** independent, or needs isolation. Else inline.
+- Never two agents researching the same question; reuse prior outputs in `out/`.
+- Large file → grep/scripts first; read only the relevant range.
+- If a cut would remove evidence the decision needs, keep it — correctness beats brevity.
+
+## Quality bar
+- [ ] No skill loaded that the step did not use. [ ] Briefs ≤ 20 lines. [ ] Summaries ≤ 15 lines.
+- [ ] Verification and approval steps intact.
+
+## Failure modes
+Loading all skills "just in case"; pasting files into briefs; spawning a subagent per tiny task;
+re-researching what is already in `out/`; summarising away exact numbers or error messages.
+
+## Output
+A lean execution: the plan annotated inline/subagent per step, state notes per wave, and final deliverable unchanged in quality.

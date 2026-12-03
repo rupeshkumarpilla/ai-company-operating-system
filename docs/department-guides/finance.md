@@ -14,7 +14,7 @@
 | [commercial-forecaster](../../skills/finance/commercial-forecaster/SKILL.md) | third-party | MIT | yes | Use when building a bookings, ARR, pipeline or NRR forecast, or a commit, best-case and pipeline board number. Forecasts with bookings_forec |
 | [financial-analyst](../../skills/finance/financial-analyst/SKILL.md) | third-party | MIT | yes | Analyze financial statements, value a company with a DCF, explain budget variance, build rolling forecasts. Use whenever the user asks what  |
 | [month-end-close](../../skills/finance/month-end-close/SKILL.md) | third-party | MIT | yes | Use when running, planning or speeding up a month-end (or quarter-end) close — building or reviewing the close checklist and calendar, recon |
-| [product-profitability-analysis](../../skills/finance/product-profitability-analysis/SKILL.md) | original | MIT (this repository) | yes | Calculate per-product (SKU) contribution margin from sales and unit-cost data, flag products below a margin floor, and recommend price, cost |
+| [product-profitability-analysis](../../skills/finance/product-profitability-analysis/SKILL.md) | original | MIT (this repository) | yes | Calculate per-product (SKU) contribution margin from sales and unit-cost data, classify the portfolio (stars, volume drivers, niche, review) |
 
 ## Roles (finance)
 

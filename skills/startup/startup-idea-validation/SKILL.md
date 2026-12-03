@@ -1,28 +1,61 @@
 ---
 name: startup-idea-validation
-description: Validate a startup or new-product idea with evidence before building — problem, customer, market size, competition, willingness to pay, riskiest assumptions and cheap experiments — ending in a go / pivot / stop recommendation. Use for "is this a good idea", idea validation, new venture or new product-line evaluation.
+description: Validate a startup or new-product idea with evidence before building — problem severity, customer and buying trigger, bottom-up market size, competition and substitutes, willingness to pay, riskiest assumptions and cheap falsifiable experiments — ending in a go / pivot / stop recommendation with confidence. Use for "is this a good idea", idea validation, new venture or new product-line evaluation.
 license: MIT
 metadata:
   origin: original (ai-company-operating-system)
-  version: 1.0.0
+  version: 2.0.0
 ---
 
 # Startup Idea Validation
 
-## Inputs
-Idea in one sentence, target customer, geography, founder constraints (budget, time, skills) from company config.
+Goal: kill bad ideas cheaply and give good ones a sharp first test. Default stance: sceptical.
 
-## Process
-1. **Problem**: who has it, how often, how painful, current workaround and its cost. Evidence: forums, reviews,
-   search demand, interviews (use `customer-research`).
-2. **Market**: TAM/SAM/SOM bottom-up (units × price × reachable customers). Show the formula and sources.
-3. **Competition**: direct, indirect, "do nothing". Use `competitors` / `competitive-teardown`.
-4. **Business model**: see `business-model-analysis` — unit economics must plausibly work.
-5. **Riskiest assumptions**: list, rate impact × uncertainty, pick top 3.
-6. **Experiments**: for each top assumption, the cheapest test (landing page smoke test, concierge MVP,
-   pre-orders, 10 interviews) with pass/fail threshold set *before* running. Running ads, outreach or publishing a
-   page is an external action → approval gate.
-7. **Verdict**: go / pivot / stop, confidence, what would change the verdict.
+## When to use
+New venture, new product line, new market, or "should we build X". Not for optimising an existing product
+with traction — use `product-discovery` / `experiment-designer`.
+
+## Inputs
+Idea in one sentence; target customer; geography; founder constraints (budget, time, skills, cash runway);
+any existing evidence (interviews, waitlist, sales). Missing customer definition blocks the work — ask.
+
+## Method
+1. **Sharpen the idea** into: *For [specific customer] who [trigger/job], [product] [outcome] unlike
+   [current alternative] because [unfair advantage]*. If any bracket is vague, the idea is not yet testable.
+2. **Problem evidence** (`references/evidence-ladder.md`): score the problem on frequency, pain (time/money
+   lost), urgency, and current spend on workarounds. Search reviews, forums, search-volume trends,
+   job posts, competitor complaints. Distinguish *stated* interest from *revealed* behaviour (money, time).
+3. **Market size bottom-up**: SOM = reachable customers in 3 yrs × adoption % × annual revenue per customer.
+   Show each factor's source; triangulate with one top-down figure; report a range. Reject top-down-only TAM.
+4. **Competition and substitutes**: direct, indirect, "do nothing", DIY. For each: price, positioning,
+   weakness customers mention. A market with no alternatives usually means no problem or no budget.
+5. **Economics sanity check** with `business-model-analysis`: contribution margin per unit/customer, rough
+   CAC by likely channel, payback. If LTV:CAC < 1 under optimistic assumptions → stop or redesign the model.
+6. **Riskiest assumptions**: list desirability, viability, feasibility, and distribution assumptions; score
+   impact × uncertainty (1–5 each); take the top 3.
+7. **Experiments** (`references/experiment-menu.md`): cheapest test per assumption with hypothesis, metric,
+   **pass/fail threshold set before running**, sample size, cost, duration. Running ads, outreach or public
+   pages is an external action → approval gate.
+8. **Verdict**: go / pivot / stop with confidence and the evidence that would change it.
+
+## Decision rules
+- No evidence of current spending (money or significant time) on the problem → not validated, whatever people say.
+- Bottom-up SOM too small to reach the founder's revenue goal within the horizon → stop or widen the segment.
+- Contribution margin negative at target price → stop unless a credible cost path exists.
+- ≥ 2 of the top-3 assumptions untested → verdict is "test first", never "go".
+- Pre-orders/deposits beat sign-ups; sign-ups beat survey intent; survey intent is weak evidence.
+
+## Quality bar
+- [ ] One-sentence idea passes the bracket test.
+- [ ] Market size bottom-up with sources and range.
+- [ ] Competitor table with ≥ 3 alternatives including "do nothing".
+- [ ] Top-3 assumptions scored; each has a test with a pre-set threshold.
+- [ ] Verdict + confidence + "what would change my mind".
+
+## Failure modes
+Confirmation bias (only collecting supportive evidence); leading interview questions ("Would you buy…?");
+top-down TAM theatre ("1 % of a $10B market"); ignoring distribution — great product, no cheap channel;
+testing everything at once; moving the pass threshold after seeing results.
 
 ## Output
-`templates/business-plans/idea-validation-report.md`. Label every number as sourced or assumption.
+`templates/business-plans/idea-validation-report.md`, every number tagged `[source]/[calc]/[assumption]`.
