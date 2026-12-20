@@ -8,6 +8,7 @@ Usage:
   install.py --target <project>/.claude [--departments marketing,sales|all] [--mode copy|symlink]
              [--force] [--dry-run]
 
+--profile companies/<slug>/company.json applies its os_profile (departments + exclude_skills).
 Defaults: departments=all, mode=symlink (updates follow `git pull`).
 Also installs the runtime routing guide runtime/CLAUDE.md as <target>/CLAUDE.md (Claude Code reads
 .claude/CLAUDE.md as project instructions). An existing CLAUDE.md there is kept unless --force;
@@ -73,12 +74,21 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-runtime-guide", action="store_true")
+    ap.add_argument("--profile", type=Path, help="company.json whose os_profile selects departments and excludes skills")
     ap.add_argument("--home", type=Path, help="OS home to record in company-os.json (default: this repository)")
     a = ap.parse_args(argv)
     target = a.target.expanduser().resolve()
     results = {}
+    exclude = set()
+    if a.profile:
+        prof = json.loads(a.profile.read_text()).get("os_profile") or {}
+        if prof.get("departments"):
+            a.departments = ",".join(prof["departments"])
+        exclude = set(prof.get("exclude_skills", []))
     for d in departments(a.departments):
         for sk in sorted((ROOT / "skills" / d).glob("*/SKILL.md")) if (ROOT / "skills" / d).is_dir() else []:
+            if sk.parent.name in exclude:
+                continue
             r = place(sk.parent, target / "skills" / sk.parent.name, a.mode, a.force, a.dry_run)
             results.setdefault(r, []).append(f"skill:{sk.parent.name}")
         for ag in sorted((ROOT / "agents" / d).glob("*.md")) if (ROOT / "agents" / d).is_dir() else []:

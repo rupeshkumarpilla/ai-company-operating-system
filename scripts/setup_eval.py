@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_TOP = {".git", ".github", ".claude", "evals", "examples", "out", "CLAUDE.md", "PROGRESS.md",
                "GITHUB_BUILD_REPORT.md"}
+PROFILE = ROOT / "companies" / "honeish-example" / "company.json"  # eval company; its os_profile applies
 EXCLUDE_ANY = {"__pycache__", ".DS_Store", ".venv", "node_modules", ".ruff_cache", ".pytest_cache"}
 
 
@@ -49,7 +50,8 @@ def build(target: Path, force=False):
         shutil.rmtree(target)
     shutil.copytree(ROOT, target, ignore=ignore)
     r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/install.py"), "--target",
-                        str(target / ".claude"), "--mode", "copy", "--home", str(target)],
+                        str(target / ".claude"), "--mode", "copy", "--home", str(target),
+                        *(["--profile", str(PROFILE)] if PROFILE and PROFILE.exists() else [])],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit(f"install.py failed:\n{r.stderr}")

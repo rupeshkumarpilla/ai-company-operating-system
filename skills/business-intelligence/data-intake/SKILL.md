@@ -24,7 +24,8 @@ Wrong inputs give confident wrong answers. Check the file before the analysis, n
 2. **BLOCK** items: fix first (name columns with `--map`, split currencies, repair the export). Never analyse a
    file the check calls NOT USABLE.
 3. **WARN** items: decide and state each (returns netted, duplicates removed, ambiguous date order confirmed).
-4. Write the clean file: `--write-clean <name>.clean.csv`; run the analysis scripts on it.
+4. Write the clean file: `--write-clean <name>.clean.csv`; run the analysis scripts on it. Record the check with
+   `--manifest companies/<slug>/data-manifest.json` so later sessions find the data with one read.
 5. Put the stamp (`[data: file, first–last date, rows, checked date]`) at the top of the answer.
 
 ## Decision rules

@@ -160,3 +160,41 @@ class TestMarkerPolicy(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=Path.home()) as d:
             t = setup_eval.build(Path(d) / "proj")
             self.assertEqual(json.loads((t / ".claude/company-os.json").read_text())["home"], str(t.resolve()))
+
+
+class TestProfileManifestIndex(unittest.TestCase):
+    def test_profile_install_excludes_departments_and_skills(self):
+        with tempfile.TemporaryDirectory() as d:
+            t = Path(d) / ".claude"
+            r = run([str(ROOT / "scripts/install.py"), "--target", str(t), "--mode", "copy",
+                     "--profile", str(ROOT / "companies/honeish-example/company.json")])
+            self.assertEqual(r.returncode, 0, r.stderr)
+            names = {p.name for p in (t / "skills").iterdir()}
+            self.assertNotIn("frontend-design", names)      # design department not in profile
+            self.assertNotIn("rfp-responder", names)        # excluded skill
+            self.assertIn("company-memory", names)
+            self.assertIn("inventory-risk-analysis", names)
+
+    def test_profile_rejects_unknown_and_core_exclusions(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import company_config
+        cfg = json.loads((ROOT / "companies/honeish-example/company.json").read_text())
+        cfg["os_profile"] = {"departments": ["nope"], "exclude_skills": ["company-memory", "ghost"]}
+        errs = " ".join(company_config.validate(cfg))
+        for frag in ("unknown department nope", "unknown skill ghost", "company-memory is core"):
+            self.assertIn(frag, errs)
+
+    def test_compact_index_covers_everything_and_is_small(self):
+        idx = json.loads((ROOT / "catalog/index.json").read_text())
+        self.assertEqual(len(idx["skills"]), len(list(ROOT.glob("skills/*/*/SKILL.md"))))
+        self.assertLess((ROOT / "catalog/index.json").stat().st_size, (ROOT / "catalog/skills.json").stat().st_size / 3)
+
+    def test_manifest_records_checked_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "companies/x/data-manifest.json"
+            m.parent.mkdir(parents=True)
+            r = run([str(ROOT / "skills/business-intelligence/data-intake/scripts/data_check.py"),
+                     str(ROOT / "tests/fixtures/sales.csv"), "--kind", "sales", "--manifest", str(m)])
+            self.assertEqual(r.returncode, 0, r.stderr)
+            entry = next(iter(json.loads(m.read_text())["files"].values()))
+            self.assertEqual((entry["kind"], entry["rows"], entry["usable"]), ("sales", 180, True))

@@ -52,6 +52,13 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [ ] Owner: install from GitHub (`/plugin marketplace add …`, `/plugin install company-os@company-os`)
 - [ ] Owner: read-only pilot on a real, anonymised Shopify export with data-steward
 
+## Phase 2e — Token optimisation (2026-12-20)
+- [x] Benchmark harness + baseline/after (measured): session start −29 % tokens, benchmark cost −13 %
+- [x] Install profile, data manifest, compact index, dev token discipline
+- [ ] Repeat the benchmark with `--k`-style repeats before quoting smaller differences (single runs vary ±10 %)
+- [ ] Optional: plugin "lite" variant (plugins cannot filter per company today); dedupe department guides vs catalog
+- [ ] Rejected after research: vector DBs (chroma, lancedb), bm25s, repomix, langfuse — see the 2026-12-20 report
+
 ## Phase 3 — Depth
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)
 - [ ] Development department: evaluate wshobson/agents and obra/superpowers as installed plugins

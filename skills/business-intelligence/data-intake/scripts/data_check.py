@@ -228,6 +228,25 @@ def check(path: Path, kind, override=None, max_age=35, today=None, write_clean=N
     return rep, unique
 
 
+def update_manifest(path: Path, rep):
+    """One entry per file: what it is, period, rows, usable — so agents find data with one read, not a search."""
+    try:
+        m = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except ValueError:
+        m = {}
+    m.setdefault("_comment", "Written by data_check.py --manifest. Read this before searching for data.")
+    files = m.setdefault("files", {})
+    i = rep["info"]
+    try:
+        key = str(Path(rep["file"]).resolve().relative_to(path.resolve().parent.parent.parent))
+    except ValueError:
+        key = rep["file"]
+    files[key] = {"kind": rep["kind"], "rows": i.get("rows"), "first_date": i.get("first_date"),
+                  "last_date": i.get("last_date"), "usable": not rep["blocking"], "stamp": i.get("stamp"),
+                  "clean_file": i.get("clean_file"), "warnings": len(rep["warnings"])}
+    path.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file", type=Path)
@@ -236,6 +255,7 @@ def main(argv=None):
     ap.add_argument("--max-age-days", type=int, default=35)
     ap.add_argument("--today")
     ap.add_argument("--write-clean", type=Path)
+    ap.add_argument("--manifest", type=Path, help="record this file's check in a data manifest (JSON)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:
@@ -245,6 +265,8 @@ def main(argv=None):
     except (OSError, ValueError) as e:
         print(f"cannot read {a.file}: {e}", file=sys.stderr)
         return 2
+    if a.manifest:
+        update_manifest(a.manifest, rep)
     if a.json:
         print(json.dumps(rep, indent=1))
     else:

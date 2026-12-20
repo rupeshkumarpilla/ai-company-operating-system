@@ -32,7 +32,8 @@ Do not answer from general knowledge or ad-hoc code when a skill below covers th
 Anything else: search the skill descriptions you have for the closest match before answering.
 
 ## 2. Find the data before calling it missing
-Before saying data is missing, look for it: files the user names; `companies/$COMPANY_OS_COMPANY/` (and its
+First read `companies/$COMPANY_OS_COMPANY/data-manifest.json` if it exists: it lists checked files, periods
+and rows — use it instead of searching. Otherwise, before saying data is missing, look for it: files the user names; `companies/$COMPANY_OS_COMPANY/` (and its
 `data/`); `tests/fixtures/` (synthetic practice data); `integrations/erpnext/mock/`; any `*.csv` or `*.json` in the
 project. Run the skill's script on what you find and cite the file. For a real company (`data_classification: real-private`) never use
 `tests/fixtures/` or mocks: ask for the export. Check new exports with `data-intake` first and put its data stamp in the answer. Say "missing" only after this search,

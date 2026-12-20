@@ -17,7 +17,8 @@ Not a reason to skip verification, evidence or approval gates.
 The plan (steps, agents, skills), the size of source data, the context already loaded.
 
 ## Method
-1. **Discover progressively**: `<home>/catalog/skills.json` (one-line descriptions; `<home>` from
+1. **Discover progressively**: `<home>/catalog/index.json` (≈ 13 KB, one short line per skill and agent; full
+   descriptions in `skills.json` only if needed; `<home>` from
    `python3 "${CLAUDE_SKILL_DIR}/../company-context/scripts/os_run.py" --home`) → department guide →
    SKILL.md → a specific `references/` file. Stop at the shallowest level that answers the need.
 2. **Brief by reference**: paths and skill names, never pasted bodies (`company-orchestrator/references/briefing-template.md`).

@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "label": "before",
+  "date": "2026-12-20",
+  "model": "sonnet",
+  "commit": "b5c6b2e"
+ },
+ "rows": [
+  {
+   "id": "start",
+   "mode": "business",
+   "input": 2,
+   "cache_write": 28138,
+   "cache_read": 0,
+   "output": 4,
+   "tool_calls": 0,
+   "files_read": 0,
+   "turns": 1,
+   "duration_s": 2.0,
+   "cost_usd": 0.1126,
+   "skills": [],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "b-stock",
+   "mode": "business",
+   "input": 12,
+   "cache_write": 35847,
+   "cache_read": 157554,
+   "output": 2943,
+   "tool_calls": 6,
+   "files_read": 0,
+   "turns": 9,
+   "duration_s": 25.6,
+   "cost_usd": 0.1886,
+   "skills": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "b-sales",
+   "mode": "business",
+   "input": 8,
+   "cache_write": 34033,
+   "cache_read": 92900,
+   "output": 2461,
+   "tool_calls": 4,
+   "files_read": 0,
+   "turns": 7,
+   "duration_s": 21.0,
+   "cost_usd": 0.17,
+   "skills": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "b-support",
+   "mode": "business",
+   "input": 10,
+   "cache_write": 30884,
+   "cache_read": 116795,
+   "output": 1624,
+   "tool_calls": 8,
+   "files_read": 2,
+   "turns": 10,
+   "duration_s": 15.1,
+   "cost_usd": 0.1515,
+   "skills": [
+    "customer-support-replies"
+   ],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "d-validate",
+   "mode": "dev",
+   "input": 4,
+   "cache_write": 8522,
+   "cache_read": 23542,
+   "output": 421,
+   "tool_calls": 1,
+   "files_read": 0,
+   "turns": 2,
+   "duration_s": 5.7,
+   "cost_usd": 0.0407,
+   "skills": [],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "d-locate",
+   "mode": "dev",
+   "input": 4,
+   "cache_write": 8193,
+   "cache_read": 23548,
+   "output": 165,
+   "tool_calls": 1,
+   "files_read": 0,
+   "turns": 2,
+   "duration_s": 3.1,
+   "cost_usd": 0.0368,
+   "skills": [],
+   "error": null,
+   "sanity": true
+  },
+  {
+   "id": "d-explain",
+   "mode": "dev",
+   "input": 6,
+   "cache_write": 10759,
+   "cache_read": 40889,
+   "output": 695,
+   "tool_calls": 3,
+   "files_read": 1,
+   "turns": 4,
+   "duration_s": 6.7,
+   "cost_usd": 0.0541,
+   "skills": [],
+   "error": null,
+   "sanity": true
+  }
+ ]
+}

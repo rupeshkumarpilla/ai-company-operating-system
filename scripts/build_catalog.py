@@ -77,7 +77,13 @@ def build():
         w = json.loads(wf.read_text())
         routing.append({"workflow": w["id"], "category": w["category"], "triggers": w.get("triggers", []),
                         "departments_agents": w["agents"], "path": str(wf.relative_to(ROOT))})
+    def short(desc, n=110):
+        first = re.split(r"(?<=[.!?])\s", desc.strip(), maxsplit=1)[0]
+        return first if len(first) <= n else first[:n - 1].rsplit(" ", 1)[0] + "…"
     return {
+        "index.json": {"$comment": "Compact discovery index (read this first; skills.json/agents.json for full descriptions).",
+                       "skills": {s["name"]: f"{s['department']}: {short(s['description'])}" for s in skills},
+                       "agents": {a["name"]: short(a["description"]) for a in agents}},
         "skills.json": {"count": len(skills), "skills": skills},
         "agents.json": {"count": len(agents), "agents": agents},
         "licences.json": {"$comment": "Licence of every vendored or original skill. External (non-vendored) skills: external-skills.json.",

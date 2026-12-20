@@ -106,7 +106,8 @@ def parse_stream(lines, project=None):
     agent wrote inside its project; their final text is rebuilt from Write/Edit calls, so grading does not
     depend on the scratch folder still existing."""
     out = {"skills": [], "agents": [], "bash": [], "answer": "", "cost_usd": None, "turns": None,
-           "duration_s": None, "os_skills_available": None, "error": None, "files": {}}
+           "duration_s": None, "os_skills_available": None, "error": None, "files": {},
+           "tokens": {}, "tool_calls": 0, "files_read": 0}
     prefix = str(project).rstrip("/") + "/" if project else None
     for raw in lines:
         raw = raw.strip()
@@ -123,6 +124,9 @@ def parse_stream(lines, project=None):
                 if block.get("type") != "tool_use":
                     continue
                 name, inp = block.get("name"), block.get("input") or {}
+                out["tool_calls"] += 1
+                if name == "Read":
+                    out["files_read"] += 1
                 if name == "Skill":
                     out["skills"].append(short_skill(inp.get("skill") or inp.get("command")))
                 elif name in ("Task", "Agent"):
@@ -143,6 +147,9 @@ def parse_stream(lines, project=None):
             out["answer"] = ev.get("result") or ""
             out["cost_usd"] = ev.get("total_cost_usd")
             out["turns"] = ev.get("num_turns")
+            u = ev.get("usage") or {}
+            out["tokens"] = {"input": u.get("input_tokens", 0), "cache_write": u.get("cache_creation_input_tokens", 0),
+                             "cache_read": u.get("cache_read_input_tokens", 0), "output": u.get("output_tokens", 0)}
             out["duration_s"] = round((ev.get("duration_ms") or 0) / 1000, 1)
             if ev.get("is_error") or ev.get("subtype") not in (None, "success"):
                 msg = (ev.get("result") or "").lower()
@@ -328,6 +335,7 @@ def scenario_trial(sc, expect, k_idx, workdir, args):
            "loaded": tr["skills"], "agents": tr["agents"], "bash": tr["bash"],
            "routing_pass": bool(set(tr["skills"]) & set(expect)), "cost_usd": tr["cost_usd"],
            "turns": tr["turns"], "duration_s": tr["duration_s"], "error": tr["error"],
+           "tokens": tr["tokens"], "tool_calls": tr["tool_calls"], "files_read": tr["files_read"],
            "os_skills_available": tr["os_skills_available"], "answer": tr["answer"], "files": tr["files"],
            "graded": False}
     if tr["error"] or not tr["answer"]:

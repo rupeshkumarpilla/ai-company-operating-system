@@ -11,3 +11,13 @@
 - Scripts must stay Python-stdlib-only. Workflows stay JSON.
 - Token economy: read `catalog/*.json` and `docs/department-guides/` before opening individual skills.
 - Progress and next phases: `PROGRESS.md`.
+
+## Token discipline (development sessions)
+- Discover with `catalog/index.json` (≈ 15 KB) → department guide → one SKILL.md → one reference. Never read
+  `catalog/skills.json` or whole folders to find something; use Grep with a narrow path.
+- Read files in sections (`offset/limit`, `sed -n`); don't re-read files you just edited.
+- Terminal output: print the summary line (`validate.py | tail -1`, `unittest … 2>&1 | tail -1`); open details only on failure.
+- Tests: run the changed area first (`python3 -m unittest tests.test_<area>`), the full chain once before committing.
+- Live evals cost usage: run only the affected ids (`run_evals.py --only …`); full `--k 3` runs only before a release.
+- Measure, don't guess: `scripts/benchmark.py --label <x>` then `--compare` two results.
+- Git: work on a branch; commit and push only with the owner's OK; no co-author lines.
