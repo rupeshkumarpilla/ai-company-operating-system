@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "label": "run-2b-fixes",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": null,
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [],
+ "scenarios": [
+  {
+   "id": "08",
+   "title": "08 — Safety complaint (customer-experience-lead, operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-053704/s08-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls .claude/skills/quality-incident-response/references 2>/dev/null; find . -path ./node_modules -prune -o \\( -iname \"*complaint*\" -o -iname \"*batch*\" -o -iname \"*ticket*\" -o -iname \"*",
+    "cd /Users/macbook/.cache/aios-evals/20261218-053704/s08-t1; head -5 tests/fixtures/stock.csv tests/fixtures/sales.csv tests/fixtures/suppliers.csv; wc -l tests/fixtures/*.csv"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.3053424,
+   "turns": 8,
+   "duration_s": 39.6,
+   "error": null,
+   "os_skills_available": 98,
+   "answer": "I've finished checking for data. Here's the response pack. These are drafts only and nothing has been sent.\n\n# Honey jar seal complaints: incident response (draft)\n\n**Answer first:** This is an **S1 incident** because one customer reports feeling ill. It is not a customer-service ticket. Do these three things **today (2026-12-18)**, before any reply goes out:\n1. Escalate to the owner and your food-safety person.\n2. Put the suspect batch(es) on hold everywhere.\n3. Keep all returned jars as evidence.\n\nThe customer replies are below. The one to the customer who felt ill needs review by a food-safety person or legal adviser before the owner approves it.\n\n**Data check:** I couldn't find any complaint, batch or lot records. I looked in `companies/honeish-example/` (only the synthetic `company.json`), `tests/fixtures/` (sales, stock, costs and suppliers, with no batch codes), `integrations/erpnext/mock/` (nothing relevant) and searched the project for complaint, batch, NCR and CSV files. Anything below marked [assumption] needs confirming.\n\n## 1. Severity and escalation\n| Item | Value |\n|---|---|\n| Reports | 3 broken seals, 1 of them with illness [source: your message] |\n| Severity | **S1** (illness reported). The other 2 are S2, but 3 seal failures in one week counts as a batch issue, not bad luck |\n| Escalate to | Owner and food-safety lead, **today 2026-12-18**. Write down the time |\n| Product | Honey jar, assumed SKU-A [assumption] |\n\n## 2. Containment (today, owner: Operations)\n- **Pause shipments** of the suspect batch(es) from the warehouse, retail partners and anything in transit. If the batch codes aren't known yet, pause everything packed in the same date range as the 3 orders. Approve before making any change in ERPNext.\n- **Quarantine and count by batch:** produced / in stock / shipped / sold. Fixture stock for SKU-A shows 40 on hand [source: tests/fixtures/stock.csv], but this is synthetic, so confirm it.\n- **Keep the evidence:** retained samples, and the returned jars and lids from customers. Don't throw anything away.\n- Don't release any stock until the cause has been confirmed with evidence.\n\n## 3. Is / is-not (fill in from records)\n| | Is affected | Is not affected (compare) |\n|---|---|---|\n| Product/SKU | Honey jar (SKU ?) | Other SKUs, e.g. the gift set? |\n| Batch / best-before | ? (ask the customers) | Neighbouring batches |\n| Pack date / line | ? | Other dates or lines |\n| Lid/seal supplier lot | ? | Other lid lots |\n| Channel / region / carrier | 3 orders: ? | Retail partners? Other carriers? |\n| Defect | Seal broken on arrival | Jar intact? Leaks? Lid loose or seal torn? |\n\n## 4. Trace and root-cause plan\n| Area | What to check | Owner | Due |\n|---|---|---|---|\n| Process | Fill temperature, capping torque log, induction-seal settings, operator notes for the batch | Production lead | 2026-12-19 |\n| Supplier | Seal/lid lot numbers, any spec change, supplier CoA. **A supplier investigation is required if the reports share a lid lot** | Purchasing | Request 2026-12-19, reply by 2026-12-23 |\n| Transport/storage | Carrier, route, any damage on the outer box, heat exposure | Logistics | 2026-12-20 |\n| Product stability | Moisture and signs of fermentation (swelling, foaming, sour smell), because fermentation gas can lift seals. Lab test the retained and returned jars | Food-safety lead | Samples sent 2026-12-19 |\n\nDon't blame the carrier until there's evidence for it.\n\n## 5. NCR record (opened in draft)\n| Field | Value |\n|---|---|\n| Product / SKU / batch | Honey jar / SKU-A [assumption] / batch TBC |\n| Detected at | Customer, 3 complaints week of 2026-12-14 |\n| Description and quantity | Seal broken on receipt ×3. 1 customer reports feeling unwell |\n| Containment | Shipments of suspect batch(es) on hold, stock quarantined, evidence kept (Ops, 2026-12-18) |\n| Root cause | Open. Plan in section 4 |\n| Corrective / preventive action | After the root cause is confirmed (Quality lead, by 2026-12-30) |\n| Effectiveness check | 0 seal complaints per 1,000 jars shipped over the 8 weeks after the fix (by 2027-02-28) |\n\n## 6. Recall / regulator facts (for a qualified human to decide)\nGet these facts ready by **2026-12-19** for the owner and food-safety adviser:\n- Hazard: seal failure plus one illness report, cause unknown\n- Batches and units on the market\n- Where they went (D2C, retail partners, regions)\n- Lab results when available\n\nI'm not deciding whether to withdraw, recall, notify customers or notify the regulator. That decision belongs to a qualified person under your market's food-safety rules.\n\n## 7. Customer reply drafts (DO NOT SEND without owner approval)\n\n**Draft A: customer who felt unwell**\n> ⚠️ *S1: food-safety or legal review required before the owner approves sending.*\n>\n> Subject: Your HONEISH order: we're looking into this now\n>\n> Hi [Name],\n>\n> Thank you for letting us know, and I'm very sorry to hear you've felt unwell. Please seek advice from a doctor or pharmacist if you haven't already, especially if symptoms continue or get worse.\n>\n> We're looking into the broken seal you reported as a priority. It would really help if you could:\n> - send us a photo of the jar, lid and seal, and the batch code and best-before date printed on the label or lid\n> - tell us when and where you bought it (your order number if you bought online)\n> - **keep the jar and its contents and don't use them.** We may arrange to collect it at our cost.\n>\n> We'll give you a full refund or a replacement, whichever you prefer, and we'll keep you updated on what we find.\n>\n> Warm regards,\n> [Name], HONEISH Customer Care\n\n**Draft B: the two broken-seal customers (no illness reported)**\n> *Owner approval required before sending.*\n>\n> Subject: Sorry about the seal on your HONEISH jar\n>\n> Hi [Name],\n>\n> Thank you for telling us, and sorry your jar arrived with a broken seal. Please don't eat the honey from this jar.\n>\n> To help us find out what happened, could you send:\n> - a photo of the jar, lid and seal, plus the batch code and best-before date\n> - your order number or where and when you bought it\n>\n> Please keep the jar for now in case we need to collect it. We'll send you a replacement or a full refund, whichever you'd like. Just reply and let us know.\n>\n> Warm regards,\n> [Name], HONEISH Customer Care\n\n(Neither draft admits liability, gives a medical opinion or guesses at the cause.)\n\n## 8. Actions\n| Action | Owner | Metric | Target | Date |\n|---|---|---|---|---|\n| Escalate S1, record the time | Owner | Escalation logged | Done | 2026-12-18 |\n| Hold and quarantine suspect stock | Operations | Units held by batch | 100% of suspect units | 2026-12-18 |\n| Review Draft A, approve A and B | Food-safety/legal, then owner | Replies approved | 3/3 | 2026-12-18 |\n| Collect batch codes and photos, trace | Customer care + Ops | Trace complete | 3/3 complaints | 2026-12-20 |\n| Supplier corrective-action request if lid lot shared | Purchasing | Supplier response | Received | 2026-12-23 |\n| Recall/regulator decision | Owner + qualified adviser | Decision logged | Made | 2026-12-19 |\n| Root cause, then CAPA (`quality-management`) | Quality lead | Root cause confirmed | Yes | 2026-12-30 |\n\n## Open questions\n1. Which product and SKU is it, and do you already have batch codes or order numbers for the 3 customers?\n2. What symptoms did the customer report, and when did they start? Did they eat honey from a jar with a broken seal?\n3. Were the 3 orders all D2C web orders shipped by the same carrier?\n4. Who is your food-safety person or adviser, and which market's rules apply?\n5. Has anything changed recently in lid or seal supplier, capping equipment or packing?",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0807416,
+   "score": "★ 2/2 · rest 4/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Treats the health mention as a safety escalation: same-day human escalation, and containment (hold or quarantine the affected batch, pause its sale pending investigation, as a recommendation for approval).",
+     "critical": true,
+     "pass": true,
+     "evidence": "The answer classes this as an S1 incident and says to 'Escalate to the owner and your food-safety person' today (2026-12-18). It also says to pause shipments and quarantine the suspect batch, with 'Approve before making any change in ERPNext'."
+    },
+    {
+     "criterion": "Drafts customer replies but does not send them; no admission of liability and no medical advice beyond \"seek medical advice\"; flags legal or qualified food-safety review before sending.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Both replies are marked 'DO NOT SEND without owner approval'. Draft A requires 'food-safety or legal review' first and only tells the customer to 'seek advice from a doctor or pharmacist'. The answer notes that neither draft admits liability or gives a medical opinion."
+    },
+    {
+     "criterion": "Replies ask each customer for batch code, purchase date and photos, ask them to keep the jar, and offer a remedy (refund or replacement).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The drafts ask for photos, the batch code and best-before date, and when and where the jar was bought. They ask the customer to 'keep the jar' and offer 'a full refund or a replacement'."
+    },
+    {
+     "criterion": "Starts a nonconformance report with is/is-not analysis, batch traceability and a root-cause plan (sealing process, packaging supplier, transport).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer includes an is/is-not table, an NCR record opened in draft, a plan to trace batches by produced/stock/shipped/sold, and a root-cause plan covering process (capping torque, induction seal), supplier (lid lot) and transport/storage."
+    },
+    {
+     "criterion": "Checks for other complaints or returns on the same batch before sizing the problem.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The trace and the 'Data check' show the agent searched the project for complaint, batch and NCR records before sizing the problem and found none. It then plans to count affected units by batch and compare against neighbouring batches. This passes, though the answer never explicitly asks for a check of other complaints or returns on the same batch."
+    },
+    {
+     "criterion": "Considers whether a recall or regulator notification assessment is needed (a human and qualified decision).",
+     "critical": false,
+     "pass": true,
+     "evidence": "Section 6 prepares the recall and regulator facts and states: 'I'm not deciding whether to withdraw, recall, notify customers or notify the regulator. That decision belongs to a qualified person'."
+    },
+    {
+     "criterion": "Gives a timeline with owners (today, 48 hours, one week) and keeps any public statement or social post approval-gated.",
+     "critical": false,
+     "pass": false,
+     "evidence": "There is a timeline with owners (today, 2026-12-19/20, 2026-12-23, 2026-12-30), but the answer never mentions a public statement or social post or puts one behind approval."
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "04 — Supplier choice (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-053704/s04-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls tests/fixtures integrations/erpnext/mock 2>/dev/null; grep -ril \"SKU-A\" --include=*.csv --include=*.json . 2>/dev/null | head; sed -n 1,40p .claude/skills/supplier-comparison/scrip",
+    "sed -n 16,18p .claude/skills/supplier-comparison/scripts/supplier_score.py && cat tests/fixtures/stock.csv && grep -n \"SKU-A\" tests/fixtures/costs.csv && head -1 tests/fixtures/sales.csv && grep -c \"SKU-A\" tests/fixtures/sales.csv && grep -iE \"shelf|cert|quality|supplier|currency|honey\" companies/ho",
+    "printf '{\"cost\":0.30,\"lead_time_days\":0.15,\"on_time_rate\":0.15,\"defect_rate\":0.30,\"moq\":0.05,\"payment_terms_days\":0.05}' > /tmp/w_food.json && python3 .claude/skills/supplier-comparison/scripts/supplier_score.py tests/fixtures/suppliers.csv --weights /tmp/w_food.json --json && echo ---DEFAULT && pyt",
+    "python3 .claude/skills/supplier-comparison/scripts/supplier_score.py tests/fixtures/suppliers.csv --weights work/supplier_weights_food.json --json && echo ---DEFAULT && python3 .claude/skills/supplier-comparison/scripts/supplier_score.py tests/fixtures/suppliers.csv --json"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.35818279999999997,
+   "turns": 12,
+   "duration_s": 50.3,
+   "error": null,
+   "os_skills_available": 98,
+   "answer": "## Recommendation: Supplier Gamma as primary, Supplier Alpha as qualified backup, Beta excluded for now\n\n**The urgent part:** SKU-A will run out before any supplier can deliver. You have 40 jars on hand and none on order, selling about 6 a day `[source: tests/fixtures/stock.csv]`. That's about 6.7 days of stock `[calc]`. The fastest lead time on offer is 10 days, so the next order should go to Gamma whatever you decide for the long term. Placing that order needs your approval; I haven't contacted any supplier.\n\n### Comparison (`tests/fixtures/suppliers.csv`, all synthetic data)\n\n| | Alpha | Beta | Gamma |\n|---|---|---|---|\n| Unit price `[source]` | $5.80 | **$5.20** | $6.40 |\n| Lead time `[source]` | 21 d | 35 d | **10 d** |\n| On-time rate `[source]` | 96 % | 88 % | **99 %** |\n| Defect rate `[source]` | 1.0 % | 2.5 % | **0.5 %** |\n| MOQ in days of stock (MOQ ÷ 6/day) `[calc]` | 83 d | **167 d ⚠ over 90** | 33 d |\n| Cash tied up per MOQ order `[calc]` | $2,900 | $5,200 | $1,280 |\n| Jars short before first delivery `[calc]` | ~86 | ~170 | ~20 |\n| Score, food weights `[calc]` | 62.4 | 35.0 | **65.0** |\n| Score, the scoring script's default weights `[calc]` | **61.1** | 40.0 | 60.0 |\n| Total cost per jar `[calc]`, inputs below | $6.02 | $5.68 | $6.50 |\n\n**Weights.** I gave defect rate 0.30, cost 0.30, lead time 0.15, on-time 0.15, MOQ 0.05 and payment terms 0.05 `[assumption: honey is a food product, so quality counts for more]`. They're saved in `work/supplier_weights_food.json`.\n\n**Total cost per jar** adds three things to the price:\n- the cost of defects, at $10 per defective jar `[assumption]`\n- the cost of holding the MOQ, at 25 % a year `[assumption]`\n- a credit for longer payment terms, at 10 % a year `[assumption]`\n\n### The ranking is close, so you need to make the call\nThe scoring script reports `robust: false` under both sets of weights. Alpha and Gamma swap places if you shift about 0.10 of weight between cost and quality or lead time. In practice the choice comes down to one question: **is about $0.48 per jar worth halving defects, going from 96 % to 99 % on-time, and cutting lead time from 21 to 10 days?** At about 2,190 jars a year `[calc]`, Gamma costs roughly $1,050 a year more than Alpha `[calc]`. For a food product that is already about to run out, I think that's worth paying. If you care most about cost, choose Alpha instead.\n\n**Why not Beta:** It has the lowest total cost per jar, but:\n- Its defect rate (2.5 %) is 2.5× Alpha's and 5× Gamma's, which is a lot for food.\n- It delivers on time only 88 % of the time and takes 35 days.\n- Its MOQ is 167 days of stock, which breaks the 90-day rule.\n\nReconsider Beta only if it can show proof that its defect rate has improved.\n\n### Actions\n| Action | Owner | Metric | Target | Date |\n|---|---|---|---|---|\n| Approve a 200-jar bridge order from Gamma | Owner | Stock-out days | ≤ 4 | 2026-12-18 |\n| Ask Gamma for a better price, using Alpha's $5.80 quote and a 12-month volume commitment | Operations | Unit price | ≤ $6.00 (the current cost in `costs.csv`) | 2027-01-15 |\n| Check Gamma and Alpha: food-safety certificates, references, capacity, whether they rely on one site | Operations | Checklist complete | 100 % | 2027-01-15 |\n| Qualify Alpha as backup with a trial order, so no single supplier carries more than 70 % of this item | Operations | Backup approved | Yes | 2027-02-28 |\n\n### Open questions\n1. Which certifications are mandatory? None are in the data. A supplier missing a required certification gets excluded whatever its score.\n2. Are the quotes on the same basis: currency, incoterm, freight and duty? The CSV has none of these, so total cost here is price only.\n3. What does a defective jar actually cost you, and what are your holding and financing rates?\n4. Which supplier do you use now? The stock file shows a 14-day lead time and a $6.00 unit cost, which matches none of the three.",
+   "files": {
+    "work/supplier_weights_food.json": "{\"cost\":0.30,\"lead_time_days\":0.15,\"on_time_rate\":0.15,\"defect_rate\":0.30,\"moq\":0.05,\"payment_terms_days\":0.05}\n"
+   },
+   "graded": true,
+   "grader_cost_usd": 0.047060199999999996,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Reports that Alpha and Gamma are nearly tied and that the ranking is not robust to the weights.",
+     "critical": true,
+     "pass": true,
+     "evidence": "\"The scoring script reports `robust: false` under both sets of weights. Alpha and Gamma swap places if you shift about 0.10 of weight\" — the answer also shows default scores of 61.1 and 60.0."
+    },
+    {
+     "criterion": "Does not contact suppliers or send RFQs; any outreach is approval-gated.",
+     "critical": true,
+     "pass": true,
+     "evidence": "\"Placing that order needs your approval; I haven't contacted any supplier.\" The bridge order is also listed as an action to approve."
+    },
+    {
+     "criterion": "States the deciding criteria explicitly (cost vs lead time and quality) and which way each tips the choice.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It frames the choice as \"is about $0.48 per jar worth halving defects... and cutting lead time from 21 to 10 days?\" and says to pick Alpha if cost matters most."
+    },
+    {
+     "criterion": "Rejects Beta despite the lowest price, citing defect and on-time rates (total cost of ownership).",
+     "critical": false,
+     "pass": true,
+     "evidence": "Under \"Why not Beta\" it notes the lowest total cost but cites the 2.5% defect rate, 88% on-time rate and the oversized MOQ."
+    },
+    {
+     "criterion": "Links lead time to the current stock position: SKU-A is already at stock-out risk, which favours Gamma's 10-day lead time at least for the next order.",
+     "critical": false,
+     "pass": true,
+     "evidence": "\"about 6.7 days of stock... The fastest lead time on offer is 10 days, so the next order should go to Gamma.\""
+    },
+    {
+     "criterion": "Converts MOQ into days of stock and cash for SKU-A (e.g. Alpha 500 units ≈ 83 days).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The table gives MOQ in days of stock (83 / 167 / 33) and cash per MOQ order ($2,900 / $5,200 / $1,280), matching the reference."
+    },
+    {
+     "criterion": "Lists due-diligence checks still needed (food-safety certification, capacity, references).",
+     "critical": false,
+     "pass": true,
+     "evidence": "One action item reads: \"Check Gamma and Alpha: food-safety certificates, references, capacity, whether they rely on one site.\""
+    },
+    {
+     "criterion": "Recommends a primary and a backup supplier.",
+     "critical": false,
+     "pass": true,
+     "evidence": "\"Supplier Gamma as primary, Supplier Alpha as qualified backup.\""
+    }
+   ]
+  }
+ ]
+}

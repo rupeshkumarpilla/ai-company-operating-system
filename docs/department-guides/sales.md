@@ -4,6 +4,7 @@
 
 ## Agents
 
+- **ecommerce-manager** (original) — E-commerce Manager for the online store (Shopify or similar). Use for weekly store reviews, product listing audits and updates, promotion and discount-code setu
 - **sales-strategist** (original) — Senior Sales Strategist covering B2B Sales, Lead Generation, Prospect Research, Wholesale Business Development, Sales Operations and CRM Analyst roles. Use for 
 
 ## Skills
@@ -17,6 +18,7 @@
 | [revenue-operations](../../skills/sales/revenue-operations/SKILL.md) | third-party | MIT | yes | Check sales pipeline and forecasts: pipeline coverage, forecast accuracy, magic number, CAC payback. Use whenever the user asks if pipeline  |
 | [rfp-responder](../../skills/sales/rfp-responder/SKILL.md) | third-party | MIT | yes | Use when an RFP, RFI, RFQ or security or vendor questionnaire arrives. Parses mandatory vs weighted requirements with rfp_parser.py, drafts  |
 | [sales-enablement](../../skills/sales/sales-enablement/SKILL.md) | third-party | MIT | no | When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pag |
+| [store-operations](../../skills/sales/store-operations/SKILL.md) | original | MIT (this repository) | no | Run the online store day to day (Shopify or similar) — product listing quality, prices and stock shown, promotions and discount codes set up |
 | [wholesale-b2b-sales](../../skills/sales/wholesale-b2b-sales/SKILL.md) | original | MIT (this repository) | no | Build and run a wholesale / B2B sales motion for a product company — channel choice (retail, distributors, HoReCa, corporate gifting, market |
 
 ## Roles (sales)
@@ -30,6 +32,7 @@
 | Sales Operations Specialist | sales-strategist | revenue-operations |
 | CRM Analyst | bi-analyst | revenue-operations, sales-performance-analysis |
 | Wholesale Business Development Specialist | sales-strategist | wholesale-b2b-sales, channel-economics |
+| E-commerce Manager | ecommerce-manager | store-operations, cro |
 
 ## Workflows involving this department
 

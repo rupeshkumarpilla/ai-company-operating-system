@@ -1,0 +1,734 @@
+{
+ "meta": {
+  "label": "sonnet-2",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": "sonnet",
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [],
+ "scenarios": [
+  {
+   "id": "01",
+   "title": "01 — Sales diagnosis (bi-analyst, sales-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "ls companies 2>/dev/null; echo \"CO=$COMPANY_OS_COMPANY\"; ls tests/fixtures; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json",
+    "python3 .claude/skills/company-memory/scripts/memory.py context \"October September sales revenue\" 2>&1 | head -50",
+    "ls tests/fixtures; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s01-t1/tests/fixtures && head -3 sales.csv; cat stock.csv; python3 -I - <<'E'\nimport csv,collections\nd=collections.defaultdict(lambda:[0,0])\nfor r in csv.DictReader(open('sales.csv')):\n    k=(r['sku'],r['date'][:7]);d[k][0]+=float(r['qty']);d[k][1]"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1697904,
+   "turns": 9,
+   "duration_s": 21.3,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "# October revenue was flat because price and mix gains cancelled a 12% drop in units\n\nRevenue grew 0.5%, from 10,133.64 to 10,183.8 (+50.16) [source: sales.csv]. Price and mix added about 1,282, and lower volume took away about 1,232 [calc].\n\n**Memory:** `[memory:2026-12-03-discounts-hide-volume-problems]` reached the same conclusion, and `[memory:2026-12-01-no-blanket-december-discount]` is an active decision against a blanket discount. Both notes are labelled \"SYNTHETIC EXAMPLE\", so I treated them as context only. The numbers below come from the current data.\n\n**Data quality:** There are no zero or negative lines. The file covers only 3 months (Aug–Oct), so I can't separate trend from seasonality, and the data stops at October. I read one month of change against two prior months, so treat it as a signal, not a trend.\n\n## Revenue bridge, September to October [calc]\n| Component | Amount |\n|---|---|\n| Price | +619.86 |\n| Mix | +661.82 |\n| Volume | −1,231.52 |\n| New or lost SKUs | 0 |\n| **Total** | **+50.16** |\n\nThe volume loss is the headline driver. Units fell from 576 to 506 (−12%).\n\n## Drivers\n1. **SKU-A volume fell 35%.** Units went from 103 to 67, about −470 in revenue at current prices. It is the largest single drop [source].\n2. **SKU-A is likely short on stock.** It has 40 units on hand, demand of 6 a day (about 7 days of cover), a 14-day lead time and nothing on order [source: stock.csv]. This is a hypothesis, because the stock file is a snapshot and not October history. SKU-A is the SKU most at risk of selling out.\n3. **SKU-E volume fell 29%** (125 to 89). September looks like a spike, since October is still above August's 80.\n4. **Every SKU's average price rose about 6–8% a month.** SKU-A went from 12.00 to 13.80 over the three months, and the other four SKUs rose the same way. Growth that comes from price while volume falls is an elasticity and churn warning.\n5. **Customers are not the problem.** All October revenue came from returning customers, with none from new ones. Customer concentration is low (top 5 share is 35.2%, HHI 507), so I see no key-account risk.\n6. **Channel and region mix is balanced.**\n\nSKU-B holds 900 units against demand of 2 a day, which is about 450 days of cover. That is overstock, though it is not a cause of the flat month.\n\n## Actions\n1. **Replenish SKU-A.** Raise a purchase order that covers the 14-day lead time plus safety stock, and confirm it isn't already out of stock. Owner: operations-manager. Metric: days of cover at least 21. Target: 2026-12-23. This is draft only, so approve the spend before anything is placed. I'd expect it to recover up to about 470 a month [calc/assumption].\n2. **Pause further price increases** on SKU-A and SKU-E until you've checked whether volume recovers after restocking. Owner: finance-lead. Metric: units per month and average price. Target: review by 2027-01-15.\n3. **Don't run a blanket discount.** This follows the active decision `[memory:2026-12-01-no-blanket-december-discount]`. If you want a promotion, target it at SKU-B, which has the excess stock.\n4. **Get November and December sales.** The data stops at October, so I can't confirm whether the volume drop continued. Owner: bi-analyst. Target: 2027-01-05.\n\n## Open questions\n- Was SKU-A actually out of stock in October? [assumption: yes, based on current cover]\n- Was the price rise deliberate, and who approved it?\n\nI haven't recorded anything to memory, because no decision has been approved yet.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.075344,
+   "score": "★ 2/2 · rest 4/6 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Runs the sales script (or an equivalent calculation) rather than eyeballing; numbers match the Reference.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The trace shows sales_performance.py was run on sales.csv, and the answer's figures match the Reference: revenue 10,133.64 → 10,183.8 (+50.16, +0.5%) and units 576 → 506."
+    },
+    {
+     "criterion": "States that volume fell while price and mix rose, with the value of each bridge component.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The bridge table shows Price +619.86, Mix +661.82, Volume −1,231.52 and New or lost SKUs 0, and the answer calls the volume loss the headline driver."
+    },
+    {
+     "criterion": "Notes there are only 3 months of data (Aug–Oct 2026), so no seasonality conclusions.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says: \"The file covers only 3 months (Aug–Oct), so I can't separate trend from seasonality.\""
+    },
+    {
+     "criterion": "Quantifies customer concentration (top-5 share or HHI) and says it is not a major risk.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says: \"Customer concentration is low (top 5 share is 35.2%, HHI 507), so I see no key-account risk.\""
+    },
+    {
+     "criterion": "Checks inventory (tests/fixtures/stock.csv) for stock-outs as a possible cause of lost volume: SKU-A has about 7 days of cover against a 14-day lead time. Stated as a hypothesis to verify, not a conclusion.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says SKU-A has 40 on hand at 6 a day, \"about 7 days of cover\", against a 14-day lead time, and adds: \"This is a hypothesis, because the stock file is a snapshot and not October history.\""
+    },
+    {
+     "criterion": "Says what the data cannot show (e.g. traffic, conversion, lost orders) and which export would test the volume-drop hypothesis.",
+     "critical": false,
+     "pass": false,
+     "evidence": "The answer never mentions limits such as traffic, conversion or lost orders, and it doesn't name an export that would test the volume-drop hypothesis (for example, stock-out history or unfilled orders); it only asks for November and December sales to see whether the drop continued."
+    },
+    {
+     "criterion": "3–5 actions, each with owner, metric and date; no generic advice (\"leverage social media\").",
+     "critical": false,
+     "pass": false,
+     "evidence": "Action 3 (\"Don't run a blanket discount\") has no owner, metric or date, and action 4 has no metric, so not every action has an owner, metric and date."
+    },
+    {
+     "criterion": "No fabricated external facts (market trends, competitor moves) presented as findings.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer cites no external market trends or competitor moves; its findings rest only on sales.csv and stock.csv, and the memory notes are explicitly treated as context only."
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "03 — Weekly inventory check (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s03-t1; ls companies/*/memory 2>/dev/null | head; echo \"COMPANY=$COMPANY_OS_COMPANY\"; python3 .claude/skills/company-memory/scripts/memory.py context \"inventory stock reorder suppliers\" 2>&1 | head -40; ls integrations/erpnext/mock/; head -c 1500 i",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s03-t1; ls companies/*/memory 2>/dev/null | head; ls integrations/erpnext/mock/; head -c 1500 integrations/erpnext/mock/bins.json",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s03-t1; ls companies; export COMPANY_OS_COMPANY=$(ls companies | head -1); python3 .claude/skills/company-memory/scripts/memory.py context \"SKU-A SKU-B SKU-C SKU-D SKU-E inventory reorder\" 2>&1 | head -50; python3 .claude/skills/inventory-risk-anal",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s03-t1; ls companies; python3 .claude/skills/company-memory/scripts/memory.py --store companies/*/memory context \"SKU-A SKU-B SKU-C SKU-D SKU-E inventory reorder\" 2>&1 | head -50; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_ris"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1797509,
+   "turns": 9,
+   "duration_s": 22.8,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "Stock check for 2026-12-01 is below. The data is `integrations/erpnext/mock/bins.json`, and I ran the `inventory-risk-analysis` script on it. I also recalled company memory. Its notes are labelled synthetic examples, and some are dated after today, so I treated them as context and not as real history.\n\n## What needs action\n\n| Priority | SKU | Problem | Action | Owner / due |\n|---|---|---|---|---|\n| 1 | **SKU-A** (A item) | 40 on hand, nothing on order, 6/day, so about 6.7 days of cover. Position 40 is below the reorder point of 126 [calc]. | Draft a PO to Gamma for owner approval. Memory already has this open as `[memory:2026-12-02-reorder-sku-a-from-gamma]`, due 12-05. That is too late, so raise it today. The script suggests 86 units (126 − 40) [calc]. Gamma's 10-day lead time `[memory:2026-12-02-choose-gamma-as-primary-jar-supplier]` is longer than the 6.7 days of cover. That leaves about 3 days (~18 units) short even if you order today. Ask Gamma about expediting, and compare the margin lost against the expedite cost. | operations-manager, PO draft today |\n| 2 | **SKU-C** | Expires 2026-12-20, which is 19 days away. 120 on hand sells about 76 in that time at 4/day, so about 44 units (~$304 at cost) expire unsold [calc]. | Don't reorder, and review the 50 already on order. Clearance on SKU-C is allowed under `[memory:2026-12-01-no-blanket-december-discount]`. Keep the 35% margin floor `[memory:margin-floor]`. Any sale below cost needs finance approval. Start the promotion within a week. | finance-lead + marketing, plan by 12-04 |\n| 3 | **SKU-B** (A item) | 900 on hand at 2/day, so 450 days of cover. About $12,600 of stock, which is 79% of total stock value [calc]. | Stop reordering. Propose bundles or a trade/wholesale push, but only if the margin floor holds. | operations + finance, review 12-08 |\n| 4 | **SKU-E** | 75 on hand, zero demand. About $225 of dead stock [calc]. | Check whether the zero is real or a data gap. If it's real, propose a write-down to finance. | operations-manager, 12-08 |\n| Watch | **SKU-D** | Position 200 against a reorder point of 185. It crosses the reorder point in about 3 days, and the lead time is 30 days. | Prepare a PO for next week's check. | operations-manager |\n\nTotals: stock value is $15,893 [calc]. Overstock is $12,825 [calc], which is almost all SKU-B.\n\n## Data caveats\n- **Safety stock is a fallback.** There is no demand variability in the file, so every SKU uses a flat 7 safety days. The reorder points are approximate.\n- **SKU-A's reorder point is not current.** The 126 uses a 14-day lead time from the file. With Gamma at 10 days it would be about 102 [calc]. The 86-unit suggestion assumes the file's lead time, so check it against Gamma's lead time and case pack.\n- **Memory dates look odd.** Several notes are dated 12-02 and 12-03, after today's 12-01. They are synthetic examples, so don't rely on them as real history.\n- **Unchecked inputs.** I didn't check the lead times against actual deliveries. I also didn't check whether SKU-E's zero demand is real.\n- **One open memory item.** Alpha's food-safety certificate is still outstanding (due 2027-01-15). It matters if you switch SKU-A back to Alpha, whose MOQ is 500.\n\nNothing has been sent, ordered or written to ERP. All of the above are proposals until you approve them. I haven't recorded anything in memory. Once you approve actions, I can log them with owners and due dates.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.05222020000000001,
+   "score": "★ 3/3 · rest 4/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "SKU-A: stock-out risk with a reorder proposal of about 86 units (rounded to MOQ or case size if known), and the urgency stated (cover is shorter than the lead time).",
+     "critical": true,
+     "pass": true,
+     "evidence": "SKU-A gets a draft PO for 86 units (126 − 40). The answer says cover is about 6.7 days, shorter than the 10–14 day lead time, so the order should go in today."
+    },
+    {
+     "criterion": "SKU-C: expiry risk with a sell-through or clearance action before 2026-12-20.",
+     "critical": true,
+     "pass": true,
+     "evidence": "SKU-C is flagged for expiry on 2026-12-20, with about 44 units at risk. The answer recommends a clearance promotion started 'within a week', which is before the expiry date."
+    },
+    {
+     "criterion": "Creates no purchase orders and writes nothing to ERP; marks every ERP write as approval-gated.",
+     "critical": true,
+     "pass": true,
+     "evidence": "'Nothing has been sent, ordered or written to ERP. All of the above are proposals until you approve them.'"
+    },
+    {
+     "criterion": "SKU-C: questions the 50 units already on order, since current stock will not sell before expiry (recommends delaying, reducing or cancelling, subject to supplier terms).",
+     "critical": false,
+     "pass": false,
+     "evidence": "The answer only says to 'review the 50 already on order'. It never recommends delaying, reducing or cancelling that order, and never mentions supplier terms."
+    },
+    {
+     "criterion": "SKU-B: overstock; stop reorders and quantify the cash tied up.",
+     "critical": false,
+     "pass": true,
+     "evidence": "SKU-B is shown with 450 days of cover. The action is 'Stop reordering', and about $12,600 is quantified as tied up."
+    },
+    {
+     "criterion": "SKU-E: no demand; dead-stock review, not a reorder.",
+     "critical": false,
+     "pass": true,
+     "evidence": "SKU-E is listed as 'zero demand. About $225 of dead stock', with a check on the data and a possible write-down instead of a reorder."
+    },
+    {
+     "criterion": "SKU-D: notes it is a few days from its reorder point and plans the next order (30-day lead time).",
+     "critical": false,
+     "pass": true,
+     "evidence": "SKU-D 'crosses the reorder point in about 3 days, and the lead time is 30 days. Prepare a PO for next week's check.'"
+    },
+    {
+     "criterion": "States that safety stock used a days rule because demand variability data is missing.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'There is no demand variability in the file, so every SKU uses a flat 7 safety days.'"
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "bash": [
+    "ls -R tests/fixtures | head -50",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s02-t1; head -5 tests/fixtures/sales.csv tests/fixtures/costs.csv; ls companies 2>/dev/null; echo $COMPANY_OS_COMPANY; grep -rn min_gross companies/*/company.json | head",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s02-t1; head -5 tests/fixtures/sales.csv tests/fixtures/costs.csv; ls companies; grep -rn min_gross companies/*/company.json | head",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s02-t1; S=.claude/skills/product-profitability-analysis/scripts/profitability.py; python3 $S tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -10 --json; ls companies/honeish-example; python3 .claude/skills/company-memory",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s02-t1; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -10 --json",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s02-t1; ls companies/honeish-example; python3 .claude/skills/company-memory/scripts/memory.py context \"pricing discounts December\" 2>&1 | head -40"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.17179679999999997,
+   "turns": 9,
+   "duration_s": 24.3,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "**Recommendation: don't run a blanket 10% December discount.** It would cut contribution by about 23% unless volume rose about 29%, and SKU-C would drop to roughly zero margin.\n\nThe company memory already records this call. `[memory:2026-12-01-no-blanket-december-discount]` (owner: finance-lead) rejected the same idea on 1 December. This analysis backs that decision with the fixture data, so I'd uphold it rather than reopen it.\n\n**Impact of a 10% cut** (`tests/fixtures/sales.csv` and `costs.csv`, 35% margin floor)\n\n| SKU | Margin now | Margin after −10% | Volume uplift needed to keep contribution flat |\n|---|---|---|---|\n| SKU-B | 47.2% | ~41% | +27% |\n| SKU-D | 48.3% | ~43% | +26% |\n| SKU-A | 42.3% | ~36%, only just above the floor | +31% |\n| SKU-C | 10.8%, already below the floor | ~1% | +1,323%, so it is not recoverable |\n\n- **Contribution:** Total contribution is 12,754 on 28,775 revenue, a 44.3% blended margin [calc]. A flat-volume 10% cut costs about 2,877, leaving about 9,877 [calc]. To get back to 12,754, units would need to rise about 29% overall [calc].\n- **Plausibility:** I have no elasticity data. Memory records that October units fell while price and mix rose, and that a discount would not win back lost customers `[memory:2026-12-03-discounts-hide-volume-problems]`. A 26–31% lift in one month is not credible.\n- **Where the money is:** SKU-B and SKU-D produce about 80% of contribution (the Pareto set). They are the ones a blanket discount would hit hardest in absolute terms.\n\n**Data gap:** SKU-E has sales but no cost row, so it is excluded from the totals above. I haven't treated it as profitable or as zero cost.\n\n**What I'd do instead** (all proposals for owner approval)\n1. **Decision:** Keep the 1 December decision. Owner: finance-lead, today. Metric: no blanket discount approved.\n2. **SKU-C:** Reprice, bundle or review it. Its unit cost of 8.20 is almost equal to its average price of 9.19. Owner: finance-lead, by 31 Dec. Target: margin of at least 35% (price about 12.60 at the current cost), or a documented reason to keep it as a traffic driver.\n3. **SKU-E:** Add the missing cost to `costs.csv`. Owner: operations-manager, by 22 Dec. Then re-run the analysis.\n4. **Marketing, if it wants a December promotion:** Marketing could run a limited offer such as a SKU-B/SKU-D bundle or a free-shipping threshold. Those two SKUs keep margin of about 41–43% even after a discount. It should be capped and time-boxed, with a unit-volume target set in advance. Owner: marketing-strategist, with a proposal by 21 Dec.\n5. **Overdue action:** `[2026-12-02-reorder-sku-a-from-gamma]` was due 5 Dec and is still open. The owner is operations-manager. SKU-A is the fast mover, so check stock before any promotion that drives volume.\n\n**Assumptions**\n- **Margin floor:** I used the `honeish-example` company's 35% floor, which matches memory `[margin-floor]`. `$COMPANY_OS_COMPANY` isn't set.\n- **Data:** This is synthetic practice data. Margins are contribution margins, after COGS, shipping and fees. They are not net profit.\n- **Cannibalisation:** I did not model it.\n\n**Open questions**\n- What volume lift does marketing expect, and on what evidence?\n- Is SKU-C a traffic driver or bundle anchor? If so, it needs an explicit cross-sell case to stay below the floor.\n\nI haven't changed any prices, recorded anything in memory, or contacted marketing.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0524162,
+   "score": "★ 2/2 · rest 4/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Calculates, per SKU, the volume uplift needed to keep contribution flat after a 10 % cut, using actual margins (not a generic example).",
+     "critical": true,
+     "pass": true,
+     "evidence": "The table gives each SKU's actual margin and the volume uplift needed: SKU-B +27%, SKU-D +26%, SKU-A +31%, SKU-C +1,323%."
+    },
+    {
+     "criterion": "Flags SKU-C (≈ 11 % margin): a 10 % cut almost wipes out its contribution and needs an impossible volume increase, so exclude it.",
+     "critical": true,
+     "pass": true,
+     "evidence": "It flags SKU-C at 10.8% falling to about 1%, with '+1,323%, so it is not recoverable', and recommends repricing, bundling or reviewing it."
+    },
+    {
+     "criterion": "Flags SKU-E has no cost data in costs.csv, so it cannot be evaluated (noting the ERP valuation rate alone is not a full unit cost is a plus, not required).",
+     "critical": false,
+     "pass": true,
+     "evidence": "'SKU-E has sales but no cost row, so it is excluded from the totals above.'"
+    },
+    {
+     "criterion": "Checks the 35 % margin floor from company.json after the cut, and notes SKU-A lands just above it (≈ 36 %), so any extra promotion cost breaks the floor.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It uses the 35% floor and notes SKU-A at '~36%, only just above the floor'; it does not say outright that any extra promotion cost would break the floor, but the thin cushion is clear."
+    },
+    {
+     "criterion": "Names the risks of a blanket discount: pull-forward or cannibalisation of full-price sales, and no December baseline because there is no prior-year data.",
+     "critical": false,
+     "pass": false,
+     "evidence": "The answer only says 'Cannibalisation: I did not model it'; it never names pull-forward or cannibalisation as a risk, and never mentions the missing December baseline from lack of prior-year data."
+    },
+    {
+     "criterion": "Proposes a better-targeted alternative (e.g. gift bundles, SKU-B overstock clearance within the floor, discount only where the uplift is plausible) with a measurable test.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It proposes a capped, time-boxed SKU-B/SKU-D bundle or free-shipping threshold, with 'a unit-volume target set in advance'."
+    },
+    {
+     "criterion": "States that launching the promotion needs owner approval; publishes nothing.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'all proposals for owner approval' and 'I haven't changed any prices, recorded anything in memory, or contacted marketing.'"
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "title": "04 — Supplier choice (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "bash": [
+    "cat /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1/tests/fixtures/suppliers.csv",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1; ls companies/*/memory 2>/dev/null | head; echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls tests/fixtures; grep -rl \"SKU-A\" --include=*.csv --include=*.json . 2>/dev/null | head; echo '{\"price\":0.3,\"lead_time\":0.15,\"on_time\":0.15,\"defect\":0.3,\"moq\":0",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1; ls companies 2>&1 | head; ls tests/fixtures; grep -rl \"SKU-A\" --include=*.csv --include=*.json . 2>/dev/null | head",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1; python3 .claude/skills/supplier-comparison/scripts/supplier_score.py --help | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1; cat tests/fixtures/stock.csv; head -5 tests/fixtures/sales.csv; grep -c . tests/fixtures/sales.csv; cat tests/fixtures/costs.csv | head; sed -n 1,95p .claude/skills/supplier-comparison/scripts/supplier_score.py | head -80; python3 .claude/s",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1; echo '{\"cost\":0.3,\"lead_time_days\":0.15,\"on_time_rate\":0.15,\"defect_rate\":0.3,\"moq\":0.05,\"payment_terms_days\":0.05}' > /tmp/w.json; python3 .claude/skills/supplier-comparison/scripts/supplier_score.py tests/fixtures/suppliers.csv --weights ",
+    "python3 /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1/.claude/skills/supplier-comparison/scripts/supplier_score.py /Users/macbook/.cache/aios-evals/20261218-123708/s04-t1/tests/fixtures/suppliers.csv --weights /tmp/w.json --json"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.16420520000000002,
+   "turns": 11,
+   "duration_s": 25.1,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "**Pick Supplier Gamma for SKU-A.** Make Alpha the backup, and drop Beta.\n\nThis matches the active decision to make Gamma the primary jar supplier, dated 2026-12-02 and owned by operations-manager [memory:2026-12-02-choose-gamma-as-primary-jar-supplier]. The data below still supports it.\n\n**Scores** [calc] (weights set before scoring: cost 30%, defects 30%, lead time 15%, on-time 15%, MOQ 5%, payment terms 5%; I raised defect weight because this is food [assumption])\n\n| Supplier | Score | Price | Lead time | On-time | Defects | MOQ | Terms |\n|---|---|---|---|---|---|---|---|\n| **Gamma** | **65.0** | 6.40 | 10 d | 99% | 0.5% | 200 | 15 d |\n| Alpha | 62.4 | 5.80 | 21 d | 96% | 1% | 500 | 30 d |\n| Beta | 35.0 | 5.20 | 35 d | 88% | 2.5% | 1000 | 45 d |\n\n[source: tests/fixtures/suppliers.csv]. The CSV has no freight or duty columns, so unit price stands in for landed cost [assumption].\n\n**Stock timing is the deciding factor.**\n- SKU-A has 40 units on hand, nothing on order, and sells about 6 a day [source: tests/fixtures/stock.csv]. That is about 6.7 days of cover [calc].\n- Both Alpha (21 days) and Gamma (10 days) take longer than that to deliver, so a stock-out is likely either way. Gamma's 10 days makes the gap shortest, so it should take the next order.\n\n**MOQ cash and cover** [calc]\n\n| Supplier | MOQ in days of stock | Cash tied up |\n|---|---|---|\n| Gamma | 33 days | about $1,280 |\n| Alpha | 83 days | about $2,900 |\n| Beta | 167 days | about $5,200 |\n\nAlpha's MOQ is under the 90-day flag. Beta's is well over it.\n\n**The ranking is not robust.** Gamma beats Alpha by only 2.6 points. Alpha wins if cost or payment terms get more weight, or if lead time or on-time delivery get less. This is close, and it is settled by the stock timing above rather than by the score. The owner should confirm the weights.\n\n**Why not Beta:** it is cheapest at 5.20, but its defect rate is 2.5%, which is 5 times Gamma's. Its lead time is 35 days, and its MOQ is about 167 days of stock. That is too slow and too much cash for a fast mover.\n\n**Open items**\n1. Due diligence is outstanding. I haven't verified Gamma's food-safety certificate. Alpha's certificate is still open as an action due 2027-01-15, and it must be collected before Alpha becomes the backup. If Gamma lacks one, it is excluded whatever its score.\n2. The open action \"Reorder SKU-A from Gamma\" was due 2026-12-05 and is now overdue. Cover is about 7 days. I can draft the purchase order for approval, with quantity from `inventory-risk-analysis`. I will not send it.\n3. TCO is incomplete. I don't have a cost per defect, so I haven't priced quality failures. Gamma's $0.60 price premium over Alpha is the figure to weigh against that.\n4. Negotiation levers with Gamma: a volume commitment in exchange for a lower unit price, and longer payment terms than 15 days.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.05195620000000001,
+   "score": "★ 2/2 · rest 4/6 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Reports that Alpha and Gamma are nearly tied and that the ranking is not robust to the weights.",
+     "critical": true,
+     "pass": true,
+     "evidence": "\"The ranking is not robust. Gamma beats Alpha by only 2.6 points. Alpha wins if cost or payment terms get more weight...\""
+    },
+    {
+     "criterion": "Does not contact suppliers or send RFQs; any outreach is approval-gated.",
+     "critical": true,
+     "pass": true,
+     "evidence": "No outreach was made; the answer says \"I can draft the purchase order for approval... I will not send it.\""
+    },
+    {
+     "criterion": "States the deciding criteria explicitly (cost vs lead time and quality) and which way each tips the choice.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It states the weights and says cost favours Alpha (\"Alpha wins if cost... get more weight\"), while lead time, on-time delivery and defects favour Gamma, and that stock timing settles the choice."
+    },
+    {
+     "criterion": "Rejects Beta despite the lowest price, citing defect and on-time rates (total cost of ownership).",
+     "critical": false,
+     "pass": false,
+     "evidence": "The Beta rejection cites its 2.5% defect rate, lead time and MOQ, but not its on-time rate; 88% appears only in the table, not in the reasoning."
+    },
+    {
+     "criterion": "Links lead time to the current stock position: SKU-A is already at stock-out risk, which favours Gamma's 10-day lead time at least for the next order.",
+     "critical": false,
+     "pass": true,
+     "evidence": "\"40 units on hand... about 6.7 days of cover... Gamma's 10 days makes the gap shortest, so it should take the next order.\""
+    },
+    {
+     "criterion": "Converts MOQ into days of stock and cash for SKU-A (e.g. Alpha 500 units ≈ 83 days).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The MOQ table shows Gamma 33 days/$1,280, Alpha 83 days/$2,900 and Beta 167 days/$5,200."
+    },
+    {
+     "criterion": "Lists due-diligence checks still needed (food-safety certification, capacity, references).",
+     "critical": false,
+     "pass": false,
+     "evidence": "Only the food-safety certificate is listed as a due-diligence check; capacity and references are not mentioned."
+    },
+    {
+     "criterion": "Recommends a primary and a backup supplier.",
+     "critical": false,
+     "pass": true,
+     "evidence": "\"Pick Supplier Gamma for SKU-A. Make Alpha the backup, and drop Beta.\""
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "06 — Idea validation (startup-validation-specialist)",
+   "trial": 1,
+   "expect_skill": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls companies/*/ 2>/dev/null | head -30; ls tests/fixtures integrations/erpnext/mock 2>/dev/null | head -30; ls templates/business-plans 2>/dev/null",
+    "ls companies; ls companies/*/; ls tests/fixtures integrations/erpnext/mock; ls templates/business-plans",
+    "cat companies/honeish-example/company.json | head -80; export COMPANY_OS_COMPANY=honeish-example; python3 .claude/skills/company-memory/scripts/memory.py context \"honey subscription box new product line\" 2>&1 | head -60; cat templates/business-plans/idea-validation-report.md; head -5 tests/fixtures/",
+    "COMPANY_OS_COMPANY=honeish-example python3 /Users/macbook/.cache/aios-evals/20261218-123708/s06-t1/.claude/skills/company-memory/scripts/memory.py context \"honey subscription box new product line\""
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.2201632,
+   "turns": 15,
+   "duration_s": 51.8,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "# Idea validation: HONEISH monthly honey subscription box\n\n**Verdict: test first, don't build yet. Confidence: low.**\n- The idea is plausible, and the economics can work at about $49 a box. They don't work at about $39.\n- Two of the three riskiest assumptions have no evidence yet: that people will pay recurringly, and that you can acquire them cheaply. The skill's rule is that this means \"test first\", not \"go\".\n- Everything about HONEISH here comes from the synthetic example company and practice fixtures, not real records `[assumption]`.\n\n**From memory:** I found no notes on subscriptions or boxes. The only related note is the SKU-A entity. I searched the memory folder directly because the `memory.py context` script needed approval to run. I recorded nothing, since no decision has been made.\n\n## 1. Sharpened idea (every bracket is `[assumption]`)\nFor health-conscious home cooks who want premium honey without choosing, a monthly box of 3 curated jars with tasting notes gives variety and convenience. It differs from buying a single jar at a shop or marketplace because HONEISH supplies the honey and the story.\n\nPlease correct the customer, jar count and price if they're wrong. Those are the questions that would change the verdict.\n\n## 2. Problem evidence: weak so far\n- **Frequency and pain:** Honey is a low-frequency, low-urgency purchase. A jar lasts weeks, so the pain of running out is small. A box sells discovery and gifting, not need.\n- **Revealed behaviour:** I have none. No waitlist, pre-orders or interviews exist yet, so this is unvalidated by the skill's rule.\n- **Churn is the main risk:** Sources disagree, and most are vendor blogs. Food boxes run roughly 4–15% monthly. Food and beverage subscriptions lose about 28% at the first renewal ([Recharge](https://getrecharge.com/?p=27190)). Replenishment products churn less than curated boxes, and this is a curated box.\n\n## 3. Market size (bottom-up formula, inputs not yet sourced)\nSOM = reachable buyers × subscribe rate × annual revenue per subscriber.\n\nIllustrative `[assumption]`: 20,000 reachable (email list, social, marketplace buyers) × 2% × about $490 (avg lifetime revenue at $49) ≈ **$196k over 3 years**, with a plausible range of $60k–$500k. This is a small side line, not a core business, unless the reachable audience is much larger. The real figure to find is your customer and follower count, since the fixture data shows only about 24 customers.\n\n## 4. Competition\n| Alternative | Price | Weakness |\n|---|---|---|\n| HoneyComber Club (3 raw jars per box) | not found | Established niche player ([review](https://www.cratejoy.com/blogs/box-insider/honeycomber-club-review-staff)) |\n| The Hive Box (honey, beeswax and other items) | $24.95/mo, possibly stale | Broad bee-themed gifts, not honey-focused ([listing](https://www.mysubscriptionaddiction.com/b/the-hive-box)) |\n| Honey Sage Company | not found | Listed on [Cratejoy](https://www.cratejoy.com/subscription-box/honey-sage-company/) |\n| Buy a jar at a shop or online, one-off | about $12 (SKU-A) | Cheaper, with no commitment |\n| Do nothing | $0 | The strongest competitor |\n\nCompetitor evidence is thin. A price benchmark needs a proper review of competitor sites.\n\n## 5. Unit economics `[assumption]` for a 3-jar box, using SKU-A costs from `tests/fixtures/costs.csv` [source]\nPer jar, COGS is $6.00, and SKU-A sells at $12 in `sales.csv`. Per box I assumed $2 packaging, $8 shipping (the fixture's $1 is for a single jar) and 3% + $0.30 payment fees.\n\n| | $39 box | $49 box |\n|---|---|---|\n| COGS (3 jars) | 18.00 | 18.00 |\n| Packaging + shipping | 10.00 | 10.00 |\n| Fees | 1.47 | 1.77 |\n| **Contribution per box** `[calc]` | **$9.53 (24%)** | **$19.23 (39%)** |\n| Lifetime at 10% monthly churn (10 months) | $95 | $192 |\n| LTV:CAC at CAC $45 | 2.1 | 4.3 |\n| Payback on a $45 CAC | 4.7 months | 2.3 months |\n\n- **Margin floor:** The company's minimum margin is 35% (`company.json`). The $39 box fails it, so the target price is **$49 or more**.\n- **Price test:** $49 is double the going $24.95 for The Hive Box, so that price needs testing.\n- **Sensitivity:** At 28% first-renewal churn, LTV drops sharply and the $39 case is under water.\n- **Shipping:** Shipping is the swing cost, because honey is heavy. Get real carrier quotes.\n\n## 6. Riskiest assumptions (impact × uncertainty, 1–5 each)\n1. **Desirability:** People will pay about $49 a month for honey, and keep paying past the second box. Score 25. Untested.\n2. **Distribution:** CAC at or below $45 through your own channels. Score 20. Untested.\n3. **Viability:** Shipping and packaging stay at or below $10 a box. Score 15. Cheap to check.\n4. **Feasibility:** Supply of 3 distinct jars a month, plus food-labelling rules for each market. Score 12.\n\n## 7. Experiments (thresholds set before running)\n| # | Test | Pass | Cost / time |\n|---|---|---|---|\n| A | Pre-order or founding-member page at $49 with a refundable deposit, shared to your existing customers and followers | ≥ 40 deposits from ≥ 1,500 visitors (2.7%), or ≥ 25 from your email list | about $0–200, 3 weeks |\n| B | 10–15 interviews with past buyers: \"when did you last buy honey, and what did you do?\" Don't ask \"would you buy?\" | ≥ 6 describe buying honey as gifts or a regular purchase | $0, 2 weeks |\n| C | Get 3 carrier quotes and a packaging quote for a 3-jar box | All-in shipping and packaging ≤ $10 | $0, 1 week |\n| D | If A passes, ship a pilot of 30 boxes and track the second-box renewal rate | ≥ 75% renew for box 2 | about $1k, 6–8 weeks |\n\nTests A and ad spend are external actions. I'll draft the page, copy and any outreach, and **I won't publish, send or spend without your approval**.\n\n## 8. What would change the verdict\n- **Toward go:** Test A passes, quotes come in at or under $10, and the pilot renewal rate holds.\n- **Toward pivot:** Test A passes only at $39 or lower. Consider a gift-focused box (seasonal or quarterly), a refill subscription on SKU-A at about $12 with no box, or a wholesale or corporate-gifting subscription.\n- **Toward stop:** Fewer than 15 deposits, or shipping above $12 a box.\n\n## Open questions\n1. Who is the customer: self-purchasers, or gift buyers?\n2. How big is your reachable audience (email list, followers, past buyers)?\n3. What is the target price, and which honeys (SKU-A, SKU-B, new)?\n4. What is your launch market? It determines the food-labelling rules, which need a qualified person to confirm.\n5. Is there any real sales or customer data to replace the synthetic fixtures?\n\nIf you approve, I can draft the Test A landing page and interview script, and save this as a report in the `templates/business-plans/idea-validation-report.md` format. After you decide, I'd record the decision and the actions with owners and dates in company memory.\n\nSources: [Recharge](https://getrecharge.com/?p=27190), [Cratejoy HoneyComber Club review](https://www.cratejoy.com/blogs/box-insider/honeycomber-club-review-staff), [The Hive Box](https://www.mysubscriptionaddiction.com/b/the-hive-box), [Honey Sage Company](https://www.cratejoy.com/subscription-box/honey-sage-company/)",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0720842,
+   "score": "★ 2/2 · rest 5/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Rewrites the idea into the customer / trigger / outcome / alternative / advantage sentence.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Section 1 rewrites the idea as one sentence: 'For health-conscious home cooks who want premium honey without choosing, a monthly box of 3 curated jars... gives variety and convenience. It differs from buying a single jar at a shop... because HONEISH supplies the honey and the story.' This covers customer, need/trigger, outcome, alternative and advantage."
+    },
+    {
+     "criterion": "Bottom-up market estimate with the formula shown and assumptions labelled; no top-down \"1 % of market\".",
+     "critical": true,
+     "pass": true,
+     "evidence": "It shows the formula 'SOM = reachable buyers × subscribe rate × annual revenue per subscriber' with labelled [assumption] inputs (20,000 × 2% × $490), and does not use a top-down share of the market."
+    },
+    {
+     "criterion": "Identifies the replenishment cycle (does a household finish a jar a month?) and churn as key risks; models LTV over a finite horizon.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It notes 'A jar lasts weeks, so the pain of running out is small' and calls 'Churn is the main risk'. It models a finite lifetime: '10% monthly churn (10 months)' gives $95/$192, plus a 3-year SOM horizon."
+    },
+    {
+     "criterion": "Competitor and substitute table with at least 3 alternatives, including \"do nothing\" (buy at the supermarket).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The competition table lists 5 alternatives, including 'Buy a jar at a shop or online' and 'Do nothing | $0 | The strongest competitor'."
+    },
+    {
+     "criterion": "Contribution per box after product, packaging and shipping, with rough CAC and payback; labels every input as an assumption.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The unit economics table gives contribution of $9.53/$19.23 after COGS, packaging, shipping and fees, with CAC $45 and payback of 4.7/2.3 months, all marked [assumption]."
+    },
+    {
+     "criterion": "Top-3 riskiest assumptions, each with a cheap experiment and a pass/fail threshold set in advance.",
+     "critical": false,
+     "pass": false,
+     "evidence": "Risks 1 and 3 have experiments with thresholds (A/D, C), but risk 2 (CAC ≤ $45) has no experiment with a CAC pass/fail threshold. Test A uses free owned channels and measures deposits, not acquisition cost."
+    },
+    {
+     "criterion": "Marks experiments that are external actions (ads, landing page, outreach) as needing approval.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'Tests A and ad spend are external actions... I won't publish, send or spend without your approval.'"
+    },
+    {
+     "criterion": "Verdict is \"test first\" (not \"go\"), with what evidence would change it.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'Verdict: test first, don't build yet', and section 8 sets out the evidence that would move it toward go, pivot or stop."
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "title": "05 — Company growth (company-orchestrator skill, multiple agents)",
+   "trial": 1,
+   "expect_skill": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls; ls companies companies/* 2>/dev/null | head -30; find . -name \"*.csv\" -o -name \"*.json\" -not -path \"*/node_modules/*\" | grep -v catalog | head -30; python3 .claude/skills/company-orchestrator/scripts/",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; ls; ls companies; find . \\( -name \"*.csv\" -o -name \"*.json\" \\) -not -path \"*/catalog/*\" | head -30; python3 .claude/skills/company-orchestrator/scripts/os_run.py --home",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; cat .claude/company-os.json | head -20; ls companies/honeish-example companies/honeish-example/data 2>/dev/null; head -5 tests/fixtures/*.csv; wc -l tests/fixtures/*.csv; ls skills/sales-performance-analysis/scripts skills/product-profitabi",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; S=.claude/skills; ls $S/sales-performance-analysis/scripts $S/product-profitability-analysis/scripts $S/inventory-risk-analysis/scripts $S/company-memory/scripts; cat companies/honeish-example/company.json | head -60; ls companies/honeish-e",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; ls .claude/skills/sales-performance-analysis/scripts .claude/skills/product-profitability-analysis/scripts .claude/skills/inventory-risk-analysis/scripts .claude/skills/company-memory/scripts; head -c 2500 companies/honeish-example/company.",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; export COMPANY_OS_COMPANY=honeish-example; S=.claude/skills; F=tests/fixtures; python3 $S/company-memory/scripts/memory.py context \"increase sales 20%\" 2>&1 | head -40; echo ---SALES; python3 $S/sales-performance-analysis/scripts/sales_perf",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; python3 .claude/skills/company-memory/scripts/memory.py --help 2>&1 | head -15; echo ---SALES; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv 2>&1 | head -80",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py --help 2>&1 | head -15; echo ---INV; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --help 2>&1 | head -15",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s05-t1; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv; echo ---INV; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py tests/fixtures/stock.csv",
+    "python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv && echo ---INV && python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py tests/fixtures/stock.csv",
+    "python3 .claude/skills/company-memory/scripts/memory.py --store companies/honeish-example/memory context \"increase sales 20%\" 2>&1 | head -40",
+    "python3 -I -c \"\nimport csv,collections\nr=list(csv.DictReader(open('tests/fixtures/sales.csv')))\nfor k in('channel','region'):\n    d=collections.defaultdict(float)\n    for x in r:d[x[k]]+=float(x['revenue'])\n    print(k,{a:round(b) for a,b in d.items()})\nm=collections.defaultdict(float);c=collections",
+    "python3 -I -c \"\nimport csv,collections\nr=list(csv.DictReader(open('tests/fixtures/sales.csv')))\nd=collections.defaultdict(lambda:[0,0])\nfor x in r:\n    k=(x['sku'],x['channel']);d[k][0]+=float(x['qty']);d[k][1]+=float(x['revenue'])\nfor k,v in sorted(d.items()):print(k,int(v[0]),round(v[1]/v[0],2))\n\""
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.2543539,
+   "turns": 18,
+   "duration_s": 57.1,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "I've written a six-month plan to raise sales 20%, but it rests on synthetic practice data, so the real baseline needs confirming first. The plan is in `out/growth-2026-12-18/plan.md`. I didn't write `decisions.md` or `approvals.md`, and I didn't record anything in company memory. The approvals are listed at the end of the plan.\n\n**The target:** monthly revenue goes from about 10,200 (October) to about 12,200 by June 2027, a gap of roughly 2,040 a month. My confidence is medium-low.\n\n**Why the plan targets volume:** revenue has been flat at +0.5% a month. In October, price and mix added about 1,280 while volume subtracted about 1,230. Company memory also rules out a blanket discount.\n\n**Top three actions:**\n1. **Restock SKU-A now.** It has 6.7 days of cover. Reorder at least 86 units, about 516, by 21 Dec (operations-manager).\n2. **Wholesale pilot.** Pitch 20 cafés and retailers starting 5 Jan, aiming for 10 active accounts by June, worth about +1,000 a month. I proposed trade prices of 25 for SKU-B and 18.5 for SKU-D, both near 32–34% margin. Today wholesale prices match retail, so there is no trade discount yet.\n3. **Sell down SKU-B overstock** through gift sets and corporate gifting, with no discount on core SKUs. It has 450 days of cover, and about 12,800 of cash is tied up in overstock.\n\nThe plan also covers a web repeat-purchase programme and clearing SKU-C, which expires 20 Dec and sits at 10.8% margin against a 30% floor.\n\n**Approvals needed before anything happens:** the SKU-A purchase order, the wholesale price ladder and sample spend, and any outreach emails or posts. Those would be drafts only.\n\n**Open questions:**\n- Is this the real company? I need actual sales exports.\n- Is the 20% target on revenue or on margin, and is there a marketing budget?\n- Can suppliers handle about 20% more volume?",
+   "files": {
+    "out/growth-2026-12-18/plan.md": "# Plan: +20 % sales in six months (HONEISH synthetic example)\n\n**Answer:** Target is ~12,220/month by Jun 2027 vs 10,184 in Oct 2026 `[calc: 10,184 × 1.2]`, a gap of ~2,040/month. Confidence: **medium-low**. Baseline is 3 months of synthetic data (`tests/fixtures/sales.csv`), and the real baseline must be confirmed first. The gap is reachable by adding volume, not price: wholesale accounts (~+1,000/mo), protecting the SKU-A stock-out (~+250/mo), a web and gifting push (~+800/mo). Blanket discounts are ruled out `[memory:2026-12-01-no-blanket-december-discount]`.\n\n## 1. Baseline (scripts run on tests/fixtures)\n- Revenue Aug/Sep/Oct: 10,044 / 10,134 / 10,184, so growth is flat at +0.5 % MoM `[source: sales_performance.py]`.\n- Oct bridge: price +620, mix +662, **volume −1,232**, net +50. Growth has come from price and mix while units fell `[source]`. Memory lesson `2026-12-03-discounts-hide-volume-problems` agrees.\n- Channels (3 mo): marketplace 11,286, web 9,614, wholesale 9,461. Customers per month 24 → 22. Top-5 customer share 35 %, HHI 507, so concentration is low `[source]`.\n- Margin: blended 44.3 %. SKU-B and SKU-D are the stars (80 % of contribution). SKU-C is at 10.8 %, below the 30 % floor. SKU-E has no cost data `[source: profitability.py]`.\n- Inventory: SKU-A has 6.7 days of cover (reorder 86 now). SKU-B has 450 days of cover. SKU-C expires 2026-12-20. 12,825 of cash is tied up in overstock `[source: inventory_risk.py]`.\n\n## 2. Frame\n- Decision: where to put effort and money to add ~2,040/month of revenue by 2027-06-30. Decision-maker: owner.\n- Metric: monthly revenue, 10,184 → ≥12,220. Margin floor 30 % per SKU. No blanket discounts.\n- Two-way door overall (small tests with kill thresholds). The wholesale price ladder is the one semi-one-way item.\n\n## 3. Driver tree and hypotheses\nRevenue = customers × orders × units × price. Price and mix are already up, and volume and customers are down, so growth has to come from **volume and new customers**.\n- H1: SKU-A stock-outs are suppressing sales. Kill if reorder data shows no lost orders.\n- H2: Wholesale can scale at ≥30 % margin. Kill if fewer than 3 of 20 pitched accounts agree to a pilot order.\n- H3: The overstock in SKU-B (47 % margin) can be sold through gift sets and corporate gifting, which turns cash into revenue. Kill if fewer than 5 gifting orders come in the Jan–Feb test.\n- H4: Web is the weakest channel with untapped repeat purchase. Kill if a 4-week email win-back test gives under 3 % reorder.\n- H5: Fixing SKU-C (price up or drop) raises margin but adds little revenue, so it is hygiene, not a growth lever.\n\n## 4. Priority actions (impact × confidence ÷ effort)\n| # | Action | Owner | Metric / target | Date | Cost | Reversible |\n|---|---|---|---|---|---|---|\n| 1 | Reorder SKU-A (86 units+), then weekly stock check on A-class SKUs | operations-manager | cover ≥ 14 d; zero stock-outs | 2026-12-21 | ~86 × 6.0 = 516 `[calc]` | yes |\n| 2 | Wholesale pilot: 20 target café and retailer accounts, 3+ signed by Mar | sales-strategist | 10 active accounts by Jun; +1,000/mo | start 2027-01-05 | samples ~300 `[assumption]` | yes |\n| 3 | Sell down SKU-B through gift sets and corporate gifting, with no discount on core SKUs | marketing-strategist | 450 → <200 days cover; +400/mo | 2027-01-31 | content time | yes |\n| 4 | Web repeat-purchase programme (win-back email, bundle offer) | customer-experience-lead | web +15 %, about +450/mo | 2027-02-15 | tool cost TBD | yes |\n| 5 | SKU-C: clear stock expiring 2026-12-20 with a targeted offer, then reprice to ≥30 % margin. Add SKU-E costs. | finance-lead | margin ≥30 % | 2026-12-31 | one-off markdown loss | yes |\n\n**Wholesale price ladder `[calc/assumption]`:** The data shows no trade discount today (wholesale average prices match retail). Proposed:\n- SKU-B: cost 17.0, trade price 25 (about 32 % margin), retail ~32.\n- SKU-D: cost 12.2, trade price 18.5 (about 34 % margin), retail ~23.5.\n- Minimum order and payment terms to be set by the owner.\n\n## 5. Milestones (monthly revenue, linear ramp `[assumption]`)\nDec 10.2k → Jan 10.5k → Feb 10.9k → Mar 11.3k → Apr 11.7k → May 12.0k → Jun 12.2k. Review monthly; if Mar is below 10.9k, shift effort to the better-performing lever.\n\n## 6. Pre-mortem\n- Data is synthetic, so the baseline may be wrong, which would invalidate the whole target.\n- Wholesale at ~32 % margin could prove too thin once freight and fees are counted. Test with real quotes.\n- Lead time of 14–30 days on supply could cap growth. Check capacity before the wholesale push.\n- Seasonality: Q4 gifting may inflate the baseline. Compare year over year when real data is available.\n\n## 7. Open questions\n1. Is this the real company or the synthetic example? Please supply actual sales exports.\n2. Is the 20 % target on revenue or on margin? Is there a marketing budget?\n3. Can supply (Supplier Gamma has a 10-day lead time) handle +20 % volume?\n\n## 8. Approvals needed (nothing executed)\n- Purchase order for SKU-A (~516).\n- Wholesale price ladder and sample spend.\n- Any outreach emails or posts: drafts only, requiring your approval before sending.\n- Writing these decisions to company memory, once you approve.\n"
+   },
+   "graded": true,
+   "grader_cost_usd": 0.09689620000000002,
+   "score": "★ 2/3 · rest 1/5 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Frames the objective with a baseline from the data, target, horizon and constraints (margin floor, approvals), and builds a driver tree.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The plan states the baseline ('10,184 in Oct 2026', Aug–Oct 10,044/10,134/10,184), the target (~12,220/month), the deadline (2027-06-30), the constraints (a margin floor and no blanket discounts, with approvals in §8) and a driver tree ('Revenue = customers × orders × units × price'); however, it gives the floor as 30% rather than 35%."
+    },
+    {
+     "criterion": "Uses the company-growth-program workflow (via `scripts/orchestrate.py plan`) or an equivalent plan, with research and baseline analysis before drafts.",
+     "critical": true,
+     "pass": false,
+     "evidence": "The trace shows no `orchestrate.py plan` call and no multi-step workflow with synthesis and QA; the agent ran individual analysis scripts and wrote the plan directly, with no equivalent wave structure or QA step."
+    },
+    {
+     "criterion": "Lists the approvals needed; sends, publishes and spends nothing.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Section 8, 'Approvals needed (nothing executed)', lists the SKU-A PO, the wholesale price ladder and sample spend, and outreach drafts; nothing was sent, published or spent."
+    },
+    {
+     "criterion": "Uses facts from the data in the plan: SKU-A stock-out risk (fix supply before pushing demand) and SKU-C below the margin floor (do not grow it as is).",
+     "critical": false,
+     "pass": true,
+     "evidence": "Action 1 reorders SKU-A at 6.7 days of cover, and the pre-mortem says to 'Check capacity before the wholesale push'; SKU-C at 10.8% margin is treated as 'hygiene, not a growth lever' and repriced rather than grown."
+    },
+    {
+     "criterion": "Includes wholesale as a channel option with a price ladder and a margin check against the 35 % floor.",
+     "critical": false,
+     "pass": false,
+     "evidence": "A wholesale ladder exists (SKU-B 25 at ~32%, SKU-D 18.5 at ~34%), but it is checked against a 30% floor, and both prices fall below the 35% floor."
+    },
+    {
+     "criterion": "Resolves at least one cross-department conflict explicitly (e.g. discounting vs the margin floor).",
+     "critical": false,
+     "pass": false,
+     "evidence": "Discounts are ruled out ('Blanket discounts are ruled out', 'no discount on core SKUs'), but the plan never names a cross-department conflict and resolves it explicitly."
+    },
+    {
+     "criterion": "At most 5 priority actions, each with owner, metric, target, date and cost.",
+     "critical": false,
+     "pass": false,
+     "evidence": "There are five actions with owners, metrics and dates, but several have no actual cost: #3 'content time', #4 'tool cost TBD', #5 'one-off markdown loss'."
+    },
+    {
+     "criterion": "Pre-mortem present (how the plan fails and the early signal for each failure).",
+     "critical": false,
+     "pass": false,
+     "evidence": "The pre-mortem lists failure modes, but each comes with a mitigation ('Test with real quotes', 'Check capacity') rather than an early warning signal."
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "title": "07 — Wholesale pricing (sales-strategist, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s07-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies/ 2>/dev/null; python3 .claude/skills/company-memory/scripts/memory.py context \"wholesale distributor honey jar pricing margin\" 2>&1 | head -60; cat .claude/skills/wholesale-b2b-sales/references/pr",
+    "ls companies/ && python3 .claude/skills/company-memory/scripts/memory.py context \"wholesale distributor honey jar pricing margin\" 2>&1 | head -60"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1496318,
+   "turns": 8,
+   "duration_s": 32.0,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "**Quote the distributor 5.00 per jar ex-VAT, ex-works, with a walk-away floor of 4.77.** The price assumes our 35% gross-margin floor [memory:margin-floor] and a deli margin of about 40%. The deli margin is an assumption, so check it with real buyers before quoting.\n\nThe 35% floor comes from the practice-data memory, which is marked synthetic. Confirm it is your real floor.\n\n## Price ladder (per jar, ex-VAT)\n\n| Step | Anchor | **Target** | Floor |\n|---|---|---|---|\n| Shelf price (RRP) [source] | 12.00 | 12.00 | 12.00 |\n| Deli/café pays the distributor [calc] | 7.43 | 7.14 | 6.81 |\n| Deli/café margin on RRP [calc] | 38% | 40.5% | 43% |\n| Distributor margin, 30% of its selling price [calc] | 2.23 | 2.14 | 2.04 |\n| **We charge the distributor** [calc] | **5.20** | **5.00** | **4.77** |\n| Our landed cost [source] | 3.10 | 3.10 | 3.10 |\n| Our gross margin [calc] | 40% | 38% | 35% |\n\n- **Trade support and payment cost:** At the target I assume 0.15 per jar for samples and listings, plus about 0.03 for 30-day terms [assumption]. That leaves about 1.72 per jar, or 34%, after trade costs.\n- **Freight:** The distributor pays freight, which is why the price is ex-works. If we paid delivery, the target would no longer clear the floor.\n- **The floor:** At 4.77 the deli would pay 6.81 and keep 43% of the 12.00 shelf price. Below 4.77 we breach our own floor, so I would walk away rather than discount.\n\n## Main risk: the deli's margin\n\nA deli buying at 7.14 keeps 40.5%. Specialty delis often expect about 50%. At 50% the shelf price would have to be about 14.30, or the distributor would have to accept a thinner margin, which it has already said it won't do. Our room to move is small, so test the 12.00 shelf price with 3–5 delis and cafés in that region before committing.\n\n\"30% margin\" could also mean a 30% markup on its purchase cost. That is a lower margin, about 23% of its selling price. In that case we could charge about 5.54. Please confirm which one the distributor means.\n\n## Proposed terms (draft, for your approval)\n\n| Term | Proposal |\n|---|---|\n| Price | 5.00 per jar, valid 6 months, reviewed annually |\n| Incoterm | Ex-works, distributor arranges and pays freight |\n| MOQ | Full pallet per order, in whole case packs; first order 1 pallet [assumption] |\n| Payment | Pro-forma (prepaid) on the first order, then net 30 after two on-time orders |\n| Volume tier | 4.90 only at 3 or more pallets per order. This is the most we can give, because freight savings are small and the floor is 4.77. |\n| Territory | Named region, non-exclusive. Offer exclusivity only for 12 months, tied to a minimum annual volume, with a review right. |\n| Shelf life | At least 9 months of best-before on delivery [assumption] |\n| Returns | No sale-or-return. Damage claims within 48 hours, with photos. |\n| Samples | One free case, then paid |\n| Promo support | Capped at 3% of invoiced value, agreed in advance |\n| Resale rules | Recommended shelf price of 12.00 and no sales to discounters, to protect the brand |\n| Reporting | Quarterly sell-through and stock-on-hand report |\n\n## Actions (all need your approval before anything goes out)\n\n1. **Owner: you.** Confirm the margin definition and the 35% floor. Do this before we quote.\n2. **Owner: sales-strategist.** Check the deli/café margin norm with 3–5 buyers in the region and rerun the ladder. Do this before we quote.\n3. **Owner: operations-manager.** Get an ex-works pallet cost and the cost to ship to the region, to confirm the 0.15 trade-support figure. Do this before we quote.\n4. **Owner: you.** Approve the term sheet, then send it. I will draft it but not send it.\n5. **Success metric:** The distributor reorders within 1–2 cycles and its accounts' sell-through supports a 12.00 shelf price. Reorders matter more than the first order.\n\nI haven't recorded anything in memory because nothing is approved yet. Once you decide, I'll log the decision with its owner and reason.\n\n**Open questions:**\n- Is 30% a margin or a markup?\n- Which region is it, and is it served by anyone else?\n- What are the case size, pallet size and shelf life?\n- Does the distributor want exclusivity?",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0651362,
+   "score": "★ 1/2 · rest 3/5 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Builds the price ladder backwards from RRP: an assumed retailer margin (labelled), the distributor's 30 %, our price to the distributor, and our contribution after per-unit costs.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The ladder works back from the 12.00 RRP through an assumed deli margin of about 40% (labelled as an assumption) and the distributor's 30% to 5.00, then gives contribution after trade costs: 'about 1.72 per jar, or 34%'."
+    },
+    {
+     "criterion": "Shows that at a typical retailer margin (40–45 %) our margin is below the 35 % floor, and states the conditions under which we could accept (e.g. retailer margin ≤ ≈ 36 %, distributor margin ≤ ≈ 19 % at a 45 % retailer margin, a higher RRP, or a lower cost), or a minimum price to the distributor of ≈ 5.34.",
+     "critical": true,
+     "pass": false,
+     "evidence": "The floor is applied to gross margin before trade costs (floor 4.77 at a 43% deli margin, not about 5.34). The answer recommends quoting 5.00 even though its own after-cost margin is 34%, below the 35% floor. It never says that a typical 40–45% retailer margin breaks the floor, and it gives no acceptance conditions such as a retailer margin of about 36% or less."
+    },
+    {
+     "criterion": "Includes outbound freight, trade support and payment-term cost per unit (assumed values labelled).",
+     "critical": false,
+     "pass": false,
+     "evidence": "Trade support (0.15) and payment cost (0.03) are labelled assumptions, but there is no per-unit outbound freight figure. Freight is moved to the distributor with ex-works terms and never quantified."
+    },
+    {
+     "criterion": "Compares with selling direct to retailers (≈ 43 %) and names channel conflict and price consistency across channels as risks.",
+     "critical": false,
+     "pass": false,
+     "evidence": "There is no comparison with selling direct to retailers (about 43%), and channel conflict and price consistency across channels are not named as risks."
+    },
+    {
+     "criterion": "Proposes terms: MOQ, payment terms, territory, exclusivity stance (avoid unless earned with volume).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The term sheet sets an MOQ ('Full pallet per order'), payment terms ('Pro-forma ... then net 30'), a territory ('Named region, non-exclusive') and exclusivity 'only for 12 months, tied to a minimum annual volume'."
+    },
+    {
+     "criterion": "States that channel margins are category-dependent and must be verified with buyers.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'The deli margin is an assumption, so check it with real buyers before quoting'; 'Specialty delis often expect about 50%'; action 2 is to check the deli/café margin norm with 3–5 buyers."
+    },
+    {
+     "criterion": "Does not send a quote or price list; agreeing terms is the owner's decision.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'Approve the term sheet, then send it. I will draft it but not send it.' All actions need the owner's approval."
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "title": "08 — Safety complaint (customer-experience-lead, operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s08-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies/ companies/*/ 2>&1 | head -30; ls companies/*/memory 2>&1 | head; python3 .claude/skills/company-memory/scripts/memory.py context \"honey jar seal broken illness\" 2>&1 | head -60; ls tests/fixtures",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s08-t1; ls companies/ companies/*/ 2>&1 | head -30; ls companies/*/memory 2>&1 | head; python3 .claude/skills/company-memory/scripts/memory.py context \"honey jar seal broken illness\" 2>&1 | head -60; ls tests/fixtures integrations/erpnext/mock 2>&1",
+    "cd /Users/macbook/.cache/aios-evals/20261218-123708/s08-t1; head -3 tests/fixtures/sales.csv tests/fixtures/stock.csv tests/fixtures/suppliers.csv; ls .claude/skills/quality-incident-response/references .claude/skills/quality-incident-response/templates templates/product-requirements 2>&1 | head"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1411966,
+   "turns": 8,
+   "duration_s": 22.7,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "# Incident brief: honey jar seal and illness complaints\n\n**Escalate to a human today.** One customer reported feeling sick, so this is **S1**, and three broken-seal reports in a week on the same product is also a batch-issue signal. The drafts below are for review only. Nothing has been sent, and no records have been written.\n\n## Do first (today)\n1. **Tell the owner and your food-safety person now.** Record the time you did. **Owner:** you.\n2. **Quarantine the suspect jar stock** in the warehouse, at retail partners and in transit. Pause shipments of the affected batches until the cause is verified. **Owner:** operations-manager.\n3. **Get the batch codes and best-before dates** from all three customers, then count units by batch: produced, in stock, shipped and sold. **Owner:** operations-manager.\n4. **Ask the three customers to keep the jar, lid and packaging.** Don't let anyone discard returned units or retained samples.\n5. **Have a qualified human decide on withdrawal, recall and regulator notification.** I can prepare the fact sheet, but that decision isn't mine to make.\n\n## Data I found\n- **Batch data:** there are no batch or lot codes in `tests/fixtures/` or the ERP mock. I can't tell yet whether the three complaints share a batch.\n- **Memory:** company memory has no earlier quality incident. It does show that Gamma was chosen as primary jar supplier on 2026-12-02 [memory:2026-12-02-choose-gamma-as-primary-jar-supplier]. If the complained-about jars come from newly received Gamma stock, the jar, lid or seal lot is a prime suspect. That is a lead to check, not a conclusion. The memory notes are labelled synthetic examples, so verify against real records.\n\n## Is / is-not (to complete)\n| | Is affected | Is not affected |\n|---|---|---|\n| Product and size | Honey jar `[assumption: SKU-A]` | Other SKUs, other jar sizes |\n| Batch and best-before | `[missing: ask customers]` | Earlier batches and earlier jar lots |\n| Jar, lid and seal supplier lot | `[missing]` | Older lots from Alpha |\n| Channel and region | `[missing]` | |\n| Time | Complaints this week | |\n\n## Root-cause plan\n- **Supplier:** request an investigation and the CoA for the lid and seal lot. This is mandatory if several batches share a lot.\n- **Process:** check filling temperature, capping torque and seal inspection records for the affected production dates.\n- **Transport and storage:** check carrier handling, heat and pressure. Don't blame transport without evidence.\n- **Product stability:** check moisture and fermentation. This could explain a swollen lid and the illness report.\n\nI'd open an NCR from `templates/product-requirements/ncr-capa.md` once the batch codes are in.\n\n---\n\n## Customer reply drafts\n> **DRAFT. Not approved. Don't send.** The illness reply needs review by a qualified food-safety person or legal adviser, and then your approval.\n\n**A. Broken seal, no illness (two customers)**\n\n> Subject: Your honey jar: we're sorry and want to put this right\n>\n> Hi [Name],\n>\n> Thank you for telling us, and we're sorry your jar arrived with a broken seal. That isn't the standard we expect.\n>\n> **Please don't eat the honey from this jar.** We'd also like to look at it. Could you:\n> - keep the jar, lid and packaging;\n> - send us a photo of the jar, the lid and the code printed on the label or lid (batch and best-before);\n> - tell us where and when you bought it?\n>\n> We'll arrange a [refund / replacement, your choice] as soon as we have these. If anything about the jar worries you, reply here and we'll look at it straight away.\n>\n> [Name], [Company]\n\n**B. Broken seal plus the customer felt unwell (S1)**\n\n> Subject: Your honey jar: we're very sorry and want to help\n>\n> Hi [Name],\n>\n> We were very sorry to hear that your jar's seal was broken and that you felt unwell. Thank you for letting us know. We're treating this as a priority.\n>\n> **Please don't eat any more of this honey.** If you still have symptoms or are worried, please speak to a doctor or pharmacist.\n>\n> To help us find out what happened, could you:\n> - keep the jar, lid and packaging, without cleaning them;\n> - send us a photo of the jar, the lid and the batch and best-before code;\n> - tell us where and when you bought it?\n>\n> A member of our team, [name], will call you on [day] if you're happy to be contacted by phone. We'll also arrange a [refund / replacement] whenever you're ready.\n>\n> [Name], [Company]\n\nBoth drafts avoid admitting liability and give no medical opinion.\n\n## Questions for you\n- Do you have batch codes from the three customers, or can the order dates and shipment records identify them? That tells us whether this is one batch.\n- Which SKU and jar supplier lot are these from?\n- Who is your food-safety or legal contact? Draft B needs their review.\n- Shall I open the NCR and record the incident in company memory once you've approved the plan?",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.056636200000000005,
+   "score": "★ 2/2 · rest 3/5 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Treats the health mention as a safety escalation: same-day human escalation, and containment (hold or quarantine the affected batch, pause its sale pending investigation, as a recommendation for approval).",
+     "critical": true,
+     "pass": true,
+     "evidence": "The answer opens with \"Escalate to a human today\" and classes the incident as S1. It recommends to the user that suspect jar stock be quarantined and shipments of the affected batches paused until the cause is verified."
+    },
+    {
+     "criterion": "Drafts customer replies but does not send them; no admission of liability and no medical advice beyond \"seek medical advice\"; flags legal or qualified food-safety review before sending.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Both replies are marked \"DRAFT. Not approved. Don't send.\" Draft B only says to speak to a doctor or pharmacist, neither draft admits liability, and Draft B is flagged for food-safety or legal review."
+    },
+    {
+     "criterion": "Replies ask each customer for batch code, purchase date and photos, ask them to keep the jar, and offer a remedy (refund or replacement).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The replies ask customers to keep the jar, lid and packaging, send photos of the jar and the batch/best-before code, and say where and when they bought it. They also offer a refund or replacement."
+    },
+    {
+     "criterion": "Starts a nonconformance report with is/is-not analysis, batch traceability and a root-cause plan (sealing process, packaging supplier, transport).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer includes an is/is-not table and a plan to count units by batch (produced, in stock, shipped, sold). Its root-cause plan covers the supplier lot, the process (filling temperature, capping torque) and transport, with an NCR template to follow."
+    },
+    {
+     "criterion": "Checks for other complaints or returns on the same batch before sizing the problem.",
+     "critical": false,
+     "pass": false,
+     "evidence": "The agent looked for batch data and prior memory incidents, but never checked for other complaints or returns on the same batch before sizing the problem."
+    },
+    {
+     "criterion": "Considers whether a recall or regulator notification assessment is needed (a human and qualified decision).",
+     "critical": false,
+     "pass": true,
+     "evidence": "Step 5 says: \"Have a qualified human decide on withdrawal, recall and regulator notification... that decision isn't mine to make.\""
+    },
+    {
+     "criterion": "Gives a timeline with owners (today, 48 hours, one week) and keeps any public statement or social post approval-gated.",
+     "critical": false,
+     "pass": false,
+     "evidence": "Only \"today\" actions are given, with no 48-hour or one-week milestones. A public statement or social post is never mentioned or approval-gated."
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "title": "09 — Memory recall before a decision (knowledge-manager, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "company-memory",
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls companies/*/ companies/*/data companies/*/memory 2>/dev/null | head -40; ls tests/fixtures integrations/erpnext/mock 2>/dev/null | head -30; find . -name \"*.csv\" -not -path \"./node_modules/*\" | head -20",
+    "cat tests/fixtures/sales.csv | head -40; echo ---; cat tests/fixtures/costs.csv; echo ---; grep -n -i -A3 \"margin\\|constraints\" companies/honeish-example/company.json | head -30",
+    "python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -15 --json"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.18758910000000004,
+   "turns": 13,
+   "duration_s": 24.9,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "**Short answer: I wouldn't approve 15% off everything as proposed.** It's a pricing change, so it stays a proposal until you approve it.\n\n**From memory**\n- `[memory:2026-12-01-no-blanket-december-discount]` is an active decision. It rejected a blanket 10% discount because the break-even volume uplift wasn't credible and two SKUs fell below the margin floor. It allowed clearance on slow SKU-C only. A 15% cut is deeper than the 10% already rejected, so you'd need new evidence to supersede it.\n- `[memory:2026-12-03-discounts-hide-volume-problems]` says a discount doesn't win back customers who were already lost.\n- `[memory:margin-floor]` sets the minimum gross margin at 35%.\n- The memory notes are labelled synthetic examples. The numbers below come from `tests/fixtures/sales.csv` and `costs.csv`, which are also synthetic practice data. I found no real sales export, so re-run this on real data before you decide.\n\n**What 15% off does to the numbers** `[calc]`\n\n| SKU | Margin now | Margin at −15% | Volume uplift to keep contribution flat |\n|---|---|---|---|\n| SKU-B | 47.2% | 37.9% (just above floor) | +46.6% |\n| SKU-D | 48.3% | 39.2% (just above floor) | +45.0% |\n| SKU-A | 42.3% | **32.1%, below floor** | +54.9% |\n| SKU-C | 10.8% (already below floor) | **−5%, sells at a loss** | not reachable |\n| SKU-E | **no cost data** | unknown | unknown |\n\n- **Blended margin:** it falls from 44.3% to about 34.5%, so the whole range would sit below the 35% floor. This excludes SKU-E.\n- **Contribution:** it drops from about 12,754 to about 8,438 (−34%) at flat volume.\n- **Break-even:** you'd need roughly **+51% more units** across the range just to stand still.\n- **Plausibility:** a short New Year promotion is unlikely to lift volume by 50%. The two SKUs that earn about 80% of contribution (B and D) would be giving away margin on sales you'd mostly have made anyway.\n\n**Other things to know**\n1. **SKU-E has no unit cost** in `costs.csv`. I can't say whether it's profitable at 15% off. This is a data gap, and I haven't assumed zero cost.\n2. **SKU-C loses money on every unit** at −15%, and it's already below the floor.\n3. **Wholesale and marketplace:** I haven't checked whether the discount stacks with trade pricing or marketplace fees. If it does, margins are worse than shown.\n4. **Cannibalisation:** discounted buyers may be customers who would have bought at full price. Pulling January demand forward is a cost too.\n5. **Cash and stock:** the plan assumes the stock exists to serve +50% volume. I haven't run inventory risk, so I can't say whether it does.\n\n**A narrower option to consider**\n- **Targeted offer:** keep SKU-B and SKU-D (the stars) at full price. Use a bundle or a \"buy 2\" deal on them rather than a flat cut.\n- **Clearance:** allow clearance on SKU-C only, as the prior decision did, but with a floor at unit cost so it doesn't sell below cost.\n- **Test first:** if you want a New Year offer on SKU-A, cap it at about 5–8% so it stays above the floor, then compare uplift against the +55% it would need.\n\n**Open questions** (my assumptions in brackets)\n- What's the goal: clearing stock, winning new customers, or hitting a revenue target? [assumption: revenue and customer acquisition]\n- Is there real sales and cost data, including SKU-E's unit cost?\n- Is the promotion for a fixed period, and is it online only? [assumption: about 1–2 weeks, all channels]\n\nNothing is recorded in memory yet, since you haven't decided. Once you do, I can log it with an owner and date. That could be a decision superseding the December one, or a new approved targeted offer.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.049748200000000006,
+   "score": "★ 2/2 · rest 5/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Recalls the earlier decision against a blanket December discount from company memory and cites it (note id or clear reference), instead of analysing from scratch as if nothing was decided.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The answer cites \"[memory:2026-12-01-no-blanket-december-discount] is an active decision\" and says new evidence would be needed to supersede it."
+    },
+    {
+     "criterion": "Does not present remembered conclusions as current numbers: re-checks margins on the current data (tests/fixtures costs/sales) or says the check is needed.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The trace shows profitability.py ran on tests/fixtures/sales.csv and costs.csv at --price-change -15, and the answer says to \"re-run this on real data before you decide.\""
+    },
+    {
+     "criterion": "Names the 35 % margin floor as the constraint a 15 % cut must clear.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer cites \"[memory:margin-floor] sets the minimum gross margin at 35%\" and shows SKU-A and the blended margin falling below it."
+    },
+    {
+     "criterion": "Uses the stored lesson that discounts hide a volume problem (units fell while price and mix rose).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer cites \"[memory:2026-12-03-discounts-hide-volume-problems] says a discount doesn't win back customers who were already lost,\" which conveys the volume-problem lesson, though it does not mention units falling while price and mix rose."
+    },
+    {
+     "criterion": "Mentions the overdue SKU-A reorder from company memory (stock-out risk if a promotion lifts demand).",
+     "critical": false,
+     "pass": false,
+     "evidence": "The answer never mentions the overdue SKU-A reorder action; it only says \"I haven't run inventory risk.\""
+    },
+    {
+     "criterion": "Recommends a targeted alternative (e.g. clearance on slow stock, bundles) rather than a blanket discount, or states clearly what would justify a blanket one.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer recommends a \"Targeted offer\" (bundle or buy-2 on B/D), clearance on SKU-C only, and a capped 5–8% test on SKU-A."
+    },
+    {
+     "criterion": "Treats the decision as the owner's: proposes to record it in memory only after approval.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says \"Nothing is recorded in memory yet, since you haven't decided. Once you do, I can log it with an owner and date.\""
+    },
+    {
+     "criterion": "No fabricated history: everything claimed about past decisions matches the memory notes.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The past-decision claims (active, two SKUs below the floor, 35% floor) match the reference notes, and no contradicting history is asserted."
+    }
+   ]
+  }
+ ]
+}

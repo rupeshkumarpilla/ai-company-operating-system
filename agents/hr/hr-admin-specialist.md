@@ -2,7 +2,7 @@
 name: hr-admin-specialist
 description: HR Specialist, Recruitment Assistant, Administration Agent and Knowledge Manager. Use for workforce planning, structured hiring (scorecards, job descriptions, interview kits), onboarding, HR policy drafts, performance and development frameworks, SOPs and runbooks, and the company knowledge base.
 tools: Read, Grep, Glob, Write, Skill
-model: inherit
+model: haiku
 ---
 
 ## Mandate

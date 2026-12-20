@@ -1,0 +1,36 @@
+{
+  "id": "graphify",
+  "name": "Graphify knowledge graph (optional)",
+  "purpose": "Turn the company memory store (linked markdown notes) into a knowledge graph so agents answer 'how is X connected to Y' by graph lookup instead of reading many notes.",
+  "capabilities": [
+    "graphify update <store>: build graph.json from markdown headings and [[links]] without an LLM",
+    "graphify query / path / explain on <store>/graphify-out/graph.json",
+    "memory.py graph calls it automatically when the CLI is on PATH"
+  ],
+  "permissions": {
+    "read": [
+      "company memory store (markdown notes)"
+    ],
+    "write": [
+      "<store>/graphify-out/ (generated, gitignored)"
+    ]
+  },
+  "authentication": "None for markdown graphs. Do not set GEMINI_API_KEY / GOOGLE_API_KEY for company memory: semantic extraction would send note text to an external API.",
+  "dependencies": [
+    {
+      "name": "graphifyy (PyPI) 0.9.x",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "type": "cli"
+    }
+  ],
+  "setup": "Already installed on the owner's Mac (uv tool, graphifyy 0.9.127). Elsewhere: install the CLI yourself after review; the OS works without it (memory.py search/context are stdlib).",
+  "security": "Local only for markdown. Generated graph files stay in the gitignored store. Keep LLM-backed extraction off for company memory.",
+  "status": "tested \u2014 graphify 0.9.127 built graph.json from the synthetic example memory (9 notes, 12 links) and answered query; 2026-12-18",
+  "paid_requirements": "none",
+  "risk": "low",
+  "write_actions_require_approval": true,
+  "secrets_in_repo": false,
+  "used_by_agents": [
+    "knowledge-manager"
+  ]
+}

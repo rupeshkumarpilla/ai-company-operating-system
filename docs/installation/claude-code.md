@@ -9,7 +9,27 @@ cd ~/ai-company-operating-system
 python3 tests/validate.py && python3 -m unittest discover -s tests -v
 ```
 
-## 2. Install into a project first (recommended), not globally
+## 2a. Install as a Claude Code plugin (recommended)
+The repository is a plugin (`.claude-plugin/plugin.json`) and its own marketplace (`.claude-plugin/marketplace.json`).
+Skills, agents and commands are namespaced `company-os:` so they cannot clash with your other plugins (e.g. ECC).
+
+Try it for one session without installing anything:
+```bash
+claude --plugin-dir ~/ai-company-operating-system
+```
+Install it (from a local clone, or from GitHub — the repository is private, so your git login must reach it):
+```
+/plugin marketplace add ~/ai-company-operating-system        # or: rupeshkumarpilla/ai-company-operating-system
+/plugin install company-os@company-os
+```
+What you get:
+- 84 skills (`/company-os:<skill>` or loaded automatically), 27 agents (`company-os:<agent>`).
+- Commands: `/company-os:plan <objective>`, `/company-os:company [slug]`, `/company-os:doctor`, `/company-os:evals`.
+- A SessionStart hook that adds the routing guide (`runtime/CLAUDE.md`) to each session, because plugins cannot
+  ship a CLAUDE.md. It is skipped when the project already has the guide. It reads one file and makes no network calls.
+Check it: `/company-os:doctor` or `python3 scripts/doctor.py --plugin`.
+
+## 2b. Or copy into one project's `.claude/` folder
 ```bash
 python3 scripts/install.py --target /path/to/your-project/.claude --departments all --dry-run
 python3 scripts/install.py --target /path/to/your-project/.claude --departments all
@@ -22,6 +42,9 @@ python3 scripts/install.py --target /path/to/your-project/.claude --departments 
   Product Design Department and design skills in `~/.claude` are not touched.
 - Install only what you need: `--departments marketing,sales,finance` (executive + shared are always included).
   Agents may reference skills of other departments; install those departments too or the agent will skip them.
+- It writes `<project>/.claude/company-os.json` (the repository path) so the orchestrator and company-context
+  skills can find the repository scripts, workflows and catalog. Moving the repository breaks this: rerun the installer.
+- Check the install: `python3 scripts/doctor.py --target /path/to/your-project/.claude`.
 - Global install (`--target ~/.claude`) only after review.
 
 ## 3. Install preserved external skills you want (see `catalog/external-skills.json`)
@@ -47,5 +70,5 @@ In Claude Code inside the project:
 or run a single workflow: `python3 ~/ai-company-operating-system/scripts/orchestrate.py plan "monthly review"`.
 
 ## Uninstall
-Delete the installed `skills/<name>` and `agents/<name>.md` entries from the target `.claude` folder
+Plugin: `/plugin uninstall company-os@company-os`. Project install: delete the installed `skills/<name>` and `agents/<name>.md` entries from the target `.claude` folder
 (symlinks point back into the clone).

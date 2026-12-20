@@ -41,7 +41,7 @@
     "competitive-intel",
     "competitors",
     "customer-research",
-    "decision-logger",
+    "company-memory",
     "inventory-risk-analysis",
     "marketing-plan",
     "product-marketing",
@@ -179,7 +179,7 @@
       "agent": "ai-ceo-strategist",
       "skills": [
         "company-orchestrator",
-        "decision-logger"
+        "company-memory"
       ],
       "depends_on": [
         "finance",

@@ -5,6 +5,7 @@
 ## Agents
 
 - **operations-manager** (original) — Operations Manager covering Inventory Analyst, Procurement Specialist, Supplier Researcher, Manufacturing Planner, Quality Management, Logistics and Warehouse O
+- **quality-food-safety-coordinator** (original) — Quality and Food-Safety Coordinator. Use for any complaint involving illness, injury, contamination, foreign objects or broken seals, for batch holds and tracea
 
 ## Skills
 
@@ -29,7 +30,7 @@
 | Procurement Specialist | operations-manager | procurement-optimizer |
 | Supplier Researcher | market-research-analyst | supplier-comparison |
 | Manufacturing Planner | operations-manager | capacity-planner |
-| Quality Management Specialist | operations-manager | quality-incident-response, quality-management |
+| Quality Management Specialist | quality-food-safety-coordinator | quality-incident-response, quality-management |
 | Logistics Analyst | operations-manager | vendor-management, process-mapper |
 | Warehouse Operations Specialist | operations-manager | inventory-risk-analysis, process-mapper |
 

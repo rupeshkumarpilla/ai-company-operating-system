@@ -19,6 +19,10 @@ new customers by channel; purchase frequency and retention; fixed costs; working
 inventory days, customer payment terms). Missing COGS blocks the work.
 
 ## Method
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<the business model and channel>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. **Canvas in one line per block** — and mark which blocks are evidenced vs assumed.
 2. **Unit economics per segment × channel** (`references/unit-economics-formulas.md`):
    contribution per order → contribution per customer over a stated horizon → CAC → LTV:CAC and payback.

@@ -22,6 +22,10 @@ pick the most likely segment from company context and the idea, label it `[assum
 and list the questions that would change the verdict at the end. With no evidence yet, the verdict is "test first".
 
 ## Method
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<the idea and related past ideas>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. **Sharpen the idea** (with assumed brackets labelled when the user didn't give them) into: *For [specific customer] who [trigger/job], [product] [outcome] unlike
    [current alternative] because [unfair advantage]*. If any bracket is vague, the idea is not yet testable.
 2. **Problem evidence** (`references/evidence-ladder.md`): score the problem on frequency, pain (time/money

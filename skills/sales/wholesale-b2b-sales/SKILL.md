@@ -18,6 +18,10 @@ Unit costs (landed COGS, packaging, freight), current retail price, capacity and
 target channels/regions, brand rules (where the brand must not appear, e.g. deep discounters).
 
 ## Method
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<wholesale, the channel and the products>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. **Price ladder** (`references/price-ladder.md`): build it backwards from the intended shelf price:
    retail price → retailer margin → (distributor margin) → our wholesale price → our contribution after
    freight, samples, promo support and payment terms. Check our margin ≥ company floor at **every** tier.
@@ -63,3 +67,8 @@ returns/sale-or-return that hide unsold stock; measuring first orders instead of
 ## Output
 `templates/sales-strategies/wholesale-playbook.md`: price ladder, channel scoring, terms, ICP, scored
 target list, sales kit outline, outreach drafts, pipeline model, KPIs (accounts, reorder rate, sell-through, DSO).
+
+**Answer must include** (check before replying):
+- [ ] the margin floor applied to contribution AFTER trade costs: outbound freight, trade support/listing fees and payment-term cost per unit (assumptions labelled)
+- [ ] the retailer-margin scenarios (e.g. 40 % and 45 %) showing whether our contribution clears the floor
+- [ ] comparison with selling direct to retailers, and channel conflict / price consistency with our own shop

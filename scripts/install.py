@@ -12,11 +12,14 @@ Defaults: departments=all, mode=symlink (updates follow `git pull`).
 Also installs the runtime routing guide runtime/CLAUDE.md as <target>/CLAUDE.md (Claude Code reads
 .claude/CLAUDE.md as project instructions). An existing CLAUDE.md there is kept unless --force;
 skip the guide entirely with --no-runtime-guide.
+Also writes <target>/company-os.json ({"home": <repository path>}) so skills can find the repository scripts,
+workflows and catalog (skills/*/scripts/os_run.py reads it). Keep the repository where it is, or rerun.
 `executive` and `shared` are always included (orchestrator, company context, document skills).
 It never edits settings.json, never installs MCP servers and never writes outside --target.
 Prefer a project directory over ~/.claude until you have reviewed the content.
 """
 import argparse
+import json
 import os
 import shutil
 import sys
@@ -70,6 +73,7 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-runtime-guide", action="store_true")
+    ap.add_argument("--home", type=Path, help="OS home to record in company-os.json (default: this repository)")
     a = ap.parse_args(argv)
     target = a.target.expanduser().resolve()
     results = {}
@@ -85,6 +89,27 @@ def main(argv=None):
     if not a.no_runtime_guide:
         r = place(ROOT / "runtime" / "CLAUDE.md", target / "CLAUDE.md", a.mode, a.force, a.dry_run)
         results.setdefault(r, []).append("guide:CLAUDE.md")
+    home = (a.home or ROOT).expanduser().resolve()
+    if not (home / "scripts" / "orchestrate.py").is_file():
+        raise SystemExit(f"--home {home} is not an AI Company OS repository")
+    marker = target / "company-os.json"
+    text = json.dumps({"home": str(home), "mode": a.mode}, indent=1) + "\n"
+    current = marker.read_text(encoding="utf-8") if marker.is_file() and not marker.is_symlink() else None
+    if current == text:
+        r = "unchanged"
+    elif (current is not None or marker.is_symlink()) and not a.force:
+        r = "skipped-exists"
+    elif a.dry_run:
+        r = "would-install"
+    else:
+        target.mkdir(parents=True, exist_ok=True)
+        if marker.is_symlink():
+            marker.unlink()
+        tmp = marker.with_suffix(".json.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, marker)
+        r = "installed"
+    results.setdefault(r, []).append("marker:company-os.json")
     for k, v in sorted(results.items()):
         print(f"{k}: {len(v)}")
         if k == "skipped-exists":

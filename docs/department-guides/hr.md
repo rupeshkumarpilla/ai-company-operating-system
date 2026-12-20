@@ -24,4 +24,4 @@
 | Recruitment Assistant | hr-admin-specialist | recruitment-assistant |
 | Documentation Specialist | technical-writer | docx |
 | Administration Agent | hr-admin-specialist | knowledge-ops |
-| Knowledge Manager | hr-admin-specialist | knowledge-ops |
+| Knowledge Manager | knowledge-manager | company-memory, knowledge-ops |

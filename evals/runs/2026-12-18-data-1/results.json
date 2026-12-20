@@ -1,0 +1,28 @@
+{
+ "meta": {
+  "label": "data-1",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": null,
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [
+  {
+   "id": "r19",
+   "trial": 1,
+   "expect": [
+    "data-intake"
+   ],
+   "loaded": [
+    "data-intake"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.254944,
+   "error": "error_max_turns",
+   "os_skills_available": 100
+  }
+ ],
+ "scenarios": []
+}

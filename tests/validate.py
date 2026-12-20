@@ -85,6 +85,9 @@ def check_skills():
             for h in SKILL_SECTIONS:
                 if not re.search(rf"^## {re.escape(h)}\b", body, re.M):
                     err("expert-standard", f"{rel}: missing section '## {h}'")
+            for m in re.finditer(r"python3 (scripts/[\w.]+\.py)", body):
+                err("portable-paths", f"{rel}: '{m.group(0)}' only works from the skill folder; use "
+                    f"\"${{CLAUDE_SKILL_DIR}}/{m.group(1)}\" (or scripts/os_run.py for repository scripts)")
             for ref in re.findall(r"`(references/[^`]+)`", body):
                 if not (folder / ref).exists():
                     err("links", f"{rel}: referenced file {ref} missing")
@@ -93,6 +96,9 @@ def check_skills():
                 compile(script.read_text(), str(script), "exec")
             except SyntaxError as e:
                 err("skill-structure", f"{script.relative_to(ROOT)}: {e}")
+    runners = sorted(ROOT.glob("skills/*/*/scripts/os_run.py"))
+    if len({r.read_bytes() for r in runners}) > 1:
+        err("portable-paths", "os_run.py copies differ: " + ", ".join(str(r.relative_to(ROOT)) for r in runners))
     PASSED.append(f"skills: {len(names)} checked")
     return set(names)
 
@@ -387,11 +393,72 @@ def check_evals():
         body = sc.read_text()
         if "## Prompt" not in body or "## Rubric" not in body:
             err("evals", f"{sc.relative_to(ROOT)}: needs '## Prompt' and '## Rubric'")
-        if "★" not in body:
+        rubric = body.split("## Rubric", 1)[-1].split("\n## ", 1)[0]
+        crit = [ln for ln in rubric.splitlines() if ln.startswith("- ")]
+        if not any(ln.startswith("- ★") for ln in crit):
             err("evals", f"{sc.relative_to(ROOT)}: needs at least one critical (★) criterion")
+        if sum(not ln.startswith("- ★") for ln in crit) < 5:
+            err("evals", f"{sc.relative_to(ROOT)}: needs ≥ 5 non-★ criteria so the pass rule tolerates one miss")
     if n < 8:
         err("evals", f"expected ≥ 8 eval scenarios, found {n}")
     PASSED.append(f"evals: {n} scenarios checked")
+
+
+def check_routing_evals(skills):
+    path = ROOT / "evals" / "routing.json"
+    if not path.exists():
+        err("routing-evals", "evals/routing.json missing")
+        return
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as e:
+        err("routing-evals", f"evals/routing.json: invalid JSON ({e})")
+        return
+    names = set(skills) if not isinstance(skills, set) else skills
+    scen_ids = {sc.name[:2] for sc in (ROOT / "evals" / "scenarios").glob("*.md")}
+    for sid in sorted(scen_ids - set(data.get("scenarios", {}))):
+        err("routing-evals", f"scenario {sid} has no expected skill in evals/routing.json")
+    expected = [s for v in data.get("scenarios", {}).values() for s in v]
+    ids = set()
+    for p in data.get("prompts", []):
+        if p.get("id") in ids:
+            err("routing-evals", f"duplicate prompt id {p.get('id')}")
+        ids.add(p.get("id"))
+        if not p.get("prompt") or not p.get("expect"):
+            err("routing-evals", f"{p.get('id')}: needs prompt and expect")
+        expected += p.get("expect", [])
+    for s in sorted(set(expected) - names):
+        err("routing-evals", f"expected skill '{s}' does not exist")
+    if len(ids) < 12:
+        err("routing-evals", f"expected >= 12 routing prompts, found {len(ids)}")
+    PASSED.append(f"routing evals: {len(ids)} prompts, {len(data.get('scenarios', {}))} scenarios mapped")
+
+
+def check_model_policy(agents):
+    path = ROOT / "catalog" / "model-policy.json"
+    try:
+        tiers = json.loads(path.read_text())["tiers"]
+    except (OSError, ValueError, KeyError) as e:
+        err("model-policy", f"catalog/model-policy.json unreadable: {e}")
+        return
+    assigned = {}
+    for tier, v in tiers.items():
+        if tier not in {"haiku", "sonnet", "opus"}:
+            err("model-policy", f"unknown tier {tier}")
+        for a in v.get("agents", []):
+            if a in assigned:
+                err("model-policy", f"agent {a} in two tiers")
+            assigned[a] = tier
+    for ag in sorted((ROOT / "agents").glob("*/*.md")):
+        if ag.name.startswith(("THIRD", "README")):
+            continue
+        fm = frontmatter(ag.read_text())
+        name, model = fm.get("name"), fm.get("model")
+        if name not in assigned:
+            err("model-policy", f"agent {name} has no tier in catalog/model-policy.json")
+        elif model != assigned[name]:
+            err("model-policy", f"agent {name}: model '{model}' but policy says '{assigned[name]}'")
+    PASSED.append(f"model policy: {len(assigned)} agents tiered")
 
 
 def main(argv):
@@ -406,6 +473,8 @@ def main(argv):
     check_links()
     check_docs()
     check_runtime_guide(skills, agents)
+    check_routing_evals(skills)
+    check_model_policy(agents)
     check_catalog(skills, agents, online="--online" in argv)
     for p in PASSED:
         print("PASS", p)

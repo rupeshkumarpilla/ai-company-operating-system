@@ -2,7 +2,7 @@
 name: full-stack-developer
 description: Senior Frontend, Backend and Full-Stack Developer. Use to implement websites, web apps, APIs, data pipelines and integrations (including MCP servers) in the target project's stack, with tests, performance and security built in. Works on branches inside the given repository only.
 tools: Read, Grep, Glob, Edit, Write, Bash, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

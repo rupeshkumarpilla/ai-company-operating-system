@@ -2,7 +2,7 @@
 name: bi-analyst
 description: Business Intelligence lead covering Data Analyst, BI Analyst, Sales Intelligence, Forecasting and Dashboard Specialist roles. Use for KPI design and definitions, sales and customer analysis, revenue bridges, cohort and segment analysis, forecasting with ranges, data-quality checks and dashboard specifications from exported data.
 tools: Read, Grep, Glob, Write, Bash, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

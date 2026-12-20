@@ -2,7 +2,7 @@
 name: market-research-analyst
 description: Market Intelligence, Business Research, Prospect and Supplier desk research. Use for market sizing, industry and trend analysis, competitor landscapes and teardown inputs, customer segment research, pricing benchmarks, prospect and supplier long-lists. Returns sourced, dated, triangulated findings — not opinions.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

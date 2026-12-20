@@ -2,7 +2,7 @@
 name: marketing-analytics-specialist
 description: Marketing Analytics and Marketing Intelligence Specialist. Use for funnel analysis, campaign and channel performance, CAC and ROAS by channel, attribution sanity checks, A/B test analysis, tracking plans (events, UTMs, conversions) and marketing dashboards from analytics exports.
 tools: Read, Grep, Glob, Write, Bash, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

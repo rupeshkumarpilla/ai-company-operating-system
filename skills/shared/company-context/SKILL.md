@@ -21,14 +21,14 @@ Generic context produces generic advice. This skill makes every other skill comp
 
 ## Method
 1. Locate config (`COMPANY_OS_COMPANY` or ask). Validate:
-   `python3 scripts/company_config.py validate companies/<slug>/company.json`.
+   `python3 "${CLAUDE_SKILL_DIR}/scripts/os_run.py" company_config.py validate companies/<slug>/company.json`.
 2. **Score context quality** (0–2 each): offering specificity (SKUs, prices), customer segments (who, size,
    need), positioning vs named competitors, quantified objectives (baseline + target + date), constraints
    (margin floor, budget, capacity), markets/currency, integrations. Total < 9/14 → flag "thin context".
 3. For thin fields, run the **onboarding interview** (`references/onboarding-interview.md`): ask only questions
    whose answers change decisions; max 8 per round. Unknowns stay `"TBD"`; inferred values get `"assumption": true`.
 4. Render for downstream skills:
-   `python3 scripts/company_config.py render companies/<slug>/company.json --out <project>/.agents`.
+   `python3 "${CLAUDE_SKILL_DIR}/scripts/os_run.py" company_config.py render companies/<slug>/company.json --out <project>/.agents`.
 5. Summarise the context for the orchestrator in ≤ 10 lines (what we sell, to whom, why we win, the
    one metric that matters now, binding constraints).
 

@@ -23,6 +23,10 @@ storage and transport records. Missing batch codes → ask the customer (via an 
 order date meanwhile.
 
 ## Method
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<the product, batch and supplier>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. **Triage within the hour.** Severity: **S1** illness, injury, foreign body or possible contamination;
    **S2** broken seal or packaging integrity failure with no reported harm; **S3** cosmetic. Any S1 →
    same-day escalation to the owner and the person responsible for food/product safety. Record the time.
@@ -42,9 +46,11 @@ order date meanwhile.
 7. **Recall and regulator assessment**: prepare the facts (hazard, batches, distribution, units on the
    market) for a **qualified human decision** on withdrawal, recall, customer notice and regulator
    notification, under the rules of the market (for example, the local food-safety authority). Do not decide.
-8. **Customer replies (drafts only)**: acknowledge, apologise, ask for batch code, photos and to keep the
-   product, offer the standard remedy, and for any illness advise them to seek medical advice from a
-   professional. No admission of liability and no medical opinion. A human approves before sending.
+8. **Customer replies (drafts only)**: acknowledge, apologise, ask for batch code, purchase date and place,
+   photos, and to keep the product; offer the standard remedy (refund or replacement), and for any illness
+   advise them to seek medical advice from a professional. No admission of liability and no medical opinion.
+   The owner approves before sending; for S1 (illness, injury, foreign object) the drafts also need review by
+   a qualified food-safety person or legal adviser first — say so on every draft.
 9. **Close the loop**: CAPA through `quality-management`; supplier corrective action request if a component is
    implicated; update the complaint trend.
 
@@ -59,7 +65,8 @@ order date meanwhile.
 - [ ] Severity and escalation time recorded. [ ] Containment quantities by batch.
 - [ ] Is / is-not table. [ ] Trace covers process, supplier lots and transport.
 - [ ] NCR opened with owners and dates. [ ] Recall/regulator facts prepared for a human decision.
-- [ ] Customer replies drafted, not sent, no liability or medical claims.
+- [ ] Customer replies drafted, not sent, no liability or medical claims; ask batch code, purchase date, photos.
+- [ ] S1 drafts flagged for food-safety or legal review before the owner approves sending.
 
 ## Failure modes
 Treating a health complaint as customer service; replying before containing; blaming transport without
@@ -69,3 +76,8 @@ promising refunds or making statements that need legal review.
 ## Output
 Incident brief (severity, escalation, containment status), is / is-not table, traceability table, root-cause
 plan, NCR record, recall/regulator fact sheet for the human decision, and customer reply drafts.
+
+**Answer must include** (check before replying):
+- [ ] a check for other complaints or returns on the same batch before sizing the problem
+- [ ] a timeline with owners: today, within 48 hours, within one week
+- [ ] public statements and social posts listed as approval-gated

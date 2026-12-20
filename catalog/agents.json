@@ -1,5 +1,5 @@
 {
-  "count": 21,
+  "count": 27,
   "agents": [
     {
       "name": "bi-analyst",
@@ -20,10 +20,28 @@
       "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
     },
     {
+      "name": "data-steward",
+      "department": "business-intelligence",
+      "path": "agents/business-intelligence/data-steward.md",
+      "description": "Data Steward. Use to receive, check and normalise business data exports (Shopify, ERPNext, spreadsheets) before analysis — column mapping, parsing, duplicates, returns, currencies, freshness and personal-data removal — and to keep the company's data folder tidy and dated so analyses use the right, c",
+      "tools": "Read, Grep, Glob, Bash, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
       "name": "customer-experience-lead",
       "department": "customer-success",
       "path": "agents/customer-success/customer-experience-lead.md",
       "description": "Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for voice-of-customer analysis, support playbooks and reply templates, service levels, onboarding and post-purchase journeys, churn and repeat-purchase analysis, retention and loyalty pro",
+      "tools": "Read, Grep, Glob, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "customer-support-agent",
+      "department": "customer-success",
+      "path": "agents/customer-success/customer-support-agent.md",
+      "description": "Customer Support Agent. Use to triage the customer inbox (email, chat, marketplace, social DMs), draft replies for order status, delivery problems, returns and refunds, and product questions, build reply templates, and spot repeated issues. Drafts only; safety or illness complaints go straight to th",
       "tools": "Read, Grep, Glob, Write, Skill",
       "origin": "original",
       "licence": "MIT (this repository)"
@@ -83,6 +101,15 @@
       "licence": "MIT (this repository)"
     },
     {
+      "name": "knowledge-manager",
+      "department": "executive",
+      "path": "agents/executive/knowledge-manager.md",
+      "description": "Knowledge Manager and company memory keeper. Use to answer \"what did we decide / why / what's open / who owns\" from company memory, to record decisions, actions, incidents and lessons after work is approved, to run the weekly memory hygiene (close, re-plan, supersede, fix links, rebuild the graph), ",
+      "tools": "Read, Grep, Glob, Bash, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
       "name": "market-research-analyst",
       "department": "executive",
       "path": "agents/executive/market-research-analyst.md",
@@ -128,6 +155,15 @@
       "licence": "MIT (VoltAgent/awesome-claude-code-subagents)"
     },
     {
+      "name": "content-creator",
+      "department": "marketing",
+      "path": "agents/marketing/content-creator.md",
+      "description": "Content Creator for social posts, emails, blog articles, product descriptions and ad copy. Use to draft and edit day-to-day content in the brand voice from an approved plan or brief, adapt one idea across channels, and prepare a weekly content calendar. Drafts only; publishing needs owner approval.",
+      "tools": "Read, Grep, Glob, Write, Skill, WebSearch",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
       "name": "marketing-analytics-specialist",
       "department": "marketing",
       "path": "agents/marketing/marketing-analytics-specialist.md",
@@ -164,11 +200,29 @@
       "licence": "MIT (this repository)"
     },
     {
+      "name": "quality-food-safety-coordinator",
+      "department": "operations",
+      "path": "agents/operations/quality-food-safety-coordinator.md",
+      "description": "Quality and Food-Safety Coordinator. Use for any complaint involving illness, injury, contamination, foreign objects or broken seals, for batch holds and traceability, nonconformance reports and CAPA, supplier quality issues, and keeping quality records (checks, certificates, HACCP-style logs) ready",
+      "tools": "Read, Grep, Glob, Write, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
       "name": "product-manager",
       "department": "product",
       "path": "agents/product/product-manager.md",
       "description": "Senior Product Manager (also Product Researcher and Roadmap Planner). Use for problem discovery, product requirements (PRDs) with acceptance criteria, prioritisation with explicit scoring, roadmaps, launch readiness, product metrics and turning customer feedback into product decisions.",
       "tools": "Read, Grep, Glob, Write, WebSearch, WebFetch, Skill",
+      "origin": "original",
+      "licence": "MIT (this repository)"
+    },
+    {
+      "name": "ecommerce-manager",
+      "department": "sales",
+      "path": "agents/sales/ecommerce-manager.md",
+      "description": "E-commerce Manager for the online store (Shopify or similar). Use for weekly store reviews, product listing audits and updates, promotion and discount-code setup checks, order and checkout problems, and store KPIs (conversion, AOV, abandoned checkouts). Prepares every live change as a draft for owne",
+      "tools": "Read, Grep, Glob, Bash, Write, Skill",
       "origin": "original",
       "licence": "MIT (this repository)"
     },

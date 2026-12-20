@@ -10,7 +10,8 @@
 
 | Skill | Origin | Licence | Scripts | Use when |
 |---|---|---|---|---|
-| [company-context](../../skills/shared/company-context/SKILL.md) | original | MIT (this repository) | no | Load, validate, create or improve the active company's business context (company.json) and render the context files other skills read, such  |
+| [company-context](../../skills/shared/company-context/SKILL.md) | original | MIT (this repository) | yes | Load, validate, create or improve the active company's business context (company.json) and render the context files other skills read, such  |
+| [company-memory](../../skills/shared/company-memory/SKILL.md) | original | MIT (this repository) | yes | Recall and record the company's memory across sessions — past decisions, open actions and owners, incidents, suppliers, products, KPIs and l |
 | [docx](../../skills/shared/docx/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Tr |
 | [pdf](../../skills/shared/pdf/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining o |
 | [pptx](../../skills/shared/pptx/SKILL.md) | third-party | Apache-2.0 | yes | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch |

@@ -18,7 +18,11 @@ Sales lines `sku, qty, revenue` (net); unit costs `sku, unit_cogs` (+ shipping, 
 margin floor from company.json `constraints.min_gross_margin_pct`; any planned price change.
 
 ## Method
-1. `python3 scripts/profitability.py sales.csv costs.csv --floor <pct> [--price-change -10] --json`
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<pricing, discounts and the products involved>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
+1. `python3 "${CLAUDE_SKILL_DIR}/scripts/profitability.py" sales.csv costs.csv --floor <pct> [--price-change -10] --json`
 2. **Resolve `missing_cost_skus`** before conclusions; never assume zero cost.
 3. **Portfolio map** (script `class`):
    - *star* — protect availability and price; first in promotion calendar.

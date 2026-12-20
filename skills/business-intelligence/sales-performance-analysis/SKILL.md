@@ -18,8 +18,12 @@ Transaction lines `date, sku, qty, revenue` + optional `channel, region, custome
 whether returns and tax are included). ≥ 3 months for trends; 13+ months to separate seasonality.
 
 ## Method
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<the period and products>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. Locate data (user-named file, `companies/<slug>/data/`, `tests/fixtures/`, ERP exports) and run
-   `python3 scripts/sales_performance.py <sales.csv> --json`. Use the script, not ad-hoc code, so numbers are reproducible.
+   `python3 "${CLAUDE_SKILL_DIR}/scripts/sales_performance.py" <sales.csv> --json`. Use the script, not ad-hoc code, so numbers are reproducible.
 2. **Data quality first**: months covered, zero/negative lines, gaps, currency mixing, duplicate orders,
    definition changes. If quality issues touch > 2 % of revenue, report them before any conclusion.
 3. **Revenue bridge** (last two months, from `pvm_bridge_last_two_months`): price + volume + mix + new SKUs +
@@ -55,3 +59,7 @@ away a big-customer loss; presenting gross revenue as net; correlation stories w
 ## Output
 `templates/financial-reports/sales-performance-report.md`: headline, KPI table, revenue bridge table,
 drivers with evidence, actions, data caveats.
+
+**Answer must include** (check before replying):
+- [ ] what the data cannot show (traffic, conversion, lost orders, stock-outs) and which export would test the main hypothesis
+- [ ] 3–5 actions, each with owner, metric, target and date (a "don't do X" is a decision, not an action)

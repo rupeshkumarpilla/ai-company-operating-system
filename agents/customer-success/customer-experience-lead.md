@@ -2,7 +2,7 @@
 name: customer-experience-lead
 description: Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for voice-of-customer analysis, support playbooks and reply templates, service levels, onboarding and post-purchase journeys, churn and repeat-purchase analysis, retention and loyalty programmes, and complaint handling.
 tools: Read, Grep, Glob, Write, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

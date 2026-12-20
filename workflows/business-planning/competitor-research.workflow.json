@@ -32,7 +32,7 @@
     "competitive-intel",
     "competitive-teardown",
     "competitors",
-    "decision-logger",
+    "company-memory",
     "product-marketing"
   ],
   "steps": [
@@ -86,7 +86,7 @@
       "agent": "ai-ceo-strategist",
       "skills": [
         "competitive-intel",
-        "decision-logger"
+        "company-memory"
       ],
       "depends_on": [
         "positioning"

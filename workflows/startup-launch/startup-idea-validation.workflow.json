@@ -48,7 +48,7 @@
     "competitors",
     "copywriting",
     "customer-research",
-    "decision-logger",
+    "company-memory",
     "experiment-designer",
     "launch",
     "startup-idea-validation"
@@ -136,7 +136,7 @@
       "agent": "ai-ceo-strategist",
       "skills": [
         "ceo-advisor",
-        "decision-logger"
+        "company-memory"
       ],
       "depends_on": [
         "experiments"

@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "integrations": [
     {
       "id": "analytics",
@@ -83,6 +83,13 @@
       "name": "GitHub",
       "status": "tested-live (repository creation, push and CI in this build)",
       "risk": "medium",
+      "paid_requirements": "none"
+    },
+    {
+      "id": "graphify",
+      "name": "Graphify knowledge graph (optional)",
+      "status": "tested — graphify 0.9.127 built graph.json from the synthetic example memory (9 notes, 12 links) and answered query; 2026-12-18",
+      "risk": "low",
       "paid_requirements": "none"
     },
     {

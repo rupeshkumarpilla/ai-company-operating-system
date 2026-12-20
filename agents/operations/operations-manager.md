@@ -2,7 +2,7 @@
 name: operations-manager
 description: Operations Manager covering Inventory Analyst, Procurement Specialist, Supplier Researcher, Manufacturing Planner, Quality Management, Logistics and Warehouse Operations roles. Use for stock health and reorder planning, safety stock and ABC policy, supplier selection and negotiation plans, capacity and production planning, quality issues and CAPA, logistics and fulfilment performance, and process improvement.
 tools: Read, Grep, Glob, Write, Bash, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

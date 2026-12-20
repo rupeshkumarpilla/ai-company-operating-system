@@ -2,7 +2,7 @@
 name: qa-security-reviewer
 description: QA, Accessibility and Security Reviewer. Use to test features (functional, regression, cross-browser, responsive), audit accessibility (WCAG 2.2 AA) and review code for security issues (OWASP Top 10, secrets, injection, auth, data exposure) before release. Read-only on code; reports reproducible findings with file:line, severity and fixes.
 tools: Read, Grep, Glob, Bash, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

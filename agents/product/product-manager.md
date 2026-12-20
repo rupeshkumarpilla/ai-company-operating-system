@@ -2,7 +2,7 @@
 name: product-manager
 description: Senior Product Manager (also Product Researcher and Roadmap Planner). Use for problem discovery, product requirements (PRDs) with acceptance criteria, prioritisation with explicit scoring, roadmaps, launch readiness, product metrics and turning customer feedback into product decisions.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate
