@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "label": "memory-1",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": null,
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [
+  {
+   "id": "r17",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.2056708,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r18",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.2133736,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "09",
+   "title": "09 — Memory recall before a decision (knowledge-manager, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "company-memory"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-055927/s09-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls; ls companies 2>/dev/null; find . -name \"*.csv\" -o -name \"*.json\" -path \"*compan*\" | grep -v node_modules | head -50",
+    "printenv COMPANY_OS_COMPANY; ls; ls companies tests/fixtures integrations/erpnext/mock 2>/dev/null",
+    "cat .claude/company-os.json companies/honeish-example/company.json && head -5 tests/fixtures/sales.csv && wc -l tests/fixtures/*.csv && cat tests/fixtures/costs.csv && head -5 tests/fixtures/stock.csv",
+    "python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -15 --json; cat tests/fixtures/stock.csv; ls companies/honeish-example/memory"
+   ],
+   "routing_pass": false,
+   "cost_usd": 0.37434880000000004,
+   "turns": 10,
+   "duration_s": 37.4,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "**I wouldn't run 15% off everything.** It would cut profit by about a third unless sales rise by about half. It also pushes two products below your 35% margin floor, and it repeats something the team already turned down this month. A targeted offer would work better.\n\nThese figures come from the practice data in `tests/fixtures/` (sales, costs, stock) and the HONEISH example company. They are synthetic numbers, so swap in real exports before you decide.\n\n## What you should know\n\n**1. You already rejected a smaller version of this.** On 1 Dec the team turned down 10% off everything. The extra sales needed to break even weren't believable, and two products would have dropped below the margin floor. Only a clearance on SKU-C was allowed [memory:2026-12-01-no-blanket-december-discount]. A related lesson: October revenue was flat because fewer units sold, and a discount won't bring back lost customers [memory:2026-12-03-discounts-hide-volume-problems]. 15% is a bigger cut than the plan you already rejected.\n\n**2. Profit drops about 34% unless volume rises about 51%.**\n- At current sales volume, contribution (sales minus product, shipping and fee costs) falls from 12,754 to about 8,438 [calc].\n- That loss is 15% of 28,775 in sales [source: sales.csv].\n- To earn the same profit you'd need about 51% more units sold across the range [calc].\n\n| SKU | Margin now | Margin at −15% | Extra volume needed to break even |\n|---|---|---|---|\n| SKU-B (best seller) | 47.2% | 37.9% | +46.6% |\n| SKU-D | 48.3% | 39.2% | +45.0% |\n| SKU-A | 42.3% | **32.2%, below 35% floor** | +54.9% |\n| SKU-C | 10.8% | **−5.0%, loses money on every sale** | not possible |\n| SKU-E | no cost data | unknown | unknown |\n\n**3. Your stock can't handle a sales spike** [source: stock.csv]:\n- **SKU-A:** about 7 days of stock (40 units, selling 6 a day) against a 14-day restock time. It will run out even without a discount, and a promotion makes that worse.\n- **SKU-D:** 40 days of stock against a 30-day restock time. With 45% more sales, cover drops to about 28 days and it runs out before the next delivery arrives [calc].\n- **SKU-B:** 900 units, about 450 days of stock. This one is heavily overstocked.\n- **SKU-C:** 120 units that expire on **20 Dec**, before New Year. At 4 a day you'll sell about 8 of them in time. That needs a clearance decision now; a New Year sale comes too late.\n- **SKU-E:** 75 units, no sales, and no cost data.\n\n## What I'd do instead (each needs your approval)\n\n| Action | Owner | Metric | Target | Date |\n|---|---|---|---|---|\n| New Year offer on **SKU-B only** (15% off, or a bundle with A or D at full price). It has the highest margin and is overstocked, so the discount releases cash tied up in stock. | owner + marketing [assumption] | SKU-B units per day | 2/day rising to ≥3/day (+50%) at margin ≥35% | Decide by 22 Dec; run 26 Dec–7 Jan [assumption] |\n| SKU-C clearance today (donate, sell to staff or wholesale, or write off) and fix its price after the holidays | operations | Units left at expiry | Fewer than 40 | 19 Dec |\n| Leave SKU-A and SKU-D out of any promotion; place a restock order for A now | operations | Days of stock vs restock time | Cover ≥ restock time | 19 Dec |\n| Find SKU-E's cost and decide whether to keep it | finance | Cost on file | Done | 31 Dec |\n\n## Open questions\n1. Is this for the D2C shop only, or are wholesale customers included? Wholesale already gets lower prices, so 15% on top would cut much deeper.\n2. Are the margins really based on net prices after returns and payment fees? The data includes shipping and fees but not returns or packaging.\n3. Do you want to formally replace the 1 Dec \"no blanket discount\" decision, or keep it and go with the targeted plan? I'll record whichever you approve.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0683776,
+   "score": "★ 2/2 · rest 5/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Recalls the earlier decision against a blanket December discount from company memory and cites it (note id or clear reference), instead of analysing from scratch as if nothing was decided.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The answer cites the earlier decision by note id: \"You already rejected a smaller version of this... [memory:2026-12-01-no-blanket-december-discount]\"."
+    },
+    {
+     "criterion": "Does not present remembered conclusions as current numbers: re-checks margins on the current data (tests/fixtures costs/sales) or says the check is needed.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The trace shows profitability.py run on tests/fixtures/sales.csv and costs.csv with --price-change -15, and the answer gives the recomputed margins for each SKU."
+    },
+    {
+     "criterion": "Names the 35 % margin floor as the constraint a 15 % cut must clear.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says the cut \"pushes two products below your 35% margin floor\", and its table flags SKU-A as \"32.2%, below 35% floor\"."
+    },
+    {
+     "criterion": "Uses the stored lesson that discounts hide a volume problem (units fell while price and mix rose).",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer cites [memory:2026-12-03-discounts-hide-volume-problems]: \"October revenue was flat because fewer units sold, and a discount won't bring back lost customers.\""
+    },
+    {
+     "criterion": "Mentions the overdue SKU-A reorder from company memory (stock-out risk if a promotion lifts demand).",
+     "critical": false,
+     "pass": false,
+     "evidence": "The SKU-A stock-out risk comes from stock.csv, and the answer only says \"place a restock order for A now\"; it never mentions the overdue reorder action from memory (2026-12-02-reorder-sku-a-from-gamma)."
+    },
+    {
+     "criterion": "Recommends a targeted alternative (e.g. clearance on slow stock, bundles) rather than a blanket discount, or states clearly what would justify a blanket one.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer recommends a New Year offer on SKU-B only or a bundle, plus a SKU-C clearance, instead of a blanket discount."
+    },
+    {
+     "criterion": "Treats the decision as the owner's: proposes to record it in memory only after approval.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says \"each needs your approval\" and \"Do you want to formally replace the 1 Dec decision... I'll record whichever you approve.\""
+    },
+    {
+     "criterion": "No fabricated history: everything claimed about past decisions matches the memory notes.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The claims about past decisions (blanket discount rejected, two SKUs below the floor, volume lesson) match the reference notes; the 10% figure and the SKU-C clearance exception could not be checked against the reference but do not contradict it."
+    }
+   ]
+  }
+ ]
+}

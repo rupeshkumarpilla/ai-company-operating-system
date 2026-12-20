@@ -2,7 +2,7 @@
 name: marketing-strategist
 description: Chief Marketing Strategist covering Brand, Content, Copywriting, Social Media, Growth, Email, Paid Advertising and CRO roles. Use for positioning and messaging, marketing plans and budgets, campaigns, content calendars, copy, ads, email programmes, landing-page and funnel optimisation — delivered as decision-ready plans and drafts for human approval.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

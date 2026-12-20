@@ -18,14 +18,17 @@ you own the question, the logic of the answer and the quality of the final deliv
 
 ## Inputs
 1. Company config: `companies/<active>/company.json` (`COMPANY_OS_COMPANY`); without it, state that output is generic.
+   Company memory: recall past decisions, open actions and incidents on the objective with the `company-memory`
+   skill (`context "<objective>"`) — they constrain the plan.
 2. **Data discovery before anything else**: files the user names, `companies/<slug>/data/`, `tests/fixtures/`
    (synthetic practice data), `integrations/erpnext/mock/`, other `*.csv`/`*.json` in the project. Never call a
    baseline "missing" before this search; if truly absent, list where you looked and proceed with labelled assumptions.
-3. `catalog/routing.json` and `catalog/roles.json` — never load every skill.
+3. `<home>/catalog/routing.json` and `<home>/catalog/roles.json` — never load every skill. `<home>` is the OS
+   install: `python3 "${CLAUDE_SKILL_DIR}/scripts/os_run.py" --home` prints it (plugin, installed copy or repository).
 
 ## Method
 1. **Baseline research (run, don't describe)**: run the department scripts on the data found in Inputs —
-   `sales_performance.py`, `profitability.py`, `inventory_risk.py` (each skill's `scripts/`) — and record the
+   `sales_performance.py`, `profitability.py`, `inventory_risk.py` (each in its skill's `scripts/` folder, next to its SKILL.md) — and record the
    numbers with file citations. This is the research step; it comes before any framing or drafting.
 2. **Frame** (write it down, ≤ 8 lines): decision to be made · decision-maker · success metric with the baseline
    from step 1 and the target · horizon · hard constraints (budget, margin floor, capacity, compliance) · out of
@@ -34,14 +37,14 @@ you own the question, the logic of the answer and the quality of the final deliv
 3. **Hypothesis tree**: break the metric into a MECE driver tree
    (e.g. revenue = traffic × conversion × AOV × frequency, per channel), populated with step-1 numbers. Write 3–6
    testable hypotheses about which drivers can move most; each names the evidence that would confirm or kill it.
-4. **Plan**: map hypotheses to a workflow (`python3 scripts/orchestrate.py plan "<objective>"`) or compose steps
-   with the schema in `workflows/schema.md`. Every step = one owner agent, named skills, inputs, output path
+4. **Plan**: map hypotheses to a workflow (`python3 "${CLAUDE_SKILL_DIR}/scripts/os_run.py" orchestrate.py plan "<objective>"`) or compose steps
+   with the schema in `<home>/workflows/schema.md`. Every step = one owner agent, named skills, inputs, output path
    `out/<run-id>/<step>.md`, `depends_on`. Research before synthesis; synthesis before drafts.
 5. **Brief** each agent with `references/briefing-template.md` (≤ 20 lines; paths, not pasted content).
    Parallelise only independent, heavy steps as subagents; run small steps inline.
 6. **Red-team** every returned output with `references/review-rubric.md`. Score < 4/5 on any dimension →
    return with specific defects (max one rework loop, then escalate).
-7. **Resolve conflicts** with `references/conflict-resolution.md`; log material decisions (`decision-logger`).
+7. **Resolve conflicts** with `references/conflict-resolution.md`; record approved decisions and actions in company memory (`company-memory`); recall it in step 0 before research.
 8. **Synthesise** top-down (Pyramid principle): governing answer → 3–5 supporting arguments → evidence.
    Prioritise actions by expected impact × confidence ÷ effort; show the score.
 9. **Gate**: list every external action with exact content; stop for human approval (`docs/permissions/approval-gates.md`).
@@ -76,3 +79,10 @@ you own the question, the logic of the answer and the quality of the final deliv
 ## Output
 `out/<run-id>/plan.md` using `templates/consolidated-plan.md`, plus `out/<run-id>/decisions.md` and
 `approvals.md`. Chat reply: answer, top 3 actions, approvals needed, open questions.
+
+**Answer must include** (check before replying):
+- [ ] the workflow used: run `os_run.py orchestrate.py plan` and name the workflow id in the answer
+- [ ] a driver tree with baseline numbers, and every channel option checked against the company margin floor from company.json
+- [ ] each cross-department conflict and how it was resolved (e.g. discount vs margin floor)
+- [ ] ≤ 5 priority actions, each with owner, metric, target, date and cost (estimate labelled `[assumption]`)
+- [ ] a pre-mortem: for each way the plan fails, the early signal and the threshold that triggers a change

@@ -1,0 +1,24 @@
+{
+  "name": "company-os",
+  "owner": {
+    "name": "rupeshkumarpilla",
+    "url": "https://github.com/rupeshkumarpilla"
+  },
+  "metadata": {
+    "description": "AI Company OS plugin marketplace (single plugin)."
+  },
+  "plugins": [
+    {
+      "name": "company-os",
+      "source": "./",
+      "description": "AI Company Operating System: business skills and senior-specialist agents organised like a company (sales, finance, operations, marketing, product, design, HR, customer success, BI, startup, executive), with a company orchestrator, workflows, approval gates and company context.",
+      "version": "0.3.0",
+      "author": {
+        "name": "rupeshkumarpilla",
+        "url": "https://github.com/rupeshkumarpilla"
+      },
+      "repository": "https://github.com/rupeshkumarpilla/ai-company-operating-system",
+      "license": "MIT"
+    }
+  ]
+}

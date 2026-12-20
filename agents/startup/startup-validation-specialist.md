@@ -2,7 +2,7 @@
 name: startup-validation-specialist
 description: Startup Validation Specialist, Business Model Analyst and Innovation Specialist. Use to validate new business or product ideas, design falsifiable experiments, stress-test business models and unit economics, explore adjacent opportunities, and recommend go / pivot / stop with confidence.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

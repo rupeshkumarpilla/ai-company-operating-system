@@ -1,0 +1,50 @@
+{
+ "_comment": "Written by data_check.py --manifest. Read this before searching for data. SYNTHETIC EXAMPLE: these are the practice files in tests/fixtures, not HONEISH data.",
+ "files": {
+  "tests/fixtures/sales.csv": {
+   "kind": "sales",
+   "rows": 180,
+   "first_date": "2026-08-01",
+   "last_date": "2026-10-26",
+   "usable": true,
+   "stamp": "[data: sales.csv, 2026-08-01\u20132026-10-26, 180 rows, checked 2026-12-18]",
+   "clean_file": null,
+   "warnings": 1
+  },
+  "tests/fixtures/costs.csv": {
+   "kind": "costs",
+   "rows": 4,
+   "first_date": null,
+   "last_date": null,
+   "usable": true,
+   "stamp": "[data: costs.csv, 4 rows, checked 2026-12-18]",
+   "clean_file": null,
+   "warnings": 0
+  },
+  "tests/fixtures/stock.csv": {
+   "kind": "stock",
+   "rows": 5,
+   "first_date": null,
+   "last_date": null,
+   "usable": true,
+   "stamp": "[data: stock.csv, 5 rows, checked 2026-12-18]",
+   "clean_file": null,
+   "warnings": 0
+  },
+  "tests/fixtures/suppliers.csv": {
+   "kind": "suppliers",
+   "rows": 3,
+   "first_date": null,
+   "last_date": null,
+   "usable": true,
+   "stamp": "[data: suppliers.csv, 3 rows, checked 2026-12-18]",
+   "clean_file": null,
+   "warnings": 0
+  },
+  "integrations/erpnext/mock/bins.json": {
+   "kind": "stock (ERPNext Bin JSON, mock)",
+   "usable": true,
+   "note": "read with inventory_risk.py --erpnext-json"
+  }
+ }
+}

@@ -35,7 +35,7 @@
   "skills": [
     "campaign-analytics",
     "customer-feedback-analysis",
-    "decision-logger",
+    "company-memory",
     "financial-analyst",
     "inventory-risk-analysis",
     "monthly-business-review",
@@ -135,7 +135,7 @@
       "name": "Executive review and decisions",
       "agent": "ai-ceo-strategist",
       "skills": [
-        "decision-logger"
+        "company-memory"
       ],
       "depends_on": [
         "assemble"

@@ -15,7 +15,7 @@
         "agent": "chief-of-staff",
         "skills": [
           "chief-of-staff",
-          "decision-logger"
+          "company-memory"
         ]
       },
       {
@@ -215,7 +215,7 @@
       },
       {
         "role": "Copywriter",
-        "agent": "marketing-strategist",
+        "agent": "content-creator",
         "skills": [
           "copywriting",
           "copy-editing"
@@ -223,9 +223,10 @@
       },
       {
         "role": "Social Media Manager",
-        "agent": "marketing-strategist",
+        "agent": "content-creator",
         "skills": [
-          "social"
+          "social",
+          "content-strategy"
         ]
       },
       {
@@ -246,7 +247,7 @@
       },
       {
         "role": "Email Marketing Specialist",
-        "agent": "marketing-strategist",
+        "agent": "content-creator",
         "skills": [
           "emails"
         ]
@@ -320,6 +321,14 @@
         "skills": [
           "wholesale-b2b-sales",
           "channel-economics"
+        ]
+      },
+      {
+        "role": "E-commerce Manager",
+        "agent": "ecommerce-manager",
+        "skills": [
+          "store-operations",
+          "cro"
         ]
       }
     ],
@@ -409,7 +418,7 @@
       },
       {
         "role": "Quality Management Specialist",
-        "agent": "operations-manager",
+        "agent": "quality-food-safety-coordinator",
         "skills": [
           "quality-incident-response",
           "quality-management"
@@ -435,10 +444,10 @@
     "customer-experience": [
       {
         "role": "Customer Support Specialist",
-        "agent": "customer-experience-lead",
+        "agent": "customer-support-agent",
         "skills": [
-          "customer-success-manager",
-          "quality-incident-response"
+          "customer-support-replies",
+          "customer-feedback-analysis"
         ]
       },
       {
@@ -507,6 +516,14 @@
           "product-analytics",
           "xlsx"
         ]
+      },
+      {
+        "role": "Data Steward",
+        "agent": "data-steward",
+        "skills": [
+          "data-intake",
+          "company-memory"
+        ]
       }
     ],
     "hr-administration": [
@@ -540,8 +557,9 @@
       },
       {
         "role": "Knowledge Manager",
-        "agent": "hr-admin-specialist",
+        "agent": "knowledge-manager",
         "skills": [
+          "company-memory",
           "knowledge-ops"
         ]
       }

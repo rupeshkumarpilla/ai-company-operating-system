@@ -19,7 +19,11 @@ excluding stock-out days), optional daily demand std dev, unit cost, expiry date
 holding rate. ERPNext Bin-shaped JSON supported (`integrations/erpnext/mock/bins.json`).
 
 ## Method
-1. `python3 scripts/inventory_risk.py stock.csv --service-level <0.90–0.99> --json` (or `--erpnext-json`).
+0. **Recall first** (company memory, ≈ 2 KB): if `companies/<slug>/memory/` exists, run
+   `python3 "${CLAUDE_SKILL_DIR}/../company-memory/scripts/memory.py" context "<the items and suppliers>"`
+   (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
+   decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
+1. `python3 "${CLAUDE_SKILL_DIR}/scripts/inventory_risk.py" stock.csv --service-level <0.90–0.99> --json` (or `--erpnext-json`).
 2. **Validate data**: negative stock, zero lead times, demand spikes from one-off orders, stale on-order
    lines. Fix or flag before acting.
 3. **Safety stock**: SS = z × σ_daily × √LT (script uses `demand_std` when present); without variability

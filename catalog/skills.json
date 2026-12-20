@@ -1,5 +1,5 @@
 {
-  "count": 80,
+  "count": 84,
   "skills": [
     {
       "name": "campaign-analytics",
@@ -15,6 +15,16 @@
         "licence": "MIT",
         "copyright": "Copyright (c) 2025 Alireza Rezvani"
       },
+      "has_scripts": true
+    },
+    {
+      "name": "data-intake",
+      "department": "business-intelligence",
+      "path": "skills/business-intelligence/data-intake",
+      "description": "Check and normalise a business data export (sales, costs, stock, suppliers from Shopify, ERPNext or spreadsheets) before any analysis — map columns, parse dates and numbers, flag duplicates, returns, mixed currencies, stale data and personal-data columns, and stamp the data period on every answer. U",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
       "has_scripts": true
     },
     {
@@ -84,6 +94,16 @@
         "copyright": "Copyright (c) 2025 Alireza Rezvani"
       },
       "has_scripts": true
+    },
+    {
+      "name": "customer-support-replies",
+      "department": "customer-success",
+      "path": "skills/customer-success/customer-support-replies",
+      "description": "Triage customer messages (email, chat, marketplace, social DMs) and draft replies — order status, delivery problems, returns and refunds, product questions, complaints — in the company's voice, with the right remedy and escalation. Use for \"answer these customer emails\", inbox triage, reply template",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
     },
     {
       "name": "design-reference-library",
@@ -225,7 +245,7 @@
       "origin": "original",
       "licence": "MIT (this repository)",
       "upstream": null,
-      "has_scripts": false
+      "has_scripts": true
     },
     {
       "name": "competitive-intel",
@@ -1050,6 +1070,16 @@
       "has_scripts": false
     },
     {
+      "name": "store-operations",
+      "department": "sales",
+      "path": "skills/sales/store-operations",
+      "description": "Run the online store day to day (Shopify or similar) — product listing quality, prices and stock shown, promotions and discount codes set up correctly, checkout and shipping settings, order problems and store KPIs (conversion, AOV, abandoned checkouts). Use for \"check the shop\", product page updates",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": false
+    },
+    {
       "name": "wholesale-b2b-sales",
       "department": "sales",
       "path": "skills/sales/wholesale-b2b-sales",
@@ -1067,7 +1097,17 @@
       "origin": "original",
       "licence": "MIT (this repository)",
       "upstream": null,
-      "has_scripts": false
+      "has_scripts": true
+    },
+    {
+      "name": "company-memory",
+      "department": "shared",
+      "path": "skills/shared/company-memory",
+      "description": "Recall and record the company's memory across sessions — past decisions, open actions and owners, incidents, suppliers, products, KPIs and lessons — as linked notes with cheap retrieval (search, linked context, graphify graph). Use before answering any business question that may depend on earlier de",
+      "origin": "original",
+      "licence": "MIT (this repository)",
+      "upstream": null,
+      "has_scripts": true
     },
     {
       "name": "docx",

@@ -7,6 +7,11 @@
 secrets/
 companies/*/private/
 companies/*/data/
+# Company memory is business data: private by default. Only the synthetic example is versioned.
+companies/*/memory/
+!companies/honeish-example/memory/
+companies/*/memory/index.json
+companies/*/memory/graphify-out/
 !companies/_template/**
 # Local / generated
 __pycache__/

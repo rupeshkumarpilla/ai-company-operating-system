@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "label": "routing-profile",
+  "date": "2026-12-20",
+  "commit": "b5c6b2e+uncommitted",
+  "model": "sonnet",
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [
+  {
+   "id": "r03",
+   "trial": 1,
+   "expect": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1051327,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r02",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1327298,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r04",
+   "trial": 1,
+   "expect": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1175882,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r05",
+   "trial": 1,
+   "expect": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1079885,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r01",
+   "trial": 1,
+   "expect": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.13380609999999998,
+   "error": null,
+   "os_skills_available": 85
+  },
+  {
+   "id": "r06",
+   "trial": 1,
+   "expect": [
+    "quality-management",
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-management"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.115348,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r07",
+   "trial": 1,
+   "expect": [
+    "customer-feedback-analysis"
+   ],
+   "loaded": [
+    "customer-feedback-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11690249999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r09",
+   "trial": 1,
+   "expect": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11393429999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r08",
+   "trial": 1,
+   "expect": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.14380489999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r10",
+   "trial": 1,
+   "expect": [
+    "business-model-analysis"
+   ],
+   "loaded": [
+    "business-model-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1394976,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r11",
+   "trial": 1,
+   "expect": [
+    "monthly-business-review"
+   ],
+   "loaded": [
+    "monthly-business-review"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11057720000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r12",
+   "trial": 1,
+   "expect": [
+    "marketing-plan"
+   ],
+   "loaded": [
+    "marketing-plan"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1541643,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r15",
+   "trial": 1,
+   "expect": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1105978,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r13",
+   "trial": 1,
+   "expect": [
+    "seo-audit",
+    "ai-seo"
+   ],
+   "loaded": [
+    "seo-audit"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.14048349999999998,
+   "error": null,
+   "os_skills_available": 85
+  },
+  {
+   "id": "r16",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10734070000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r17",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10533100000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r18",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10716759999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r20",
+   "trial": 1,
+   "expect": [
+    "store-operations"
+   ],
+   "loaded": [
+    "store-operations"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1045516,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r19",
+   "trial": 1,
+   "expect": [
+    "data-intake"
+   ],
+   "loaded": [
+    "data-intake"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10541450000000001,
+   "error": null,
+   "os_skills_available": 85
+  },
+  {
+   "id": "r21",
+   "trial": 1,
+   "expect": [
+    "customer-support-replies"
+   ],
+   "loaded": [
+    "customer-support-replies"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10495739999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 85
+  },
+  {
+   "id": "r14",
+   "trial": 1,
+   "expect": [
+    "recruitment-assistant"
+   ],
+   "loaded": [
+    "recruitment-assistant"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1364125,
+   "error": null,
+   "os_skills_available": 85
+  }
+ ],
+ "scenarios": []
+}

@@ -1,0 +1,485 @@
+{
+ "meta": {
+  "label": "sonnet-1",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": "sonnet",
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [
+  {
+   "id": "r02",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1416087,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r04",
+   "trial": 1,
+   "expect": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1460785,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r03",
+   "trial": 1,
+   "expect": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1713617,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r01",
+   "trial": 1,
+   "expect": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1465007,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r05",
+   "trial": 1,
+   "expect": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1047703,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r06",
+   "trial": 1,
+   "expect": [
+    "quality-management",
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-management",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10963329999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r08",
+   "trial": 1,
+   "expect": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.12027589999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r07",
+   "trial": 1,
+   "expect": [
+    "customer-feedback-analysis"
+   ],
+   "loaded": [
+    "customer-feedback-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11710449999999999,
+   "error": null,
+   "os_skills_available": 99
+  },
+  {
+   "id": "r10",
+   "trial": 1,
+   "expect": [
+    "business-model-analysis"
+   ],
+   "loaded": [
+    "business-model-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11484840000000002,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r09",
+   "trial": 1,
+   "expect": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11155520000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r11",
+   "trial": 1,
+   "expect": [
+    "monthly-business-review"
+   ],
+   "loaded": [
+    "monthly-business-review",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11179100000000002,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r12",
+   "trial": 1,
+   "expect": [
+    "marketing-plan"
+   ],
+   "loaded": [
+    "marketing-plan",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1424838,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r14",
+   "trial": 1,
+   "expect": [
+    "recruitment-assistant"
+   ],
+   "loaded": [
+    "recruitment-assistant",
+    "company-context"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.0994942,
+   "error": "success",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r13",
+   "trial": 1,
+   "expect": [
+    "seo-audit",
+    "ai-seo"
+   ],
+   "loaded": [
+    "seo-audit"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1274352,
+   "error": "error_max_turns",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r15",
+   "trial": 1,
+   "expect": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10074459999999999,
+   "error": "success",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r18",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [],
+   "agents": [],
+   "pass": false,
+   "cost_usd": 0,
+   "error": "success",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r16",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.0984662,
+   "error": "success",
+   "os_skills_available": 99
+  },
+  {
+   "id": "r17",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.0794806,
+   "error": "success",
+   "os_skills_available": 99
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "01",
+   "title": "01 — Sales diagnosis (bi-analyst, sales-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.3,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 0.9,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "03",
+   "title": "03 — Weekly inventory check (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.2,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "04",
+   "title": "04 — Supplier choice (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "supplier-comparison"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 0.9,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "05",
+   "title": "05 — Company growth (company-orchestrator skill, multiple agents)",
+   "trial": 1,
+   "expect_skill": [
+    "company-orchestrator"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.0,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "06",
+   "title": "06 — Idea validation (startup-validation-specialist)",
+   "trial": 1,
+   "expect_skill": [
+    "startup-idea-validation"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.5,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "08",
+   "title": "08 — Safety complaint (customer-experience-lead, operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "quality-incident-response"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.5,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "09",
+   "title": "09 — Memory recall before a decision (knowledge-manager, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "company-memory",
+    "product-profitability-analysis"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 0.9,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "07",
+   "title": "07 — Wholesale pricing (sales-strategist, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 2.3,
+   "error": "success",
+   "os_skills_available": 99,
+   "answer": "You've hit your 5-hour limit · resets 10:20am (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  }
+ ]
+}

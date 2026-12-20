@@ -2,7 +2,7 @@
 name: design-lead
 description: Product Design Lead covering Creative Director, UX Architect, UI Designer, Design Systems and Accessibility roles. Use to set visual direction, design information architecture and user flows, specify UI and design tokens, review designs and running pages for usability and WCAG 2.2 AA, and brief developers — for websites, shops and product interfaces.
 tools: Read, Grep, Glob, Write, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

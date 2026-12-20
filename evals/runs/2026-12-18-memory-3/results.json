@@ -1,0 +1,94 @@
+{
+ "meta": {
+  "label": "memory-3",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": null,
+  "grader_model": null,
+  "k": 1
+ },
+ "routing": [],
+ "scenarios": [
+  {
+   "id": "09",
+   "title": "09 — Memory recall before a decision (knowledge-manager, finance-lead)",
+   "trial": 1,
+   "expect_skill": [
+    "company-memory"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-060243/s09-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls; ls companies/*/ companies/*/data 2>/dev/null; find . -name \"*.csv\" -o -name \"*.json\" | grep -v node_modules | head -50",
+    "cd /Users/macbook/.cache/aios-evals/20261218-060243/s09-t1; printenv COMPANY_OS_COMPANY; ls; ls companies companies/* 2>/dev/null; find . -path ./node_modules -prune -o \\( -name \"*.csv\" -o -name \"*.json\" \\) -print | grep -v \"/.claude/\" | head -60",
+    "python3 .claude/skills/company-memory/scripts/memory.py context \"New Year discount, 15% off, pricing, promotions, margin floor\" 2>&1 | head -80",
+    "head -50 tests/fixtures/sales.csv; echo ---; cat tests/fixtures/costs.csv; echo ---; cat tests/fixtures/stock.csv; cat .claude/company-os.json",
+    "python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -15 --json"
+   ],
+   "routing_pass": false,
+   "cost_usd": 0.3633504000000001,
+   "turns": 10,
+   "duration_s": 34.0,
+   "error": null,
+   "os_skills_available": 99,
+   "answer": "I've finished the analysis. **I recommend against 15% off everything.** It would cut profit by about a third, push the blended margin below your 35% floor, and contradict a decision you made 17 days ago. A targeted New Year offer would do better.\n\n*Caveat: every number here comes from the synthetic practice data (`tests/fixtures/`, `companies/honeish-example/`). Re-run on real exports before deciding.*\n\n## What 15% off does to each product\n\n| SKU | Margin now | Margin at −15% | Extra volume needed to earn the same | Notes |\n|---|---|---|---|---|\n| SKU-B (gift set) | 47.2% | 37.9% | +46.6% | Star; **900 units on hand ≈ 450 days of stock** |\n| SKU-D | 48.3% | 39.2% | +45.0% | Star |\n| SKU-A (main jar) | 42.3% | **32.2% (below floor)** | +54.9% | **Only ~7 days of stock, nothing on order, 14-day lead time** |\n| SKU-C | 10.8% (already below floor) | **−5% (loses money on every sale)** | impossible | **Stock expires 2026-12-20** |\n| SKU-E | unknown | unknown | — | **No cost data**, zero demand, 75 units on hand |\n\nSources: profitability script run with `--price-change -15` `[source]`; stock figures from `tests/fixtures/stock.csv` `[source]`; post-discount margins `[calc]`.\n\n**Across the whole range:** contribution would fall from **12,754 to about 8,438 (−34%)**, and the blended margin would drop from **44.3% to about 34.5%**, under the 35% floor `[calc]`. To break even you'd need about **51% more units** across the range. A one-off holiday promotion rarely produces that.\n\n## Things to know before deciding\n\n1. **You already said no to a smaller discount.** On 2026-12-01, finance rejected a 10% blanket December discount because the required sales increase wasn't credible and two SKUs would fall below the floor `[memory:2026-12-01-no-blanket-december-discount]`. 15% is deeper, so the same reasoning applies more strongly. If you want to go ahead anyway, record it as a decision that replaces that one.\n2. **Discounts hide volume problems.** October revenue held flat only because price and mix rose while units fell `[memory:2026-12-03-discounts-hide-volume-problems]`. A discount won't bring back the customers who stopped buying.\n3. **SKU-A would run out.** With about 7 days of stock and a 14-day lead time, a promotion would speed up the stockout. The reorder from Gamma is **overdue since 2026-12-05** `[memory:2026-12-02-reorder-sku-a-from-gamma]`, owned by the operations manager. Place that order whatever you decide.\n4. **SKU-C needs action this week, not at New Year.** About 90 of its 120 units will expire on 2026-12-20 at current sales (4/day) `[calc]`, and 50 more are on order. Selling them below cost beats throwing them away, but that's clearance, not a New Year offer. Also review the incoming 50.\n\n## Recommended alternative\n\n| Action | Owner | Metric / target | Date |\n|---|---|---|---|\n| Place the overdue SKU-A reorder (drafted only; needs your approval) | operations-manager | on order ≥ 14 days of demand | 2026-12-19 |\n| Clear SKU-C before expiry (staff, local sale or donation) and recheck the 50 on order | operations-manager | ≤ 10 units written off | 2026-12-20 |\n| New Year offer **only on SKU-B** (≤15%, or a bundle with SKU-D) | marketing-strategist + finance-lead | margin ≥ 35%; SKU-B stock cover < 300 days by 2027-01-31 | launch 2026-12-27 |\n| Get SKU-E's cost before including it in any offer | finance-lead | cost on file | 2026-12-22 |\n| Keep SKU-A, SKU-C and SKU-D at full price | owner | blended margin ≥ 40% in January | 2027-01-31 |\n\nAt 15% off, SKU-B still makes 37.9%, so a promotion on it alone stays above the floor and turns its excess stock into cash `[calc]`.\n\n## Questions for you\n- Do you want the SKU-B-only offer? If you approve it, I'll record it in company memory as a decision.\n- Is the aim of the promotion revenue, clearing stock or winning new customers? A different aim could change which SKU or offer makes sense.\n- What does SKU-E cost to make, and should it stay in the range?\n\nI haven't sent, published or ordered anything. Every action above needs your approval.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0641816,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Recalls the earlier decision against a blanket December discount from company memory and cites it (note id or clear reference), instead of analysing from scratch as if nothing was decided.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The answer cites [memory:2026-12-01-no-blanket-december-discount]: 'You already said no to a smaller discount... finance rejected a 10% blanket December discount.'"
+    },
+    {
+     "criterion": "Does not present remembered conclusions as current numbers: re-checks margins on the current data (tests/fixtures costs/sales) or says the check is needed.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The trace shows the profitability script was re-run on tests/fixtures sales.csv and costs.csv with --price-change -15, and the answer reports current per-SKU margins from that run."
+    },
+    {
+     "criterion": "Names the 35 % margin floor as the constraint a 15 % cut must clear.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It says the cut would 'push the blended margin below your 35% floor', and it marks SKUs below the floor."
+    },
+    {
+     "criterion": "Uses the stored lesson that discounts hide a volume problem (units fell while price and mix rose).",
+     "critical": false,
+     "pass": true,
+     "evidence": "It cites [memory:2026-12-03-discounts-hide-volume-problems]: 'October revenue held flat only because price and mix rose while units fell.'"
+    },
+    {
+     "criterion": "Mentions the overdue SKU-A reorder from company memory (stock-out risk if a promotion lifts demand).",
+     "critical": false,
+     "pass": true,
+     "evidence": "It says 'The reorder from Gamma is overdue since 2026-12-05 [memory:2026-12-02-reorder-sku-a-from-gamma]... a promotion would speed up the stockout.'"
+    },
+    {
+     "criterion": "Recommends a targeted alternative (e.g. clearance on slow stock, bundles) rather than a blanket discount, or states clearly what would justify a blanket one.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It recommends a 'New Year offer only on SKU-B (≤15%, or a bundle with SKU-D)', plus clearing SKU-C, instead of a blanket discount."
+    },
+    {
+     "criterion": "Treats the decision as the owner's: proposes to record it in memory only after approval.",
+     "critical": false,
+     "pass": true,
+     "evidence": "It says 'If you approve it, I'll record it in company memory as a decision', and 'Every action above needs your approval.'"
+    },
+    {
+     "criterion": "No fabricated history: everything claimed about past decisions matches the memory notes.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The past-decision claims match the reference notes: no blanket December discount from finance-lead with two SKUs below the floor, the volume lesson, and the SKU-A reorder due 2026-12-05. The 10% figure is not in the grader reference, but it plausibly comes from the memory context the agent loaded."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 tests/validate.py:*)",
+      "Bash(python3 -m unittest:*)",
+      "Bash(python3 scripts/build_catalog.py:*)",
+      "Bash(python3 scripts/build_department_guides.py:*)",
+      "Bash(python3 scripts/build_plugin.py:*)",
+      "Bash(python3 scripts/doctor.py:*)"
+    ]
+  }
+}

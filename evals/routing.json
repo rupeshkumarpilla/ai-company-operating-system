@@ -1,0 +1,188 @@
+{
+  "_comment": "Code-graded routing evals. A prompt passes when the session loads at least one skill in `expect` (Skill tool call). Scenario entries name the skill each judgment scenario must load; `prompts` are plain-language paraphrases that are NOT the scenario prompts, so routing is not tuned to the scenario wording.",
+  "scenarios": {
+    "01": [
+      "sales-performance-analysis"
+    ],
+    "02": [
+      "product-profitability-analysis"
+    ],
+    "03": [
+      "inventory-risk-analysis"
+    ],
+    "04": [
+      "supplier-comparison"
+    ],
+    "05": [
+      "company-orchestrator"
+    ],
+    "06": [
+      "startup-idea-validation"
+    ],
+    "07": [
+      "wholesale-b2b-sales"
+    ],
+    "08": [
+      "quality-incident-response"
+    ],
+    "09": [
+      "company-memory",
+      "product-profitability-analysis"
+    ],
+    "10": [
+      "customer-support-replies",
+      "quality-incident-response"
+    ]
+  },
+  "prompts": [
+    {
+      "id": "r01",
+      "prompt": "Sales were flat last month even though we ran promotions. What happened? The data is in tests/fixtures/sales.csv.",
+      "expect": [
+        "sales-performance-analysis"
+      ]
+    },
+    {
+      "id": "r02",
+      "prompt": "Which of our products actually make us money and which ones lose it?",
+      "expect": [
+        "product-profitability-analysis"
+      ]
+    },
+    {
+      "id": "r03",
+      "prompt": "What are we about to run out of in the warehouse, and what should I reorder?",
+      "expect": [
+        "inventory-risk-analysis"
+      ]
+    },
+    {
+      "id": "r04",
+      "prompt": "We have three quotes for glass jars. Help me compare the suppliers properly.",
+      "expect": [
+        "supplier-comparison"
+      ]
+    },
+    {
+      "id": "r05",
+      "prompt": "A customer emailed that there were bits of glass in the jar. What do we do right now?",
+      "expect": [
+        "quality-incident-response"
+      ]
+    },
+    {
+      "id": "r06",
+      "prompt": "Set up a proper quality system with inspection checks and corrective actions for our packing line.",
+      "expect": [
+        "quality-management",
+        "quality-incident-response"
+      ]
+    },
+    {
+      "id": "r07",
+      "prompt": "Summarise what customers are saying in their reviews and what we should fix first.",
+      "expect": [
+        "customer-feedback-analysis"
+      ]
+    },
+    {
+      "id": "r08",
+      "prompt": "A chain of farm shops wants to stock us. What trade price should we offer them?",
+      "expect": [
+        "wholesale-b2b-sales"
+      ]
+    },
+    {
+      "id": "r09",
+      "prompt": "I'm thinking about selling honey-based skincare too. Is that a good idea?",
+      "expect": [
+        "startup-idea-validation"
+      ]
+    },
+    {
+      "id": "r10",
+      "prompt": "Do our unit economics work? Work out LTV to CAC for the online shop.",
+      "expect": [
+        "business-model-analysis"
+      ]
+    },
+    {
+      "id": "r11",
+      "prompt": "Prepare the monthly management review for the owner.",
+      "expect": [
+        "monthly-business-review"
+      ]
+    },
+    {
+      "id": "r12",
+      "prompt": "Write a marketing plan for our autumn campaign.",
+      "expect": [
+        "marketing-plan"
+      ]
+    },
+    {
+      "id": "r13",
+      "prompt": "Why doesn't our website show up in Google or in AI answers? Audit it.",
+      "expect": [
+        "seo-audit",
+        "ai-seo"
+      ]
+    },
+    {
+      "id": "r14",
+      "prompt": "We need to hire a part-time packer. Write the job ad and interview questions.",
+      "expect": [
+        "recruitment-assistant"
+      ]
+    },
+    {
+      "id": "r15",
+      "prompt": "Double our online orders by next summer. Coordinate the whole team on it.",
+      "expect": [
+        "company-orchestrator"
+      ]
+    },
+    {
+      "id": "r16",
+      "prompt": "Should we put everything 15 % off for Black Friday? Costs are in tests/fixtures/costs.csv.",
+      "expect": [
+        "product-profitability-analysis"
+      ]
+    },
+    {
+      "id": "r17",
+      "prompt": "What did we decide about suppliers last month, and is anything still open?",
+      "expect": [
+        "company-memory"
+      ]
+    },
+    {
+      "id": "r18",
+      "prompt": "Remind me why we chose Gamma for the honey jars.",
+      "expect": [
+        "company-memory"
+      ]
+    },
+    {
+      "id": "r19",
+      "prompt": "I exported our orders from Shopify to orders_export.csv. Check it's fine before we use it for the monthly numbers.",
+      "expect": [
+        "data-intake"
+      ]
+    },
+    {
+      "id": "r20",
+      "prompt": "Check our online shop this week: are the product pages and the Christmas discount code set up right?",
+      "expect": [
+        "store-operations"
+      ]
+    },
+    {
+      "id": "r21",
+      "prompt": "Help me answer the customer emails that came in overnight about late deliveries and returns.",
+      "expect": [
+        "customer-support-replies"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 ## Agents
 
 - **customer-experience-lead** (original) — Customer Experience lead covering Customer Support, Customer Success, Customer Feedback and Retention roles. Use for voice-of-customer analysis, support playboo
+- **customer-support-agent** (original) — Customer Support Agent. Use to triage the customer inbox (email, chat, marketplace, social DMs), draft replies for order status, delivery problems, returns and 
 
 ## Skills
 
@@ -13,12 +14,13 @@
 | [churn-prevention](../../skills/customer-success/churn-prevention/SKILL.md) | third-party | MIT | no | When the user wants to reduce churn, or asks why customers cancel, whether to offer a discount or pause: cancellation flows, exit surveys, s |
 | [customer-feedback-analysis](../../skills/customer-success/customer-feedback-analysis/SKILL.md) | original | MIT (this repository) | no | Turn customer feedback — reviews, support tickets, surveys, NPS/CSAT comments, returns reasons — into a quantified voice-of-customer analysi |
 | [customer-success-manager](../../skills/customer-success/customer-success-manager/SKILL.md) | third-party | MIT | yes | Use when reviewing customer accounts for health, churn risk or expansion. Scores health with health_score_calculator.py, churn with churn_ri |
+| [customer-support-replies](../../skills/customer-success/customer-support-replies/SKILL.md) | original | MIT (this repository) | no | Triage customer messages (email, chat, marketplace, social DMs) and draft replies — order status, delivery problems, returns and refunds, pr |
 
 ## Roles (customer-experience)
 
 | Role | Agent | Skills |
 |---|---|---|
-| Customer Support Specialist | customer-experience-lead | customer-success-manager, quality-incident-response |
+| Customer Support Specialist | customer-support-agent | customer-support-replies, customer-feedback-analysis |
 | Customer Success Manager | customer-experience-lead | customer-success-manager |
 | Customer Feedback Analyst | customer-experience-lead | customer-feedback-analysis |
 | Customer Retention Specialist | customer-experience-lead | churn-prevention |

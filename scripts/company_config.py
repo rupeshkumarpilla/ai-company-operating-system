@@ -51,6 +51,18 @@ def validate(cfg, in_repo=True):
     for i in cfg.get("integrations", {}).get("available", []):
         if i not in known:
             errs.append(f"unknown integration id: {i}")
+    prof = cfg.get("os_profile")
+    if prof is not None:
+        depts = {x.name for x in (ROOT / "skills").iterdir() if x.is_dir()}
+        names = {x.parent.name for x in (ROOT / "skills").glob("*/*/SKILL.md")}
+        for dep in prof.get("departments", []):
+            if dep not in depts:
+                errs.append(f"os_profile: unknown department {dep}")
+        for sk in prof.get("exclude_skills", []):
+            if sk not in names:
+                errs.append(f"os_profile: unknown skill {sk}")
+            if sk in {"company-context", "company-memory", "company-orchestrator", "token-economy"}:
+                errs.append(f"os_profile: {sk} is core and cannot be excluded")
     m = cfg.get("constraints", {}).get("min_gross_margin_pct")
     if not isinstance(m, (int, float)):
         errs.append("constraints.min_gross_margin_pct must be a number")

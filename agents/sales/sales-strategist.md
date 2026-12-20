@@ -2,7 +2,7 @@
 name: sales-strategist
 description: Senior Sales Strategist covering B2B Sales, Lead Generation, Prospect Research, Wholesale Business Development, Sales Operations and CRM Analyst roles. Use for sales strategy, ICPs, segmentation and territory plans, wholesale programmes and price ladders, target account lists, outreach sequences and call scripts, deal strategy, pipeline maths and CRM/pipeline analysis.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate

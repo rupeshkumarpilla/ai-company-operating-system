@@ -4,6 +4,7 @@
 
 ## Agents
 
+- **content-creator** (original) — Content Creator for social posts, emails, blog articles, product descriptions and ad copy. Use to draft and edit day-to-day content in the brand voice from an a
 - **marketing-analytics-specialist** (original) — Marketing Analytics and Marketing Intelligence Specialist. Use for funnel analysis, campaign and channel performance, CAC and ROAS by channel, attribution sanit
 - **marketing-strategist** (original) — Chief Marketing Strategist covering Brand, Content, Copywriting, Social Media, Growth, Email, Paid Advertising and CRO roles. Use for positioning and messaging,
 - **seo-geo-specialist** (original) — SEO and GEO (generative engine / AI-search visibility) Specialist. Use for technical SEO audits, keyword and intent research, content gap and topic-cluster stra
@@ -40,11 +41,11 @@
 | Brand Strategist | marketing-strategist | product-marketing, copywriting |
 | SEO and GEO Specialist | seo-geo-specialist | seo-audit, ai-seo |
 | Content Strategist | marketing-strategist | content-strategy |
-| Copywriter | marketing-strategist | copywriting, copy-editing |
-| Social Media Manager | marketing-strategist | social |
+| Copywriter | content-creator | copywriting, copy-editing |
+| Social Media Manager | content-creator | social, content-strategy |
 | Growth Marketer | marketing-strategist | launch, cro, pricing |
 | Paid Advertising Analyst | marketing-strategist | ads |
-| Email Marketing Specialist | marketing-strategist | emails |
+| Email Marketing Specialist | content-creator | emails |
 | CRO Specialist | marketing-strategist | cro |
 | Marketing Analytics Specialist | marketing-analytics-specialist | analytics, campaign-analytics |
 

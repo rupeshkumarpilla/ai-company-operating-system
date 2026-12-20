@@ -1,0 +1,47 @@
+{
+  "$comment": "Model tier per agent (frontmatter `model:`). Enforced by tests/validate.py. Main-session model is set by the user (/model); see docs/operating-guide/cost-and-models.md.",
+  "tiers": {
+    "haiku": {
+      "why": "Routine, well-specified, high-volume work: record keeping, formatting, checklists.",
+      "agents": [
+        "knowledge-manager",
+        "technical-writer",
+        "hr-admin-specialist",
+        "data-steward"
+      ]
+    },
+    "sonnet": {
+      "why": "Specialist analysis and drafting that follows a skill's method and scripts.",
+      "agents": [
+        "bi-analyst",
+        "business-analyst",
+        "customer-experience-lead",
+        "design-lead",
+        "full-stack-developer",
+        "qa-security-reviewer",
+        "market-research-analyst",
+        "marketing-analytics-specialist",
+        "marketing-strategist",
+        "seo-geo-specialist",
+        "operations-manager",
+        "product-manager",
+        "sales-strategist",
+        "startup-validation-specialist",
+        "legal-advisor",
+        "agent-organizer",
+        "ecommerce-manager",
+        "customer-support-agent",
+        "content-creator"
+      ]
+    },
+    "opus": {
+      "why": "Judgment with money, strategy or final sign-off at stake; quality gate.",
+      "agents": [
+        "ai-ceo-strategist",
+        "chief-of-staff",
+        "finance-lead",
+        "quality-food-safety-coordinator"
+      ]
+    }
+  }
+}

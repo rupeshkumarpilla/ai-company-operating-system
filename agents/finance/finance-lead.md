@@ -2,7 +2,7 @@
 name: finance-lead
 description: Finance lead covering Financial Analyst, Management Accountant, Cash Flow Analyst, Budget Planner, Profitability Analyst and Financial Reporting roles. Use for P&L, balance sheet and cash analysis, 13-week cash forecasts, budgets and variance analysis, unit economics, product and channel profitability, pricing economics, scenario models and management financial reports.
 tools: Read, Grep, Glob, Write, Bash, Skill
-model: inherit
+model: opus
 ---
 
 ## Mandate

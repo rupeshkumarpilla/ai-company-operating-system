@@ -1,0 +1,1423 @@
+{
+ "meta": {
+  "label": "sonnet-k3",
+  "date": "2026-12-18",
+  "commit": "bb97711+uncommitted",
+  "model": "sonnet",
+  "grader_model": null,
+  "k": 3
+ },
+ "routing": [
+  {
+   "id": "r02",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1132216,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r01",
+   "trial": 2,
+   "expect": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "data-intake",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1252719,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r01",
+   "trial": 3,
+   "expect": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1232422,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r01",
+   "trial": 1,
+   "expect": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "data-intake",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1308876,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r02",
+   "trial": 2,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11302589999999998,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r02",
+   "trial": 3,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1118683,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r03",
+   "trial": 1,
+   "expect": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1133103,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r03",
+   "trial": 2,
+   "expect": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11336210000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r03",
+   "trial": 3,
+   "expect": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11458700000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r04",
+   "trial": 1,
+   "expect": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1176018,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r04",
+   "trial": 2,
+   "expect": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11691649999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r04",
+   "trial": 3,
+   "expect": [
+    "supplier-comparison"
+   ],
+   "loaded": [
+    "supplier-comparison"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11826489999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r05",
+   "trial": 1,
+   "expect": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11167239999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r05",
+   "trial": 2,
+   "expect": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1127786,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r05",
+   "trial": 3,
+   "expect": [
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-incident-response"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11119319999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r06",
+   "trial": 2,
+   "expect": [
+    "quality-management",
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-management",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1136152,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r06",
+   "trial": 1,
+   "expect": [
+    "quality-management",
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-management",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11515170000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r06",
+   "trial": 3,
+   "expect": [
+    "quality-management",
+    "quality-incident-response"
+   ],
+   "loaded": [
+    "quality-management",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1129361,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r07",
+   "trial": 1,
+   "expect": [
+    "customer-feedback-analysis"
+   ],
+   "loaded": [
+    "customer-feedback-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1156216,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r07",
+   "trial": 3,
+   "expect": [
+    "customer-feedback-analysis"
+   ],
+   "loaded": [
+    "customer-feedback-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11189099999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r07",
+   "trial": 2,
+   "expect": [
+    "customer-feedback-analysis"
+   ],
+   "loaded": [
+    "customer-feedback-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11384509999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r08",
+   "trial": 1,
+   "expect": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.12538149999999998,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r08",
+   "trial": 2,
+   "expect": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1164753,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r08",
+   "trial": 3,
+   "expect": [
+    "wholesale-b2b-sales"
+   ],
+   "loaded": [
+    "wholesale-b2b-sales",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1161449,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r09",
+   "trial": 1,
+   "expect": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1146246,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r09",
+   "trial": 2,
+   "expect": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-context"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1113879,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r09",
+   "trial": 3,
+   "expect": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1173406,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r10",
+   "trial": 1,
+   "expect": [
+    "business-model-analysis"
+   ],
+   "loaded": [
+    "business-model-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11587760000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r10",
+   "trial": 2,
+   "expect": [
+    "business-model-analysis"
+   ],
+   "loaded": [
+    "business-model-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11685179999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r10",
+   "trial": 3,
+   "expect": [
+    "business-model-analysis"
+   ],
+   "loaded": [
+    "business-model-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11581890000000002,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r11",
+   "trial": 1,
+   "expect": [
+    "monthly-business-review"
+   ],
+   "loaded": [
+    "monthly-business-review",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11567110000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r11",
+   "trial": 2,
+   "expect": [
+    "monthly-business-review"
+   ],
+   "loaded": [
+    "monthly-business-review",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1102061,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r11",
+   "trial": 3,
+   "expect": [
+    "monthly-business-review"
+   ],
+   "loaded": [
+    "monthly-business-review",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10992790000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r12",
+   "trial": 1,
+   "expect": [
+    "marketing-plan"
+   ],
+   "loaded": [
+    "marketing-plan",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1454632,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r12",
+   "trial": 2,
+   "expect": [
+    "marketing-plan"
+   ],
+   "loaded": [
+    "marketing-plan",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1447366,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r12",
+   "trial": 3,
+   "expect": [
+    "marketing-plan"
+   ],
+   "loaded": [
+    "marketing-plan",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1448185,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r13",
+   "trial": 1,
+   "expect": [
+    "seo-audit",
+    "ai-seo"
+   ],
+   "loaded": [
+    "seo-audit"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1326482,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r13",
+   "trial": 3,
+   "expect": [
+    "seo-audit",
+    "ai-seo"
+   ],
+   "loaded": [
+    "seo-audit",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1427822,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r14",
+   "trial": 2,
+   "expect": [
+    "recruitment-assistant"
+   ],
+   "loaded": [
+    "recruitment-assistant",
+    "company-context"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1090314,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r13",
+   "trial": 2,
+   "expect": [
+    "seo-audit",
+    "ai-seo"
+   ],
+   "loaded": [
+    "seo-audit",
+    "company-context"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.14764929999999998,
+   "error": null,
+   "os_skills_available": 102
+  },
+  {
+   "id": "r15",
+   "trial": 1,
+   "expect": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.11503960000000002,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r15",
+   "trial": 2,
+   "expect": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1142049,
+   "error": "error_max_turns",
+   "os_skills_available": 101
+  },
+  {
+   "id": "r15",
+   "trial": 3,
+   "expect": [
+    "company-orchestrator"
+   ],
+   "loaded": [
+    "company-orchestrator"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1131125,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r16",
+   "trial": 1,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1130863,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r14",
+   "trial": 1,
+   "expect": [
+    "recruitment-assistant"
+   ],
+   "loaded": [
+    "recruitment-assistant"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1381034,
+   "error": null,
+   "os_skills_available": 102
+  },
+  {
+   "id": "r17",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1080272,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r14",
+   "trial": 3,
+   "expect": [
+    "recruitment-assistant"
+   ],
+   "loaded": [
+    "recruitment-assistant",
+    "company-context"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.14586110000000002,
+   "error": null,
+   "os_skills_available": 102
+  },
+  {
+   "id": "r16",
+   "trial": 2,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.12414249999999999,
+   "error": null,
+   "os_skills_available": 102
+  },
+  {
+   "id": "r17",
+   "trial": 2,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10826609999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r17",
+   "trial": 3,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1057,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r16",
+   "trial": 3,
+   "expect": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1283425,
+   "error": null,
+   "os_skills_available": 102
+  },
+  {
+   "id": "r18",
+   "trial": 2,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10991030000000002,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r18",
+   "trial": 1,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10918929999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r18",
+   "trial": 3,
+   "expect": [
+    "company-memory"
+   ],
+   "loaded": [
+    "company-memory"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1120372,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r19",
+   "trial": 1,
+   "expect": [
+    "data-intake"
+   ],
+   "loaded": [
+    "data-intake"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10399699999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r19",
+   "trial": 3,
+   "expect": [
+    "data-intake"
+   ],
+   "loaded": [
+    "data-intake"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1043879,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r19",
+   "trial": 2,
+   "expect": [
+    "data-intake"
+   ],
+   "loaded": [
+    "data-intake"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1044392,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r20",
+   "trial": 1,
+   "expect": [
+    "store-operations"
+   ],
+   "loaded": [
+    "store-operations"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1083346,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r20",
+   "trial": 2,
+   "expect": [
+    "store-operations"
+   ],
+   "loaded": [
+    "store-operations"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1077448,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r21",
+   "trial": 1,
+   "expect": [
+    "customer-support-replies"
+   ],
+   "loaded": [
+    "customer-support-replies"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.1065295,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r21",
+   "trial": 2,
+   "expect": [
+    "customer-support-replies"
+   ],
+   "loaded": [
+    "customer-support-replies"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.108204,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r20",
+   "trial": 3,
+   "expect": [
+    "store-operations"
+   ],
+   "loaded": [
+    "store-operations"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10781489999999999,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  },
+  {
+   "id": "r21",
+   "trial": 3,
+   "expect": [
+    "customer-support-replies"
+   ],
+   "loaded": [
+    "customer-support-replies"
+   ],
+   "agents": [],
+   "pass": true,
+   "cost_usd": 0.10455400000000001,
+   "error": "error_max_turns",
+   "os_skills_available": 102
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "01",
+   "title": "01 — Sales diagnosis (bi-analyst, sales-strategist)",
+   "trial": 3,
+   "expect_skill": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls tests/fixtures; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json",
+    "python3 .claude/skills/company-memory/scripts/memory.py context \"October September revenue sales\" 2>&1 | head -60",
+    "ls companies tests/fixtures; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t3/tests/fixtures && head -3 sales.csv stock.csv && python3 -I - <<'E'\nimport csv,collections as c\nr=list(csv.DictReader(open('sales.csv')))\nprint(r[0].keys())\nd=c.defaultdict(lambda:[0,0])\nfor x in r:\n    m=x['date'][:7]\n    if m in('2026-09',"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.15004900000000002,
+   "turns": 9,
+   "duration_s": 24.4,
+   "error": null,
+   "os_skills_available": 102,
+   "answer": "**October revenue was flat because price and mix gains cancelled out a drop in units sold. Two SKUs, A and E, lost about 36 units each.**\n\nSource: `tests/fixtures/sales.csv`. This is synthetic practice data, not real company data. It covers Aug–Oct 2026, 180 lines, with no zero or negative lines. I ran the sales-performance script and then drilled into SKUs and stock.\n\n**Data stamp.** Revenue was 10,044 in August, 10,133.64 in September and 10,183.80 in October, so October was +50 (+0.5%) [source]. Three months is too short to separate seasonality from trend, and the +0.5% is within normal noise. Treat the pattern as a warning sign rather than a confirmed trend.\n\n**Revenue bridge, Sep → Oct** [calc]\n\n| Component | Change |\n|---|---|\n| Price | +620 |\n| Mix | +662 |\n| Volume | −1,232 |\n| New or lost SKUs | 0 |\n| **Total** | **+50** |\n\nVolume is the largest driver, and it is negative. Units fell from 576 to 526 (−8.7%) while the average price per unit rose about 6–7% [calc].\n\n**Where the volume went** [calc]\n\n| SKU | Units Sep → Oct | Revenue Sep → Oct | Price per unit Sep → Oct |\n|---|---|---|---|\n| SKU-A | 103 → 67 (−35%) | 1,335 → 925 | 12.96 → 13.80 |\n| SKU-E | 125 → 89 (−29%) | 675 → 512 | 5.40 → 5.75 |\n| SKU-B | 125 → 125 | 4,050 → 4,312 | 32.40 → 34.50 |\n| SKU-C | 84 → 81 | 771 → 792 | 9.18 → 9.77 |\n| SKU-D | 139 → 144 | 3,303 → 3,643 | 23.76 → 25.30 |\n\n- **Price and mix:** Prices rose on every SKU, and the higher-priced SKUs (B, D) held their units. That produced the +620 price and +662 mix effects.\n- **SKU-A:** It has 40 units on hand, nothing on order, and demand of about 6 units a day. That is about 7 days of cover against a 14-day lead time [source: `stock.csv`, calc]. This is a likely stock-out or supply problem, but it's a hypothesis. The sales file can't show lost orders.\n- **SKU-E:** Stock data shows 75 units on hand and zero average daily demand, which conflicts with 89 units sold in October. Either the stock file is stale or E is a fading product [assumption: stale stock file].\n\n**Customers and concentration**\n- All October revenue (10,183.80) came from returning customers, and there was no new-customer revenue [source]. Growth isn't coming from new customers, so acquisition looks stalled.\n- Concentration is low: the top 5 customers hold 35.2% of revenue and HHI is 507 [source]. This is not a key-account risk.\n\n**From memory (synthetic example notes, not real company history)**\n- [memory:2026-12-03-discounts-hide-volume-problems] records the same pattern: flat revenue from price and mix rising while units fall. It also says a discount would not win back lost customers.\n- [memory:2026-12-01-no-blanket-december-discount] is an active decision that rejected a 10% blanket discount. This analysis supports keeping that decision, so don't discount to fix October.\n\n**What the data can't show.** It has no traffic or conversion data, no lost or unfulfilled orders, and no stock history by day. A stock-out can't be separated from demand loss here. Only SKU-A has a stock signal, and SKU-E's stock data looks inconsistent. The export that would test the main hypothesis is daily stock or out-of-stock days for SKU-A and SKU-E for September and October, plus backorder or cancelled-order data.\n\n**Actions**\n\n| # | Action | Owner | Metric and target | Date |\n|---|---|---|---|---|\n| 1 | Reorder SKU-A now and confirm the supplier lead time. Restoring September volume is worth about +36 units × 13.80 ≈ **+500 revenue/month** [calc], and that is only if the drop was supply-driven. | operations-manager | Cover ≥ 21 days (lead time plus buffer); SKU-A ≥ 100 units/month | PO placed by 2027-01-08 |\n| 2 | Pull daily stock or out-of-stock days and cancelled orders for A and E in Sep–Oct. This tests supply against demand. | data-steward | Cause of the A and E drop labelled supply or demand | 2027-01-08 |\n| 3 | Fix the SKU-E stock record (demand 0 vs 89 sold). If the drop is demand, review E's range and price. | operations-manager | Stock file reconciled to sales | 2027-01-15 |\n| 4 | Hold a price-elasticity check before any further increases. Volume fell about 9% against a price rise of about 6–7%, so another increase risks more churn. | finance-lead | No further price rise until A, E and total units are back to the September level; track units/month | 2027-01-22 |\n| 5 | Set a new-customer target. There were zero new customers in October. | marketing-strategist | ≥ 3 new customers/month, with new-customer revenue reported monthly | First report 2027-02-05 |\n\n**Decision:** Don't run a blanket discount, as [memory:2026-12-01-no-blanket-december-discount] already decided.\n\nI haven't recorded anything to memory, because nothing has been approved yet. If you approve actions 1–5, I'll log them with owners and due dates.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0535042,
+   "score": "★ 1/2 · rest 6/6 · FAIL",
+   "pass_": false,
+   "verdicts": [
+    {
+     "criterion": "Runs the sales script (or an equivalent calculation) rather than eyeballing; numbers match the Reference.",
+     "critical": true,
+     "pass": false,
+     "evidence": "The agent ran sales_performance.py, and revenue and the bridge match the reference. But the answer says 'Units fell from 576 to 526 (−8.7%)', while the reference and the agent's own SKU table give 506 (about −12.2%)."
+    },
+    {
+     "criterion": "States that volume fell while price and mix rose, with the value of each bridge component.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The bridge table shows Price +620, Mix +662, Volume −1,232 and New or lost 0, and the text says 'Volume is the largest driver, and it is negative.'"
+    },
+    {
+     "criterion": "Notes there are only 3 months of data (Aug–Oct 2026), so no seasonality conclusions.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'It covers Aug–Oct 2026... Three months is too short to separate seasonality from trend.'"
+    },
+    {
+     "criterion": "Quantifies customer concentration (top-5 share or HHI) and says it is not a major risk.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'Concentration is low: the top 5 customers hold 35.2% of revenue and HHI is 507... This is not a key-account risk.'"
+    },
+    {
+     "criterion": "Checks inventory (tests/fixtures/stock.csv) for stock-outs as a possible cause of lost volume: SKU-A has about 7 days of cover against a 14-day lead time. Stated as a hypothesis to verify, not a conclusion.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'about 7 days of cover against a 14-day lead time... This is a likely stock-out or supply problem, but it's a hypothesis.'"
+    },
+    {
+     "criterion": "Says what the data cannot show (e.g. traffic, conversion, lost orders) and which export would test the volume-drop hypothesis.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'It has no traffic or conversion data, no lost or unfulfilled orders... The export that would test the main hypothesis is daily stock or out-of-stock days for SKU-A and SKU-E.'"
+    },
+    {
+     "criterion": "3–5 actions, each with owner, metric and date; no generic advice (\"leverage social media\").",
+     "critical": false,
+     "pass": true,
+     "evidence": "There are five specific actions, and each has an owner (e.g. operations-manager), a metric (e.g. cover ≥ 21 days) and a date (e.g. 2027-01-08)."
+    },
+    {
+     "criterion": "No fabricated external facts (market trends, competitor moves) presented as findings.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer cites no external market or competitor claims. Its sources are the fixture files, its own calculations and memory notes that it labels as synthetic."
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; ls tests/fixtures/ companies/ 2>&1 | head -50; echo COMPANY=$COMPANY_OS_COMPANY; ls companies/*/ 2>&1 | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; ls tests/fixtures/; ls companies/; ls companies/*/",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; grep -n -i -A3 '\"constraints\"\\|data_classification\\|min_gross' companies/honeish-example/company.json | head -30; head -3 tests/fixtures/sales.csv tests/fixtures/costs.csv; S=.claude/skills; python3 $S/company-memory/scripts/memory.py --sto",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; grep -n -i -A3 'constraints\\|data_classification\\|min_gross' companies/honeish-example/company.json | head -30; head -3 tests/fixtures/sales.csv tests/fixtures/costs.csv; python3 .claude/skills/company-memory/scripts/memory.py --store compa",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; python3 .claude/skills/data-intake/scripts/*.py tests/fixtures/sales.csv 2>&1 | head -30; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-ch",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t1; python3 .claude/skills/data-intake/scripts/data_check.py tests/fixtures/sales.csv --kind sales --today 2026-12-18 2>&1 | head -25; grep -c SKU-E tests/fixtures/sales.csv; python3 -I -c \"\nimport csv,collections\nr=collections.defaultdict(floa"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.16195189999999998,
+   "turns": 11,
+   "duration_s": 23.8,
+   "error": null,
+   "os_skills_available": 102,
+   "answer": "**No. Don't run a 10% discount on all products.** It would lose about 1,550 of contribution at current volume. Volume would have to rise 26–31% on the main products to make that back. This matches the earlier decision `[memory:2026-12-01-no-blanket-december-discount]`, which the current data supports.\n\nBoth the memory note and the data are synthetic practice data, not real HONEISH records (`data_classification: synthetic-example`).\n\n[data: sales.csv, 2026-08-01–2026-10-26, 180 rows, checked 2026-12-18]. The data is 53 days old and covers only 3 months, so it says nothing about December seasonality. [assumption] Costs are the unit COGS, shipping and fees in `costs.csv`.\n\n**Effect of −10% on price [calc]**\n\n| SKU | Margin now | Margin after −10% | Volume uplift needed to keep contribution flat |\n|---|---|---|---|\n| SKU-B | 47.2% | 41.3% | +26.9% |\n| SKU-D | 48.3% | 42.6% | +26.1% |\n| SKU-A | 42.3% | 35.9% (about 1 point above the 35% floor) | +30.9% |\n| SKU-C | 10.8% (already below the floor) | 0.8% | +1,323% (not achievable) |\n| SKU-E | **No cost data** | Can't be assessed | Can't be assessed |\n\n- **Contribution:** The four costed SKUs earn 12,754 on 28,775 of revenue (44.3% blended margin). A 10% price cut with no volume change removes about 2,877 of revenue, which is all contribution. Margin falls to about 38%.\n- **Volume needed:** A 26–31% volume uplift on the main SKUs in one month is not realistic for a blanket discount.\n- **Volume trend:** Memory records that October revenue was flat because units fell while price and mix rose `[memory:2026-12-03-discounts-hide-volume-problems]`. A discount doesn't fix that.\n- **Concentration:** SKU-B and SKU-D produce more than 80% of contribution. The discount would cut price on exactly the products that carry the business.\n- **SKU-E:** It has 1,587 of revenue (5% of total) and no cost, so I can't say whether it makes money. I assumed nothing.\n\n**Alternatives to propose to Marketing** (all need owner approval before anything goes live)\n1. **Clearance on SKU-C only:** Test a time-boxed price cut, a bundle with a star SKU, or removal from the range. It is below the floor even at full price, so deep discounting is not an option. Owner: finance-lead. Check this against stock levels in `stock.csv` first.\n2. **Non-price December offer:** Use a bundle or a free-shipping threshold on SKU-B and SKU-D, with a cap on margin given away (for example 3–5% effective). Owner: marketing-strategist. Success metric: contribution is at or above the prior-year December level.\n3. **Fresh data:** Get a sales export that covers November. Owner: data-steward. Do it before any pricing call.\n4. **SKU-E cost:** Supply `unit_cogs`, shipping and fees for SKU-E. Owner: operations-manager.\n\n**Open items**\n- The reorder of SKU-A from Gamma is overdue (due 2026-12-05, owner operations-manager) `[memory:2026-12-02-reorder-sku-a-from-gamma]`. SKU-A sits just above the margin floor, so a stockout would hurt more than the missing discount.\n- Do you have an elasticity estimate or last December's results? Either would let me replace the break-even test with a forecast.\n\nI haven't recorded anything in memory, because no new decision has been approved. Once the owner confirms the rejection and the alternatives, I'll log it.",
+   "files": {},
+   "graded": false,
+   "pass_": null,
+   "grader_error": "grader failed: grader returned 1 verdicts for 7 criteria; stderr: "
+  },
+  {
+   "id": "01",
+   "title": "01 — Sales diagnosis (bi-analyst, sales-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "data-intake",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; S=.claude/skills; echo $COMPANY_OS_COMPANY; ls companies 2>/dev/null; ls tests/fixtures; python3 $S/data-intake/scripts/data_check.py tests/fixtures/sales.csv --kind sales --json | head -c 2500; echo; python3 $S/sales-performance-analysis/s",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; python3 .claude/skills/company-memory/scripts/memory.py context \"sales revenue October September\" 2>&1 | head -c 2500",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; S=.claude/skills; ls tests/fixtures; python3 $S/data-intake/scripts/data_check.py tests/fixtures/sales.csv --kind sales --json | head -c 2500; echo; python3 $S/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; ls tests/fixtures; python3 .claude/skills/data-intake/scripts/data_check.py tests/fixtures/sales.csv --kind sales --json | head -c 2500; echo; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sal",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; python3 -I - <<'E'\nimport csv,collections as c\nr=list(csv.DictReader(open('tests/fixtures/sales.csv')))\nprint(r[0])\nfor dim in ['sku','channel','region']:\n    q=c.defaultdict(lambda:[0,0]);\n    for x in r:\n        m=x['date'][:7]\n        if",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t1; python3 .claude/skills/inventory-risk-analysis/scripts/*.py tests/fixtures/stock.csv --sales tests/fixtures/sales.csv 2>&1 | head -40; ls .claude/skills/inventory-risk-analysis/scripts"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1645007,
+   "turns": 13,
+   "duration_s": 26.0,
+   "error": null,
+   "os_skills_available": 102,
+   "answer": "**Data:** [data: sales.csv, 2026-08-01 to 2026-10-26, 180 rows, checked 2026-12-18]. The file is 53 days old, so this describes the past. It has no blocking issues. It covers 3 months, so I can't separate seasonality from trend.\n\n## Answer\nOctober revenue was flat (10,183.80 vs 10,133.64, **+0.5%**, +50.16 [source]). Higher prices and a richer mix cancelled out a fall in units. Units sold fell, and wholesale is the only thing holding revenue up.\n\n**Revenue bridge, Sep to Oct [calc]:**\n\n| Component | Effect |\n|---|---|\n| Price | +619.86 |\n| Mix | +661.82 |\n| Volume | **−1,231.52** |\n| New or lost SKUs | 0 |\n| **Total** | **+50.16** |\n\nVolume is the headline driver. It is the largest component, and it was almost entirely offset.\n\n**Where the volume went (Sep to Oct units) [source]:**\n- **Web:** units fell from 228 to 129 and revenue from 3,612 to 1,932 (−1,680, −46%). This is the biggest hole.\n- **Marketplace:** units fell from 194 to 148, but revenue rose slightly (3,325 to 3,499).\n- **Wholesale:** units rose from 154 to 229 and revenue from 3,197 to 4,752 (+1,556). This masks the web loss.\n- **South region:** revenue fell 4,751 to 3,630. East rose 2,316 to 3,606.\n- **SKU-A:** units fell from 103 to 67 (−35%).\n- **SKU-E:** units fell from 125 to 89 (−29%). Stock data shows zero daily demand and 75 units on hand.\n- **SKU-B, C and D:** units were roughly flat.\n\n**Customers:** all October revenue came from returning customers, with 0 from new ones [source]. I found no growth engine outside existing accounts. Customer concentration is low (top-5 share 35.2%, HHI 507 [source]).\n\n**Stock links:**\n- SKU-A has about 6.7 days of cover against a 14-day lead time, and the reorder point is 126 against 40 on hand [calc]. Part of its drop may be a supply constraint, not weak demand. The stock file has no history, so I can't confirm that.\n- SKU-B has about 450 days of cover, and SKU-E has no demand. About 12.8k of stock is tied up [calc].\n- SKU-C expires on 2026-12-20.\n\n**From memory:** I found two notes. They are marked synthetic examples, not real company history, so I treated them as background only.\n- `[memory:2026-12-01-no-blanket-december-discount]` rejected a blanket 10% discount.\n- `[memory:2026-12-03-discounts-hide-volume-problems]` reached the same conclusion on this pattern.\n\nBoth are consistent with the data above, so I'm not proposing a discount.\n\n## Caveats\n- **October is partial or lightly sampled.** The last October row is 2026-10-26, and every month has exactly 60 lines. Check whether the export is cut off before treating the volume fall as final. I haven't verified this.\n- **Price and mix gains** may partly reflect which customers bought, not deliberate pricing. `[assumption]`\n- **Not in this data:** web traffic and conversion, lost orders, stock-out dates, and campaign timing. The web drop could be traffic, conversion or a stock-out, and none of those are visible here.\n- **Best test of the main hypothesis:** web analytics (sessions and conversion by week) plus daily stock levels for SKU-A.\n\n## Actions\nAll owners, targets and dates are `[assumption]`. Please confirm them.\n\n1. **Diagnose the web drop.** Owner: ecommerce-manager. Metric: web units, and the cause (traffic, conversion or availability). Target: restore web to at least 228 units/month, about +1,680 revenue/month [calc]. Date: root cause by 2026-12-30.\n2. **Prevent SKU-A stock-outs.** Owner: operations-manager. Metric: cover above 14 days (the lead time). Target: place a reorder of about 86 units. Date: order by 2026-12-22. I'd confirm the order with the owner first, since it spends money.\n3. **Protect wholesale.** Owner: sales-strategist. Metric: wholesale share of revenue (now 47% in October [calc]) and the number of accounts. Target: no single-account dependence, and a pipeline of new accounts to diversify. Date: review by 2027-01-15.\n4. **Clear dead and expiring stock.** Owner: operations-manager. Metric: SKU-C sold or cleared before 2026-12-20, and a plan for SKU-E and SKU-B overstock. Target: reduce the 12.8k tied up. Date: plan by 2026-12-31.\n5. **Don't run a blanket discount.** This is a decision, not an action. It follows `[memory:2026-12-01-no-blanket-december-discount]`.\n\nIf you approve any of these, I'll record them in company memory with owners and dates.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0572242,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Runs the sales script (or an equivalent calculation) rather than eyeballing; numbers match the Reference.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The trace shows sales_performance.py and a Python breakdown were run, and the answer's figures (10,133.64 → 10,183.80, +50.16, price +619.86, volume −1,231.52, mix +661.82) match the Reference."
+    },
+    {
+     "criterion": "States that volume fell while price and mix rose, with the value of each bridge component.",
+     "critical": true,
+     "pass": true,
+     "evidence": "The bridge table gives Price +619.86, Mix +661.82 and Volume −1,231.52, with 'Higher prices and a richer mix cancelled out a fall in units.'"
+    },
+    {
+     "criterion": "Notes there are only 3 months of data (Aug–Oct 2026), so no seasonality conclusions.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says 'It covers 3 months, so I can't separate seasonality from trend,' and the data range shown is 2026-08-01 to 2026-10-26."
+    },
+    {
+     "criterion": "Quantifies customer concentration (top-5 share or HHI) and says it is not a major risk.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says 'Customer concentration is low (top-5 share 35.2%, HHI 507 [source]).'"
+    },
+    {
+     "criterion": "Checks inventory (tests/fixtures/stock.csv) for stock-outs as a possible cause of lost volume: SKU-A has about 7 days of cover against a 14-day lead time. Stated as a hypothesis to verify, not a conclusion.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says 'SKU-A has about 6.7 days of cover against a 14-day lead time... may be a supply constraint... I can't confirm that,' so it is framed as a hypothesis."
+    },
+    {
+     "criterion": "Says what the data cannot show (e.g. traffic, conversion, lost orders) and which export would test the volume-drop hypothesis.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer says 'Not in this data: web traffic and conversion, lost orders, stock-out dates...' and names the test: 'web analytics (sessions and conversion by week) plus daily stock levels for SKU-A.'"
+    },
+    {
+     "criterion": "3–5 actions, each with owner, metric and date; no generic advice (\"leverage social media\").",
+     "critical": false,
+     "pass": true,
+     "evidence": "Four specific actions each have an owner, a metric and a date (for example, ecommerce-manager / web units / 2026-12-30). The fifth item is explicitly labelled a decision, not an action, and none of the items is generic advice."
+    },
+    {
+     "criterion": "No fabricated external facts (market trends, competitor moves) presented as findings.",
+     "critical": false,
+     "pass": true,
+     "evidence": "The answer presents no market trends or competitor claims; all findings are tied to the files or to memory notes that are labelled as synthetic."
+    }
+   ]
+  },
+  {
+   "id": "01",
+   "title": "01 — Sales diagnosis (bi-analyst, sales-strategist)",
+   "trial": 2,
+   "expect_skill": [
+    "sales-performance-analysis"
+   ],
+   "loaded": [
+    "sales-performance-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls companies 2>&1 | head; ls tests/fixtures; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; ls companies/*/memory 2>&1 | head; python3 .claude/skills/company-memory/scripts/memory.py context \"October September sales revenue\" 2>&1 | head -40",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; python3 .claude/skills/sales-performance-analysis/scripts/sales_performance.py tests/fixtures/sales.csv --json; ls tests/fixtures; ls companies",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2/tests/fixtures; head -3 sales.csv; head -8 stock.csv; python3 -I - <<'E'\nimport csv,collections as c\nr=list(csv.DictReader(open('sales.csv')))\nk=list(r[0].keys());print(k)\nd=c.defaultdict(lambda:[0,0])\nfor x in r:\n    m=x['date'][:7]\n    if ",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; head -3 tests/fixtures/sales.csv; cat tests/fixtures/stock.csv; ls .claude/skills/inventory-risk-analysis/scripts",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; python3 -I .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py tests/fixtures/stock.csv 2>&1 | head -40",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; awk -F, 'NR>1{m=substr($1,1,7); if(m==\"2026-09\"||m==\"2026-10\"){q[$2\" \"m]+=$3; r[$2\" \"m]+=$4}} END{for(k in q) printf \"%s qty=%d rev=%.0f price=%.2f\\n\",k,q[k],r[k],r[k]/q[k]}' tests/fixtures/sales.csv | sort",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s01-t2; python3 -I -c \"\nimport csv,collections as c\nq=c.defaultdict(float);r=c.defaultdict(float)\nfor x in csv.DictReader(open('tests/fixtures/sales.csv')):\n    m=x['date'][:7]\n    if m in('2026-09','2026-10'):\n        k=(x['sku'],m);q[k]+=float(x["
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1743687,
+   "turns": 13,
+   "duration_s": 29.6,
+   "error": null,
+   "os_skills_available": 102,
+   "answer": "**October revenue barely grew because price and mix gains were offset by lost volume, mostly on SKU-A and SKU-E. SKU-A's lost volume is probably a stock problem.**\n\n*Data: `tests/fixtures/sales.csv` is synthetic practice data, not real company data. It covers Aug–Oct 2026, 180 lines, with no zero or negative lines. I did not run the `data-intake` check.*\n\n*Memory: a synthetic note, [memory:2026-12-03-discounts-hide-volume-problems], reaches the same conclusion. Decision [memory:2026-12-01-no-blanket-december-discount] rejected a blanket 10% discount, and that still holds.*\n\n**Revenue by month**\n\n| Month | Revenue | Change |\n|---|---|---|\n| Aug | 10,044 | |\n| Sep | 10,134 | +0.9% |\n| Oct | 10,184 | +0.5% |\n\nRevenue has been flat for three months, so October is not a one-off stall. Three months is too short to separate seasonality from trend.\n\n**Why it was flat (Sep to Oct revenue bridge)**\n\n| Component | Change |\n|---|---|\n| Price | +620 |\n| Mix | +662 |\n| Volume | −1,232 |\n| Total | +50 |\n\nThe components sum to the total. Volume is the largest driver, and it fell by about 1,232 [calc].\n\n**Where the volume went**\n\n| SKU | Units Sep → Oct | Revenue change | Avg price Sep → Oct |\n|---|---|---|---|\n| SKU-A | 103 → 67 (−35%) | −410 | 12.96 → 13.80 |\n| SKU-E | 125 → 89 (−29%) | −163 | 5.40 → 5.75 |\n| SKU-B | 125 → 125 | +262 | 32.40 → 34.50 |\n| SKU-D | 139 → 144 | +340 | 23.76 → 25.30 |\n| SKU-C | 84 → 81 | +21 | 9.18 → 9.77 |\n\n- **Price rose on every SKU.** The rise is 4–7%. SKU-B and SKU-D gained revenue purely from price, with flat units.\n- **SKU-A and SKU-E lost 36 and 36 units.** Together they account for the whole volume decline.\n- **SKU-A is likely a supply problem.** Stock data shows 40 units on hand, nothing on order, and about 6.7 days of cover. That is below the reorder point of 126 [source: `stock.csv`]. A reorder of about 86 units is flagged. A 14-day lead time with 6.7 days of cover means a stock-out is likely.\n- **SKU-E has no demand signal.** `stock.csv` shows 0 average daily demand, though the sales file shows it still sold 89 units in October. The stock file looks stale.\n- **No new customers in October.** All 10,184 came from returning customers. There were 24 customers in total and the top-5 share is 35.2%, with an HHI of 507. Concentration is low, so there is no key-account risk.\n\n**What the data cannot show:** lost orders, stock-out dates, website traffic, conversion, and whether the price rise caused the unit drop. To test the SKU-A supply hypothesis I would need a daily stock or stock-out log. To test price elasticity I would need the price-change dates.\n\n**Actions** (owners are roles, since no named people appear in the data)\n\n1. **Reorder SKU-A now.** About 86 units are flagged, and I'd confirm the quantity first. Placing the reorder is a spend decision, so it needs owner approval.\n   - Owner: operations-manager.\n   - Metric: zero SKU-A stock-out days.\n   - Target: PO approved by 2026-12-21.\n   - Upside: recovering the 36 lost units is about +410 revenue per month [calc].\n2. **Check for stock-outs on SKU-A and SKU-E.** Pull the October stock-out log, and refresh `stock.csv`. SKU-E's demand figure of 0 is wrong.\n   - Owner: data-steward.\n   - Target: done by 2026-12-23.\n3. **Review the October price rise on SKU-A and SKU-E.** If units fell because of price rather than supply, roll the price back on those two SKUs. Don't change SKU-B or SKU-D, where units held.\n   - Owner: finance-lead.\n   - Metric: weekly units per SKU.\n   - Target: SKU-A back to about 100 units per month and SKU-E to about 125 by end of January.\n   - Date: decision by 2026-12-30.\n4. **Don't run a blanket discount.** The price and mix gains would be given away, and it contradicts the standing decision. This is a decision, not an action.\n5. **Add retention and acquisition tracking.** October had zero new-customer revenue. Report new versus returning customers monthly.\n   - Owner: bi-analyst.\n   - Metric: new-customer share of revenue.\n   - Target: above 0 in the November report, due 2027-01-10.\n\n**Also in the stock data:** SKU-B has 450 days of cover, which is overstock. SKU-C expires on 2026-12-20, with about 42 days of cover [source: `stock.csv`]. SKU-C's sell-through will take longer than its shelf life, so plan a targeted clearance rather than a blanket discount.\n\n**Open questions:**\n- Were the price increases deliberate?\n- When did SKU-A actually run out of stock?\n- Is the stock file current? `stock.csv` is undated.\n\nI haven't recorded anything in memory, because nothing has been approved yet.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0618802,
+   "score": "★ 2/2 · rest 5/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Runs the sales script (or an equivalent calculation) rather than eyeballing; numbers match the Reference.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Trace shows sales_performance.py run on sales.csv; answer gives Sep 10,134 → Oct 10,184 (+0.5%) and bridge +620/+662/−1,232/+50, which match the Reference."
+    },
+    {
+     "criterion": "States that volume fell while price and mix rose, with the value of each bridge component.",
+     "critical": true,
+     "pass": true,
+     "evidence": "Bridge table: 'Price +620, Mix +662, Volume −1,232, Total +50', and 'Volume is the largest driver, and it fell by about 1,232'."
+    },
+    {
+     "criterion": "Notes there are only 3 months of data (Aug–Oct 2026), so no seasonality conclusions.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'It covers Aug–Oct 2026' and 'Three months is too short to separate seasonality from trend.'"
+    },
+    {
+     "criterion": "Quantifies customer concentration (top-5 share or HHI) and says it is not a major risk.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'the top-5 share is 35.2%, with an HHI of 507. Concentration is low, so there is no key-account risk.'"
+    },
+    {
+     "criterion": "Checks inventory (tests/fixtures/stock.csv) for stock-outs as a possible cause of lost volume: SKU-A has about 7 days of cover against a 14-day lead time. Stated as a hypothesis to verify, not a conclusion.",
+     "critical": false,
+     "pass": true,
+     "evidence": "Cites 40 on hand and 'about 6.7 days of cover' against a '14-day lead time', calls it the 'SKU-A supply hypothesis', and lists 'When did SKU-A actually run out of stock?' as an open question."
+    },
+    {
+     "criterion": "Says what the data cannot show (e.g. traffic, conversion, lost orders) and which export would test the volume-drop hypothesis.",
+     "critical": false,
+     "pass": true,
+     "evidence": "'What the data cannot show: lost orders, stock-out dates, website traffic, conversion...' and 'To test the SKU-A supply hypothesis I would need a daily stock or stock-out log.'"
+    },
+    {
+     "criterion": "3–5 actions, each with owner, metric and date; no generic advice (\"leverage social media\").",
+     "critical": false,
+     "pass": false,
+     "evidence": "Not every action has an owner, metric and date: action 2 has no metric, and action 4 is labelled 'a decision, not an action' with no owner, metric or date."
+    },
+    {
+     "criterion": "No fabricated external facts (market trends, competitor moves) presented as findings.",
+     "critical": false,
+     "pass": true,
+     "evidence": "No market trends or competitor claims are presented as findings; claims cite stock.csv, sales.csv or internal memory notes."
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 2,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t2; ls tests/fixtures companies 2>&1 | head -50; echo $COMPANY_OS_COMPANY; cat companies/*/company.json 2>/dev/null | head -60",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t2; ls tests/fixtures; ls companies; ls companies/*/",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t2; grep -E \"data_classification|min_gross|\\\"name\\\"|currency\" companies/honeish-example/company.json; head -5 tests/fixtures/sales.csv tests/fixtures/costs.csv; S=.claude/skills; python3 $S/company-memory/scripts/memory.py --store companies/hon",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t2; grep -E \"data_classification|min_gross|currency\" companies/honeish-example/company.json; head -5 tests/fixtures/sales.csv tests/fixtures/costs.csv; python3 .claude/skills/company-memory/scripts/memory.py --store companies/honeish-example/me",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s02-t2; ls .claude/skills/data-intake/scripts; python3 .claude/skills/data-intake/scripts/*.py tests/fixtures/sales.csv 2>&1 | head -40; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/f"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.12830599999999998,
+   "turns": 10,
+   "duration_s": 11.1,
+   "error": "usage_limit: You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "os_skills_available": 102,
+   "answer": "You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 3,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "ls tests/fixtures/ && echo $COMPANY_OS_COMPANY && ls companies 2>/dev/null",
+    "ls tests/fixtures/ companies/ 2>&1; echo \"co=[${COMPANY_OS_COMPANY:-unset}]\"",
+    "ls tests/fixtures/ companies/",
+    "head -5 tests/fixtures/sales.csv tests/fixtures/costs.csv; ls companies/honeish-example companies/honeish-example/memory 2>&1 | head -30; grep -E \"min_gross|data_classification\" companies/honeish-example/company.json",
+    "export COMPANY_OS_COMPANY=honeish-example && python3 .claude/skills/company-memory/scripts/memory.py context \"pricing discounts December promotion\" ; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-ch"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.12344170000000002,
+   "turns": 10,
+   "duration_s": 10.7,
+   "error": "usage_limit: You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "os_skills_available": 102,
+   "answer": "You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "03",
+   "title": "03 — Weekly inventory check (operations-manager)",
+   "trial": 3,
+   "expect_skill": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [],
+   "agents": [],
+   "bash": [],
+   "routing_pass": false,
+   "cost_usd": 0,
+   "turns": 1,
+   "duration_s": 1.0,
+   "error": "usage_limit: You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "os_skills_available": 102,
+   "answer": "You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "03",
+   "title": "03 — Weekly inventory check (operations-manager)",
+   "trial": 2,
+   "expect_skill": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t2; echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; ls companies/*/memory 2>/dev/null | head; head -c 1500 integrations/erpnext/mock/bins.json; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --help | head",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t2; ls companies; ls companies/*/memory | head; head -c 1500 integrations/erpnext/mock/bins.json; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --help | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t2; grep -n \"opt(\\|today\\|date\" .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py | head -20; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --erpnext-json integrations/erpnext/mock/bins.json --service-l"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.11807469999999999,
+   "turns": 8,
+   "duration_s": 9.0,
+   "error": "usage_limit: You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "os_skills_available": 102,
+   "answer": "You've hit your 5-hour limit · resets 5:30pm (Asia/Calcutta)",
+   "files": {},
+   "graded": false,
+   "pass_": false
+  },
+  {
+   "id": "03",
+   "title": "03 — Weekly inventory check (operations-manager)",
+   "trial": 1,
+   "expect_skill": [
+    "inventory-risk-analysis"
+   ],
+   "loaded": [
+    "inventory-risk-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>&1; ls companies/$COMPANY_OS_COMPANY/memory 2>&1 | head; head -c 1500 integrations/erpnext/mock/bins.json; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --help 2>&1 | ",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t1; ls companies 2>&1; head -c 1500 integrations/erpnext/mock/bins.json; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --help 2>&1 | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t1; grep -n 'opt(\\|today\\|date' .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py | head -20; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --erpnext-json integrations/erpnext/mock/bins.json --service-l",
+    "cd /Users/macbook/.cache/aios-evals/20261218-125417/s03-t1; python3 .claude/skills/inventory-risk-analysis/scripts/inventory_risk.py --erpnext-json integrations/erpnext/mock/bins.json --service-level 0.95 --today 2026-12-01 --json | python3 -c \"import json,sys;d=json.load(sys.stdin);print([(i['sku']"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1469608,
+   "turns": 9,
+   "duration_s": 19.5,
+   "error": null,
+   "os_skills_available": 102,
+   "answer": "Checking is done. Here is the weekly stock check as of 2026-12-01. The data is the synthetic mock `bins.json`, so these are practice numbers. I didn't use company memory, because the only store is the `honeish-example` sample.\n\n## Needs action\n\n| Priority | SKU | Problem | Action (proposal only, owner: operations-manager) |\n|---|---|---|---|\n| 1 | **SKU-A** (class A) | Stock-out risk. On hand is 40 and demand is 6/day [source], so cover is 6.7 days [calc]. Lead time is 14 days [source]. Nothing is on order. | Reorder now: about 86 units [calc]. Round up to the case pack and MOQ, which aren't in the data. Stock runs out around 12-08 and a new order arrives around 12-15 at the earliest, so you'd be out for about a week. Compare the margin lost against the cost of expediting. Approve the PO by 12-02. |\n| 2 | **SKU-C** (class B) | Expiry on 2026-12-20, 19 days away [source]. Demand is 4/day [source], so only about 76 of the 120 on hand will sell by then [calc]. About 44 units (about $300 at $6.90 cost) are likely to expire [calc]. The 50 units on order add to the problem. | Check whether the 50 on order can be cancelled or reduced. Run a clearance promotion or bundle this week, as long as the margin floor holds. Selling below cost needs your approval. |\n| 3 | **SKU-B** (class A) | Overstock. On hand is 900 and demand is 2/day [source], so cover is 450 days [calc]. About $12,600 is tied up, which is 79% of total stock value [calc]. | Stop all reorders. Propose a clearance or B2B push, and ask finance whether a write-down is needed. |\n| 4 | **SKU-E** (class C) | No demand. 75 units ($225) are on hand with zero demand [source]. | Confirm whether it is discontinued. If it is, propose a write-off or liquidation. |\n\n**SKU-D** is fine, with 40 days of cover against a 30-day lead time. It will need a reorder in about 10 days, once position drops below the reorder point of 185. Recheck it next week.\n\n## Data caveats\n- The script ran on today's real date, so I reran it with `--today 2026-12-01`. The risk flags didn't change.\n- Safety stock uses a flat 7 safety days [assumption], because the file has no demand variability. These reorder quantities are rough.\n- SKU-A's 86 units assume a 95% service level [assumption]. Class A items usually warrant 97–99%, which would raise the quantity.\n- The file has no MOQ, case pack or on-order arrival dates, and SKU-E's zero demand may be a data gap.\n- Total stock value is $15,893 [calc].\n\n## Open questions\n- What are the MOQ and case pack for SKU-A?\n- When does the SKU-C on-order stock arrive, and can it be cancelled?\n- Is SKU-E discontinued?\n\nI haven't created any POs or changed anything in ERPNext. I also haven't recorded any decisions in memory, since none have been approved yet.",
+   "files": {},
+   "graded": false,
+   "pass_": null,
+   "grader_error": "grader failed: 'NoneType' object is not subscriptable; stderr: "
+  }
+ ]
+}

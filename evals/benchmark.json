@@ -1,0 +1,13 @@
+{
+  "_comment": "Fixed token benchmark (Phase 8). Same tasks, model and permissions before and after a change. business = scratch company project (setup_eval); dev = copy of this repository (developer CLAUDE.md included). `expect` is a substring the answer must contain (sanity check, not a quality grade).",
+  "model": "sonnet",
+  "tasks": [
+    {"id": "start", "mode": "business", "prompt": "Reply with the single word OK.", "max_turns": 1, "expect": "OK"},
+    {"id": "b-stock", "mode": "business", "prompt": "Do the weekly stock check from integrations/erpnext/mock/bins.json (today is 2026-12-01). What needs action?", "expect": "SKU"},
+    {"id": "b-sales", "mode": "business", "prompt": "Our October revenue barely grew versus September. Using tests/fixtures/sales.csv, tell me why and what to do.", "expect": "volume"},
+    {"id": "b-support", "mode": "business", "prompt": "Draft a reply to customer #1043: 'Jar arrived cracked, honey everywhere. Photo attached.'", "expect": "#1043"},
+    {"id": "d-validate", "mode": "dev", "prompt": "Run the repository validator and tell me how many errors and warnings it reports. Change nothing.", "expect": "warning"},
+    {"id": "d-locate", "mode": "dev", "prompt": "Which skill and script calculate inventory safety stock in this repository? Give the file paths only. Change nothing.", "expect": "inventory_risk.py"},
+    {"id": "d-explain", "mode": "dev", "prompt": "In two sentences: how does an installed skill find the repository's orchestrate.py? Change nothing.", "expect": "os_run"}
+  ]
+}

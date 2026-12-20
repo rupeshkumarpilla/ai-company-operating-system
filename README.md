@@ -10,13 +10,14 @@ integrations and business automation capabilities — built for **Claude Code**,
 
 | Area | Contents |
 |---|---|
-| `skills/` | 79 skills in 13 departments — 63 vendored from licensed open-source repos (with provenance), 16 original |
-| `agents/` | 21 agents — 17 original department/specialist agents, 4 reused (MIT); 70 org-chart roles mapped in `catalog/roles.json` |
+| `skills/` | 84 skills in 13 departments — 63 vendored from licensed open-source repos (with provenance), 21 original (incl. company memory, data intake, store operations, support replies) |
+| `agents/` | 27 agents — 23 original, 4 reused (MIT), each on a model tier (`catalog/model-policy.json`); 70 org-chart roles mapped in `catalog/roles.json` |
 | `workflows/` | 17 JSON workflows with inputs, steps, dependencies, approval gates, failure handling, verification |
 | `integrations/` | 14 integration specs (GitHub, Claude Code, browser, Figma, Blender, ERPNext, GA4, Search Console, CRM, social, email, ecommerce, accounting, local data) |
 | `companies/` | Company config template, schema, and a synthetic HONEISH example |
 | `catalog/` | Researched repositories, skills, agents, licences, integrations, routing, external (non-vendored) skills |
-| `scripts/` | Planner, installer, importer, catalog/doc builders, company config tool (Python stdlib only) |
+| `scripts/` | Planner, installer, doctor, eval runner, importer, catalog/plugin/doc builders, company config tool (Python stdlib only) |
+| `.claude-plugin/`, `commands/`, `hooks/` | Claude Code plugin `company-os`: manifest, marketplace, 4 commands, SessionStart routing hook |
 | `tests/` | Repository validator + 10 end-to-end scenarios on synthetic data and a mock ERPNext |
 | `docs/` | Architecture, installation, operating guide, permissions & governance, integrations, department guides |
 
@@ -32,22 +33,31 @@ python3 scripts/orchestrate.py plan "Increase company sales" --company companies
 ```
 See `examples/increase-sales-run.md` for a full synthetic walk-through.
 
-## Quick start (later, on your Mac)
-`docs/installation/claude-code.md` — clone, validate, install into a **project** `.claude/` folder, configure a
-company, connect integrations read-only.
+## Install
+As a plugin (namespaced `company-os:`, recommended):
+```
+/plugin marketplace add rupeshkumarpilla/ai-company-operating-system
+/plugin install company-os@company-os
+```
+or into one project's `.claude/` with `python3 scripts/install.py --target <project>/.claude`.
+Then `/company-os:doctor`. Details, company setup and integrations: `docs/installation/claude-code.md`.
 
 ## Expert standard (Phase 2)
 Every original skill and agent follows `docs/quality/expert-standard.md`: explicit method with formulas,
 decision rules, quality bar, failure modes and output spec (skills); mandate, operating principles,
 standards of evidence, self-review and escalation rules (agents). The validator enforces the structure;
-`evals/` holds 8 judgment scenarios with rubrics to run in Claude Code.
+`evals/` holds 8 judgment scenarios with rubrics and 16 routing prompts; `scripts/run_evals.py` runs them headless
+in Claude Code (code-graded routing, model-graded rubrics, pass@k).
 
 ## Quality gates
 ```bash
 python3 tests/validate.py               # structure, licences, duplicates, workflows, integrations, secrets, links, docs
 python3 -m unittest discover -s tests -v
+python3 scripts/build_plugin.py --check  # plugin manifests match the repository
+claude plugin validate .                 # official plugin check (needs the claude CLI)
+python3 scripts/run_evals.py --suite all # live evals (uses Claude usage; needs a logged-in claude CLI)
 ```
-CI runs both on every push and pull request.
+CI runs the first three on every push and pull request.
 
 ## Governance
 Least privilege, human approval gates, no secrets in the repo, synthetic data only — see `SECURITY.md` and

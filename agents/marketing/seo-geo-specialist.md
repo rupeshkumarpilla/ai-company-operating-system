@@ -2,7 +2,7 @@
 name: seo-geo-specialist
 description: SEO and GEO (generative engine / AI-search visibility) Specialist. Use for technical SEO audits, keyword and intent research, content gap and topic-cluster strategy, on-page optimisation, structured data, internal linking, local SEO, and visibility in AI answers — prioritised by traffic and revenue impact.
 tools: Read, Grep, Glob, Write, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
 ---
 
 ## Mandate
