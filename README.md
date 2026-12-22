@@ -10,7 +10,7 @@ integrations and business automation capabilities — built for **Claude Code**,
 
 | Area | Contents |
 |---|---|
-| `skills/` | 84 skills in 13 departments — 63 vendored from licensed open-source repos (with provenance), 21 original (incl. company memory, data intake, store operations, support replies) |
+| `skills/` | 84 skills in 12 departments plus `shared` (used by all) — 63 vendored from licensed open-source repos (with provenance), 21 original (incl. company memory, data intake, store operations, support replies) |
 | `agents/` | 27 agents — 23 original, 4 reused (MIT), each on a model tier (`catalog/model-policy.json`); 70 org-chart roles mapped in `catalog/roles.json` |
 | `workflows/` | 17 JSON workflows with inputs, steps, dependencies, approval gates, failure handling, verification |
 | `integrations/` | 14 integration specs (GitHub, Claude Code, browser, Figma, Blender, ERPNext, GA4, Search Console, CRM, social, email, ecommerce, accounting, local data) |

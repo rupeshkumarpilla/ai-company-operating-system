@@ -74,6 +74,8 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] 4.9 Fix 02 (discount: flag SKUs whose margin falls below the floor) and 06 (idea: restate as a testable hypothesis)
       on Sonnet, then re-run those two at k=3 → both pass 3/3 (`evals/RESULTS.md`)
 - [x] 4.10 Grader: retry once when it returns fewer verdicts than criteria (02 trial 1)
+- [x] 4.11 Ledger checks deliverables: `done` needs each declared output file in `out/<run-id>/` (non-empty) and records sha256
+- [x] 4.12 Department count corrected: 12 departments plus `shared` skills (README, PROJECT_UNDERSTANDING)
 
 ## Phase 3 — Depth
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)

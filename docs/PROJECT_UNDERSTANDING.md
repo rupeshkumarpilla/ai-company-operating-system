@@ -7,7 +7,7 @@ Complements `docs/architecture/overview.md` (design intent) and `PROGRESS.md` (h
 
 ## 1. Executive overview
 A Claude Code capability library "organised like a company": business skills and specialist agents grouped into
-13 departments, a company orchestrator that turns an objective into a gated plan, JSON workflows, integration
+12 departments (plus shared skills), a company orchestrator that turns an objective into a gated plan, JSON workflows, integration
 specs, a company-profile system that keeps company data separate from reusable capabilities, a file-based company
 memory, and an evaluation harness. It runs inside Claude Code (as a plugin or copied into a project's `.claude/`);
 it has no server, database or deployment of its own. Deterministic numbers come from small stdlib-Python scripts;
