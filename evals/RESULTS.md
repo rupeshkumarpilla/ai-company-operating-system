@@ -17,6 +17,7 @@ full per-run tables in `runs/<date>-<label>/summary.md`. Model: Claude Code defa
 | 2026-12-18 | sonnet-2 | — | 4/9 (Sonnet) | Pass: 02, 03, 06, 09. Fail: 01, 04, 05, 07, 08 → judgment work stays on Opus |
 | 2026-12-18 | sonnet-3 (01,04,05,07,08,10,r20,r21) | 2/2 | 6/6 (Sonnet) | After "Answer must include" checklists |
 | 2026-12-18 | sonnet-k3 | **21/21 pass^3** (Sonnet) | incomplete | Usage limit stopped scenarios after 9 trials; 01 failed once (★ script not run) in trial 3 |
+| 2026-12-22 | phase4-k3 (`runs/2026-12-22-phase4-k3/`) | — | **pass^3 8/10** (Sonnet, 30 trials) | Majority-of-3 grading on borderline results. Pass 3/3: 01, 03, 04, 05, 07, 08, 09, 10. Fail 3/3: **02** (★ misses the SKU-C margin flag), **06** (★ does not restate the idea as a testable hypothesis). 02 trial 1: grader returned 1 of 7 verdicts (counted as not graded). Cost $5.22 agents + $2.30 grading; 10 of 30 results were re-graded as borderline |
 
 ## Per scenario (latest)
 | Scenario | Latest score | Run |
