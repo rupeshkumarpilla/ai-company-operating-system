@@ -10,6 +10,7 @@ Usage:
   run_ledger.py approve <run-id> <gate-id> --by NAME --quote "<the approver's words>"
   run_ledger.py done <run-id> <step-id> [--note TEXT]
   run_ledger.py skip <run-id> <step-id> --note REASON
+  run_ledger.py verify <run-id> <step-id> --verifier NAME --verdict pass|fail [--note TEXT]
   run_ledger.py status <run-id> [--json]
   run_ledger.py list
 
@@ -111,6 +112,7 @@ def approve(run, gate_id, by, quote):
         raise SystemExit("approval must quote the approver's words (--quote)")
     run["gates"][gate_id]["approval"] = {"by": by.strip(), "quote": quote.strip(), "at": now()}
     run["events"].append({"at": now(), "event": "approve", "gate": gate_id, "by": by.strip()})
+    emit_ops("approval", run=run["id"], gate=gate_id, by=by.strip())
 
 
 def finish(run, step_id, status, note=None):
@@ -134,6 +136,7 @@ def finish(run, step_id, status, note=None):
     if note:
         s["note"] = note
     run["events"].append({"at": now(), "event": status, "step": step_id})
+    emit_ops("step", run=run["id"], step=step_id, step_agent=s["agent"], status=status)
 
 
 def output_evidence(out_dir: Path, step_id, outputs):
@@ -151,6 +154,49 @@ def output_evidence(out_dir: Path, step_id, outputs):
     if problems:
         raise SystemExit(f"step {step_id} has no deliverable in {root}: {', '.join(problems)}")
     return evidence
+
+
+def verify(run, step_id, verifier, verdict, note=None):
+    """Independent check of a done step. The agent that did the step can never verify it.
+
+    pass -> the step counts as verified work (SLOs, promotion, outcomes use only these);
+    fail -> the step goes back to pending and must be redone and verified again.
+    """
+    steps = run["steps"]
+    if step_id not in steps:
+        raise SystemExit(f"unknown step {step_id!r}; steps: {sorted(steps)}")
+    s = steps[step_id]
+    if s["status"] != "done":
+        raise SystemExit(f"step {step_id} is {s['status']}; only done steps can be verified")
+    v = (verifier or "").strip()
+    if not v or v.lower() in NOT_HUMAN or v.split(":")[-1] == s["agent"]:
+        raise SystemExit(f"step {step_id} needs a verifier other than {s['agent']} (an agent or a person)")
+    if verdict not in ("pass", "fail"):
+        raise SystemExit("verdict must be pass or fail")
+    if verdict == "fail" and not (note or "").strip():
+        raise SystemExit("a failed verification needs --note with what is wrong")
+    if (s.get("verification") or {}).get("verdict") == "pass":
+        raise SystemExit(f"step {step_id} is already verified as passing")
+    rec = {"by": v, "verdict": verdict, "note": note, "at": now()}
+    s.setdefault("verifications", []).append(rec)
+    s["verification"] = rec
+    if verdict == "fail":
+        s["status"] = "pending"
+        s.pop("evidence", None)
+    run["events"].append({"at": now(), "event": f"verify-{verdict}", "step": step_id, "by": v})
+    emit_ops("verify", run=run["id"], step=step_id, step_agent=s["agent"], verifier=v, verdict=verdict,
+             session=os.environ.get("CLAUDE_CODE_SESSION_ID"))
+
+
+def emit_ops(type_, **fields):
+    """Mirror a ledger event into the command centre's event log, when the command centre is enabled."""
+    try:
+        from opsc import store
+        ops = store.ops_dir()
+        if ops is not None and (ops.is_dir() or os.environ.get("COMPANY_OS_OPS")):
+            store.append(ops, type_, **fields)
+    except Exception as e:  # the ledger must work without the command centre
+        print(f"note: command centre not updated: {e!r}", file=sys.stderr)
 
 
 def summary(run):
@@ -172,6 +218,9 @@ def main(argv=None):
     p.add_argument("--out-dir", help="where the run's deliverables are written (default out/<run-id>)")
     p = sub.add_parser("approve"); p.add_argument("run"); p.add_argument("gate")
     p.add_argument("--by", required=True); p.add_argument("--quote", required=True)
+    p = sub.add_parser("verify"); p.add_argument("run"); p.add_argument("step")
+    p.add_argument("--verifier", required=True); p.add_argument("--verdict", required=True, choices=["pass", "fail"])
+    p.add_argument("--note")
     for name in ("done", "skip"):
         p = sub.add_parser(name); p.add_argument("run"); p.add_argument("step"); p.add_argument("--note")
     p = sub.add_parser("status"); p.add_argument("run"); p.add_argument("--json", action="store_true")
@@ -193,6 +242,8 @@ def main(argv=None):
     run = json.loads(path.read_text(encoding="utf-8"))
     if a.cmd == "approve":
         approve(run, a.gate, a.by, a.quote)
+    elif a.cmd == "verify":
+        verify(run, a.step, a.verifier, a.verdict, a.note)
     elif a.cmd in ("done", "skip"):
         finish(run, a.step, "done" if a.cmd == "done" else "skipped", a.note)
     if a.cmd != "status":

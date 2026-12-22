@@ -14,6 +14,8 @@ companies/*/memory/index.json
 companies/*/memory/graphify-out/
 # Workflow run ledgers (scripts/run_ledger.py) are business records
 companies/*/runs/
+# Command centre activity log, registry, incidents and reports (scripts/command_centre.py)
+companies/*/ops/
 !companies/_template/**
 # Local / generated
 __pycache__/

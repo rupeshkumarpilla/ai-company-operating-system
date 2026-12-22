@@ -77,6 +77,19 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] 4.11 Ledger checks deliverables: `done` needs each declared output file in `out/<run-id>/` (non-empty) and records sha256
 - [x] 4.12 Department count corrected: 12 departments plus `shared` skills (README, PROJECT_UNDERSTANDING)
 
+## Phase 5 — Command centre (2026-12-22)
+- [x] Event stream: plugin hook (`hooks/ops_hook.py`) records tool calls per agent, agent start/stop, token use from
+      transcripts, gate decisions; hash-chained `companies/<slug>/ops/events.jsonl` (git-ignored); prompt text not stored
+- [x] Policy gate on every tool call: kill switch (agent, department, all), authority A0–A4 per tool, daily token budgets
+- [x] Independent verification in `run_ledger.py verify` (no self-verification; a fail reopens the step)
+- [x] Incidents with severity 1–3, root cause, consequences only for agent fault, close needs fix + eval case
+- [x] SLOs (breach opens an incident), promotion ladder (verified work + a person), outcomes (verified + evidence)
+- [x] Status page and task trace (static HTML), weekly brief, audit pack, handover pack, skills-gap radar
+- [x] Shadow tests (`scripts/shadow.py`, eval skills overlay) and canary rollout gated on a shadow result
+- [x] Verified live in Claude Code (Haiku): events attributed to the subagent with token use; a paused agent's
+      tool call was refused by the hook and the department showed red; audit chain intact. 44 unit tests (13 from a code review)
+- [ ] Owner decisions D1–D11 (assessment session): whether and how the HONEISH backend imports this event log
+
 ## Phase 3 — Depth
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)
 - [ ] Development department: evaluate wshobson/agents and obra/superpowers as installed plugins
