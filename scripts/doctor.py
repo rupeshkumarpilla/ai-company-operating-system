@@ -181,7 +181,7 @@ def check_company():
         return
     try:
         import company_config
-        problems = company_config.validate(json.loads(cfg.read_text()))
+        problems = company_config.validate(json.loads(cfg.read_text()), in_repo=company_config.is_in_repo(cfg))
     except Exception as e:  # report, never crash the doctor
         fail(f"company {slug}: cannot validate ({e})")
         return
