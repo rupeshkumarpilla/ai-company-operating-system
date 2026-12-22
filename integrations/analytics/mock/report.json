@@ -1,0 +1,18 @@
+{
+  "_comment": "SYNTHETIC GA4 runReport response for offline tests. Not HONEISH data.",
+  "dimensionHeaders": [{"name": "date"}, {"name": "sessionDefaultChannelGroup"}],
+  "metricHeaders": [{"name": "sessions", "type": "TYPE_INTEGER"}, {"name": "keyEvents", "type": "TYPE_FLOAT"},
+                    {"name": "purchaseRevenue", "type": "TYPE_CURRENCY"}],
+  "rows": [
+    {"dimensionValues": [{"value": "20261003"}, {"value": "Organic Search"}],
+     "metricValues": [{"value": "420"}, {"value": "9"}, {"value": "216.5"}]},
+    {"dimensionValues": [{"value": "20261003"}, {"value": "Paid Social"}],
+     "metricValues": [{"value": "310"}, {"value": "4"}, {"value": "88"}]},
+    {"dimensionValues": [{"value": "20261004"}, {"value": "Organic Search"}],
+     "metricValues": [{"value": "390"}, {"value": "7"}, {"value": "151.25"}]},
+    {"dimensionValues": [{"value": "20261004"}, {"value": "Direct"}],
+     "metricValues": [{"value": "150"}, {"value": "3"}, {"value": "60"}]}
+  ],
+  "rowCount": 4,
+  "metadata": {"currencyCode": "EUR", "timeZone": "Europe/Berlin"}
+}

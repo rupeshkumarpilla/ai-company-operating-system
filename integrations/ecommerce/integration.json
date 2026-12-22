@@ -43,7 +43,7 @@
     "Price and product changes require approval",
     "Customer PII stays in the store; analyse aggregates"
   ],
-  "status": "documented",
+  "status": "tested-mock (Shopify-shaped orders -> sales rows via integrations/ecommerce/adapter.py, checked end to end against synthetic data in integrations/ecommerce/mock; no live store connection tested)",
   "paid_requirements": "platform subscription",
   "risk": "high",
   "write_actions_require_approval": true,

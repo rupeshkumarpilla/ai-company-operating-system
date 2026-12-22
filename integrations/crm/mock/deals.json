@@ -1,0 +1,10 @@
+{
+  "_comment": "SYNTHETIC HubSpot-shaped deals for offline tests. Not HONEISH data. One deal has no amount; one uses a custom stage id.",
+  "results": [
+    {"id": "9001", "properties": {"dealname": "Synthetic Deli A", "amount": "12000", "dealstage": "contractsent", "pipeline": "default", "createdate": "2026-09-01T08:00:00Z", "closedate": "2026-12-15T00:00:00Z"}},
+    {"id": "9002", "properties": {"dealname": "Synthetic Cafe B", "amount": "8000", "dealstage": "closedwon", "pipeline": "default", "createdate": "2026-08-10T08:00:00Z", "closedate": "2026-10-20T00:00:00Z"}},
+    {"id": "9003", "properties": {"dealname": "Synthetic Shop C", "amount": "5000", "dealstage": "closedlost", "pipeline": "default", "createdate": "2026-08-15T08:00:00Z", "closedate": "2026-10-01T00:00:00Z"}},
+    {"id": "9004", "properties": {"dealname": "Synthetic Hotel D", "amount": "", "dealstage": "qualifiedtobuy", "pipeline": "default", "createdate": "2026-11-02T08:00:00Z", "closedate": ""}},
+    {"id": "9005", "properties": {"dealname": "Synthetic Market E", "amount": "20000", "dealstage": "appointmentscheduled", "pipeline": "default", "createdate": "2026-11-10T08:00:00Z", "closedate": "2027-01-31T00:00:00Z"}}
+  ]
+}

@@ -1,6 +1,6 @@
 # Website analytics (GA4) integration
 
-**Status:** documented. A template here does **not** mean the integration is connected.
+**Status:** tested-mock (GA4 runReport response -> daily channel rows via integrations/analytics/adapter.py, against synthetic data in integrations/analytics/mock; no live property tested). A template here does **not** mean the integration is connected.
 
 ## Purpose
 Traffic, conversion and campaign performance.
@@ -35,3 +35,9 @@ none
 
 ## Risk level
 medium — see `docs/permissions/permission-model.md`.
+
+## Adapter (read-only)
+`python3 integrations/analytics/adapter.py report.json --csv traffic.csv`
+
+A GA4 `runReport` response with dimensions date + sessionDefaultChannelGroup and metrics sessions, keyEvents, purchaseRevenue. Warns when the report has an `(other)` row, is paged, or is sampled or thresholded.
+Tests: `tests/test_adapters.py` (synthetic mock in `mock/`).

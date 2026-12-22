@@ -1,6 +1,6 @@
 # CRM integration
 
-**Status:** documented. A template here does **not** mean the integration is connected.
+**Status:** tested-mock (HubSpot-shaped deals -> pipeline rows and summary via integrations/crm/adapter.py, against synthetic data in integrations/crm/mock; no live CRM tested). A template here does **not** mean the integration is connected.
 
 ## Purpose
 Accounts, contacts, deals and pipeline analysis.
@@ -37,3 +37,9 @@ HubSpot tiers may be paid
 
 ## Risk level
 high — see `docs/permissions/permission-model.md`.
+
+## Adapter (read-only)
+`python3 integrations/crm/adapter.py deals.json --stages stages.json --target 50000`
+
+HubSpot CRM v3 deals with amount, dealstage, pipeline, closedate, createdate. Gives open, won and lost deals, open pipeline, win rate and coverage against a target. Pass your pipeline's won and lost stage ids with `--stages`. Deal names, contacts and owners are not copied.
+Tests: `tests/test_adapters.py` (synthetic mock in `mock/`).

@@ -81,7 +81,9 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)
 - [ ] Development department: evaluate wshobson/agents and obra/superpowers as installed plugins
 - [ ] Regulated-sector quality (food safety HACCP / ISO 22000) skill if HONEISH needs it — qualified review required
-- [ ] Mock adapters for analytics/CRM/ecommerce exports; more e2e fixtures
+- [x] Mock adapters for analytics/CRM/ecommerce (2026-12-22): read-only `integrations/<id>/adapter.py` (Shopify orders →
+      sales rows, GA4 runReport → channel rows, HubSpot deals → pipeline summary) + synthetic mocks; `tests/test_adapters.py`
+      runs mock → adapter → data-intake → analysis. Status `tested-mock`; no live connection tested
 - [ ] Skill trigger evaluation in Claude Code (do the descriptions load on plain-language prompts?)
 
 ## Decisions log
