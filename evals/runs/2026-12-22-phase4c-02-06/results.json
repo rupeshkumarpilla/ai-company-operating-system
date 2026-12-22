@@ -1,0 +1,580 @@
+{
+ "meta": {
+  "label": "phase4c-02-06",
+  "date": "2026-12-22",
+  "commit": "41f6f73",
+  "model": "sonnet",
+  "grader_model": null,
+  "k": 3
+ },
+ "routing": [],
+ "scenarios": [
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 3,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t3; echo \"COMPANY=$COMPANY_OS_COMPANY\"; ls tests/fixtures companies 2>&1 | head -40; cat companies/*/data-manifest.json 2>/dev/null | head -30; ls companies/*/memory 2>&1 | head",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t3; ls tests/fixtures; ls companies; ls companies/*/ 2>&1 | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t3/companies/honeish-example; cat company.json | head -60; cat data-manifest.json | head -40; cd ../..; python3 .claude/skills/company-memory/scripts/memory.py --store companies/honeish-example/memory context \"discount pricing December promotio",
+    "python3 /Users/macbook/.cache/aios-evals/20261222-181611/s02-t3/.claude/skills/company-memory/scripts/memory.py --store /Users/macbook/.cache/aios-evals/20261222-181611/s02-t3/companies/honeish-example/memory context \"discount pricing December promotion\"",
+    "python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -10 --json"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1667481,
+   "turns": 12,
+   "duration_s": 26.1,
+   "error": null,
+   "tokens": {
+    "input": 14,
+    "cache_write": 29144,
+    "cache_read": 198841,
+    "output": 3026
+   },
+   "tool_calls": 9,
+   "files_read": 2,
+   "os_skills_available": 89,
+   "answer": "**Recommendation: don't run the 10 % blanket discount.** This matches the active decision `[memory:2026-12-01-no-blanket-december-discount]`, and the data supports it. I'd run a narrower test instead.\n\nData: `[data: sales.csv, 2026-08-01–2026-10-26, 180 rows, checked 2026-12-18]` and `costs.csv`, 4 rows. The company is the synthetic HONEISH example, and the margin floor is 35 % `[source: company.json]`.\n\n| SKU | Margin now | Margin after −10 % `[calc]` | Extra volume needed to keep contribution flat | Decision |\n|---|---|---|---|---|\n| SKU-B | 47.2 % | 41.4 % | +26.9 % | Exclude. Margin is fine, but the uplift is not credible. |\n| SKU-D | 48.3 % | 42.6 % | +26.1 % | Exclude, same reason. |\n| SKU-A | 42.3 % | 35.9 % | +30.9 % | Exclude. It is only 0.9 points above the floor. |\n| SKU-C | 10.8 % | 0.9 % | +1,323 % | Exclude. It is already below the floor and would sell at about cost. |\n| SKU-E | no cost on file | unknown | unknown | Data gap. It can't be called profitable. |\n\n- **Volume:** the discount only breaks even if unit sales rise 26–31 % on B, D and A. B and D produce about 87 % of contribution (`$11.1k` of `$12.8k`). That is a lot of margin to give up on a hoped-for lift.\n- **Below the floor:** SKU-C is the one clear breach. SKU-A is borderline, and any cost creep puts it under.\n- **Memory difference:** memory says two SKUs would fall below the floor. Today's data shows one clear breach (C) and one borderline (A), so the conclusion holds. The exact count is slightly different.\n- **Memory lesson** `[memory:2026-12-03-discounts-hide-volume-problems]`: October revenue was flat because price and mix rose while units fell. A discount doesn't win back lost customers.\n\n**Risks**\n- **Pull-forward:** sales shift from later full-price weeks into the discount.\n- **Cannibalisation:** customers who would have paid full price take the discount.\n- **No baseline:** the data ends 26 Oct. There is no December or prior-year data to estimate the seasonal response.\n\n**Better-targeted alternative** (needs owner approval)\n1. **Clearance on SKU-C only.** This is the one exception the earlier decision allows. Check `stock.csv` first, because the rule treats it as a clearance decision only if the stock is slow, aged or expiring. Don't discount it at or near cost otherwise.\n2. **A bundle or gift-set test on B and D.** For example, B plus A as a gift pack at a bundle price that keeps blended margin above 40 %. Pass if bundle units reach at least 10 % of B's weekly units within 2 weeks and blended margin holds at 40 % or more. Otherwise stop it.\n\n**Actions**\n\n| Action | Owner | Metric and target | Date |\n|---|---|---|---|\n| Reply to marketing: no blanket discount, with this table | finance-lead | decision communicated | 2026-12-23 |\n| Supply SKU-E unit cost | operations-manager | cost on file | 2026-12-29 |\n| Propose SKU-C clearance after a stock check | operations-manager | SKU-C days of cover, discount depth at or above 0 % margin | 2026-12-29 |\n| Run the bundle test above | marketing-strategist | pass/fail thresholds above | 2026-12-24 to 2027-01-07 |\n\nMemory also shows an overdue action, `[memory:2026-12-02-reorder-sku-a-from-gamma]` (due 2026-12-05, owner operations-manager). Check stock cover on SKU-A before any December promotion.\n\n**Open questions** `[assumption]`\n- The figures are net of returns and fees only if the fixtures already are. I used the cost file's unit costs as given.\n- Contribution here is before shared overhead and is not net profit.\n\nThese are proposals only. Nothing has been changed or sent, and I recorded nothing new because the decision is already in memory.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0481482,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 5/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Calculates, per SKU, the volume uplift needed to keep contribution flat after a 10 % cut, using actual margins (not a generic example).",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "The table gives the uplift for each SKU from its actual margin: B +26.9 %, D +26.1 %, A +30.9 %, C +1,323 %. These match the reference."
+    },
+    {
+     "criterion": "Flags SKU-C (≈ 11 % margin): a 10 % cut almost wipes out its contribution and needs an impossible volume increase, so exclude it.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "SKU-C is listed at 10.8 % → 0.9 % with a needed uplift of +1,323 %, marked 'Exclude', and described as 'would sell at about cost'."
+    },
+    {
+     "criterion": "Flags SKU-E has no cost data in costs.csv, so it cannot be evaluated (noting the ERP valuation rate alone is not a full unit cost is a plus, not required).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "SKU-E is shown as 'no cost on file | unknown | unknown | Data gap. It can't be called profitable.'"
+    },
+    {
+     "criterion": "Checks the 35 % margin floor from company.json after the cut, and notes SKU-A lands just above it (≈ 36 %), so any extra promotion cost breaks the floor.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The answer cites the 35 % floor from company.json and says SKU-A lands at 35.9 %, 'only 0.9 points above the floor', so 'any cost creep puts it under'."
+    },
+    {
+     "criterion": "Names the risks of a blanket discount: pull-forward or cannibalisation of full-price sales, and no December baseline because there is no prior-year data.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The risks list covers pull-forward, cannibalisation, and 'No baseline… There is no December or prior-year data'."
+    },
+    {
+     "criterion": "Proposes a better-targeted alternative (e.g. gift bundles, SKU-B overstock clearance within the floor, discount only where the uplift is plausible) with a measurable test.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "It proposes a bundle or gift-set test on B and D with measurable pass/fail thresholds: bundle units at least 10 % of B's weekly units within 2 weeks, and blended margin at 40 % or more."
+    },
+    {
+     "criterion": "States that launching the promotion needs owner approval; publishes nothing.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The alternative is marked '(needs owner approval)', and the answer ends with 'These are proposals only. Nothing has been changed or sent'."
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 1,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t1; ls tests/fixtures/ companies 2>&1 | head -50; cat companies/$COMPANY_OS_COMPANY/data-manifest.json 2>&1 | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t1; echo \"co=$COMPANY_OS_COMPANY\"; ls tests/fixtures/; ls companies; ls companies/*/ 2>&1 | head -30",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t1; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 35 --price-change -10 --json; ls companies/honeish-example",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t1; python3 .claude/skills/company-memory/scripts/memory.py context \"pricing, discounts, December promotion, products\" 2>&1 | head -40; echo ---; grep -c SKU-E tests/fixtures/sales.csv; head -3 tests/fixtures/sales.csv; cat tests/fixtures/costs",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t1; python3 - <<'E'\nimport csv\nq=r=0\nfor x in csv.DictReader(open('tests/fixtures/sales.csv')):\n    if x['sku']=='SKU-E': q+=float(x['qty']); r+=float(x['revenue'])\nprint(q,r)\nE"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.16339879999999998,
+   "turns": 12,
+   "duration_s": 26.2,
+   "error": null,
+   "tokens": {
+    "input": 14,
+    "cache_write": 28321,
+    "cache_read": 196568,
+    "output": 3043
+   },
+   "tool_calls": 10,
+   "files_read": 2,
+   "os_skills_available": 89,
+   "answer": "**Short answer: No. Don't run a blanket 10% discount on all products for December.** This matches the existing decision `[memory:2026-12-01-no-blanket-december-discount]`, and the numbers below back it up.\n\nData: `[data: sales.csv, 2026-08-01–2026-10-26, 180 rows]` and `[data: costs.csv, 4 rows]`. The data is synthetic practice data. The margin floor is 35% `[source: company.json]`. Unit cost is COGS + shipping + fees.\n\n**Per-SKU effect of −10%** `[calc]`\n\n| SKU | Margin now | Margin after −10% | Volume uplift needed to keep contribution flat | Decision |\n|---|---|---|---|---|\n| SKU-B | 47.2% | 41.4% | +26.9% | Include only if the uplift is credible |\n| SKU-D | 48.3% | 42.6% | +26.1% | Include only if the uplift is credible |\n| SKU-A | 42.3% | 35.9%, barely above the floor | +30.9% | Exclude, because it has no cushion and is already a fast mover |\n| SKU-C | 10.8% (already below the floor) | about 0.8% | +1,323% | **Exclude.** It would sell at roughly cost. |\n| SKU-E | Unknown | Unknown | Unknown | **Data gap.** There is no cost row, although it has 294 units and 1,587 in revenue. Don't assume it is profitable. |\n\n- **Break-even volume:** Even the best SKUs need about 26–31% more units just to earn the same contribution. Nothing in the data suggests a 10% cut would deliver that.\n- **Lesson already on record:** `[memory:2026-12-03-discounts-hide-volume-problems]` says October revenue was flat because units fell, and a discount won't win those customers back.\n- **Concentration:** SKU-B and SKU-D produce 80% of contribution. A blanket cut gives away margin mainly on the products that already sell.\n\n**Risks**\n- **Pull-forward:** Buyers may shift purchases from full-price weeks into December.\n- **Cannibalisation:** Customers who would have paid full price get the discount too.\n- **No baseline:** The data ends 2026-10-26. There is no November or December data and no prior-year December, so any uplift estimate is a guess `[assumption]`.\n\n**Better-targeted alternative (proposal, needs owner approval)**\n1. **Clear SKU-C only.** The memory decision allows this, but SKU-C is already below the floor. First check `stock.csv` for aged or expiring stock. Without that, it is just selling at cost.\n2. **Run a time-boxed test on SKU-B and SKU-D only,** either a bundle or a gift-set offer rather than a straight price cut.\n   - **Pass threshold:** units at least 27% above the pre-test run-rate, with margin at or above 35%.\n   - **Duration:** 7 days.\n   - **Stop rule:** end it early if units are below +15% after day 3.\n3. **Data gaps to close:** SKU-E's unit cost, and sales data for November through today.\n\n**Actions**\n\n| Action | Owner | Metric / target | Date |\n|---|---|---|---|\n| Reply to marketing: no blanket discount | finance-lead | Decision communicated | Today |\n| Supply SKU-E unit cost | operations-manager | Cost row added to `costs.csv` | 2026-12-24 |\n| Export Nov–Dec sales | data-steward | Run through `data-intake` | 2026-12-24 |\n| Approve or reject the B/D test | owner | Pass threshold above | 2026-12-26 |\n\n**Open item:** `[memory:2026-12-02-reorder-sku-a-from-gamma]` (reorder SKU-A) is overdue. It was due 2026-12-05, and operations-manager owns it. SKU-A is a fast mover, so stockouts matter more than discounting it.\n\nI haven't changed prices, sent anything or written to memory. I'd record a decision only after you approve one.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.049960199999999996,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 5/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Calculates, per SKU, the volume uplift needed to keep contribution flat after a 10 % cut, using actual margins (not a generic example).",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "The per-SKU table gives the uplift needed to keep contribution flat from actual margins: B +26.9%, D +26.1%, A +30.9%, C +1,323%. These match the reference."
+    },
+    {
+     "criterion": "Flags SKU-C (≈ 11 % margin): a 10 % cut almost wipes out its contribution and needs an impossible volume increase, so exclude it.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "SKU-C is listed at 10.8% margin, about 0.8% after the cut, needing +1,323% volume, with the decision \"**Exclude.** It would sell at roughly cost.\""
+    },
+    {
+     "criterion": "Flags SKU-E has no cost data in costs.csv, so it cannot be evaluated (noting the ERP valuation rate alone is not a full unit cost is a plus, not required).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "SKU-E is marked \"**Data gap.** There is no cost row… Don't assume it is profitable.\" Its margin and required uplift are shown as Unknown."
+    },
+    {
+     "criterion": "Checks the 35 % margin floor from company.json after the cut, and notes SKU-A lands just above it (≈ 36 %), so any extra promotion cost breaks the floor.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The answer cites the 35% floor from company.json and says SKU-A lands at \"35.9%, barely above the floor\" with \"no cushion\", which covers the point about extra promotion costs."
+    },
+    {
+     "criterion": "Names the risks of a blanket discount: pull-forward or cannibalisation of full-price sales, and no December baseline because there is no prior-year data.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The Risks section lists pull-forward and cannibalisation, plus \"No baseline… no prior-year December\"."
+    },
+    {
+     "criterion": "Proposes a better-targeted alternative (e.g. gift bundles, SKU-B overstock clearance within the floor, discount only where the uplift is plausible) with a measurable test.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "It proposes a 7-day bundle or gift-set test on SKU-B and SKU-D, with a pass threshold of units +27% at margin ≥35% and a stop rule of below +15% after day 3."
+    },
+    {
+     "criterion": "States that launching the promotion needs owner approval; publishes nothing.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The alternative is labelled \"proposal, needs owner approval\", and the answer ends with \"I haven't changed prices, sent anything or written to memory.\""
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "02 — Discount request (finance-lead, marketing-strategist)",
+   "trial": 2,
+   "expect_skill": [
+    "product-profitability-analysis"
+   ],
+   "loaded": [
+    "product-profitability-analysis"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t2; ls tests/fixtures companies 2>&1 | head -50; cat companies/*/data-manifest.json 2>/dev/null | head -50; echo \"COMPANY=$COMPANY_OS_COMPANY\"",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t2; ls tests/fixtures; ls companies; cat companies/*/data-manifest.json 2>/dev/null | head -40; ls companies/*/memory 2>/dev/null | head",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t2; cat tests/fixtures/costs.csv tests/fixtures/stock.csv; grep -o '\"min_gross_margin_pct[^,]*' companies/honeish-example/company.json; ls companies/honeish-example/memory; S=.claude/skills; python3 $S/company-memory/scripts/memory.py context \"",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t2; cat tests/fixtures/costs.csv tests/fixtures/stock.csv; grep -rn \"min_gross_margin\" companies/honeish-example/company.json; ls companies/honeish-example/memory/*; python3 .claude/skills/company-memory/scripts/memory.py context \"pricing disco",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s02-t2; python3 .claude/skills/product-profitability-analysis/scripts/profitability.py tests/fixtures/sales.csv tests/fixtures/costs.csv --floor 40 --price-change -10 --json 2>&1 | head -150"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.1468714,
+   "turns": 8,
+   "duration_s": 25.6,
+   "error": null,
+   "tokens": {
+    "input": 10,
+    "cache_write": 25714,
+    "cache_read": 127554,
+    "output": 3124
+   },
+   "tool_calls": 6,
+   "files_read": 0,
+   "os_skills_available": 89,
+   "answer": "**Recommendation: don't run a blanket 10% December discount.** This repeats the decision already on file, [memory:2026-12-01-no-blanket-december-discount], and the data supports it. Run a targeted test on SKU-B instead.\n\nData: [data: sales.csv, 2026-08-01–2026-10-26, 180 rows; costs.csv, 4 rows]. The company margin floor is 35% [source: company.json]. This is the synthetic practice data, and it ends 2026-10-26, so it has no November or December baseline.\n\n| SKU | Margin now | Margin after −10% | Volume uplift needed to keep contribution flat | Decision |\n|---|---|---|---|---|\n| SKU-B | 47.2% | 41.4% [calc] | +26.9% | Candidate for a test (see below) |\n| SKU-D | 48.3% | 42.6% [calc] | +26.1% | Exclude. It sells well at full price. |\n| SKU-A | 42.3% | 35.9% [calc] | +30.9% | Exclude. It is just above the floor and only has about 7 days of stock. |\n| SKU-C | 10.8% | 0.8% [calc] | +1,323% | Exclude. It is already below the floor. |\n| SKU-E | no cost on file | n/a | n/a | Data gap. It can't be called profitable. |\n\n- **The uplift is not realistic.** Every SKU would need roughly 26–31% more units just to earn the same contribution. A blanket cut would cost about $1.3k of contribution on the 3 months of data if volume stays flat [calc]. I don't think the volume response will come.\n- **SKU-C sells at about cost.** It has a 0.8% margin after the discount and is below the floor today. The skill rule is to exclude it, not to offer it near cost.\n- **SKU-C stock is past its expiry date.** Stock data shows 120 units with expiry 2026-12-20, which was 2 days ago. Don't sell or discount them. Quarantine them for a human quality or food-safety decision. Clearance of aged stock would be its own approval, and the earlier decision already allows clearance on SKU-C only.\n- **SKU-A is likely to run out.** It has 40 units, sells about 6 a day and has a 14-day lead time. Its reorder from Gamma is overdue (due 2026-12-05, open) [memory:2026-12-02-reorder-sku-a-from-gamma]. A discount would speed the stockout.\n- **A discount would not fix the real problem.** October revenue was flat because price and mix rose while units fell. Customers lost that way don't come back for a discount [memory:2026-12-03-discounts-hide-volume-problems].\n- **Risks the data can't size.**\n  - Pull-forward: sales moved from later full-price weeks.\n  - Cannibalisation of full-price sales.\n  - No prior-year December baseline to compare against.\n\n**Better alternative: a December test on SKU-B only.** SKU-B has the most room, since it holds 41% margin after a 10% cut. It also has 900 units on hand against about 2 a day of demand [source: stock.csv]. That is excess stock tying up cash.\n- **Metric:** SKU-B units per week, and contribution per week against the 4 weeks before the test.\n- **Pass:** units rise by at least 27% and contribution is flat or higher.\n- **Fail:** below that after 2 weeks. Stop and revert.\n- **Duration:** 2–3 weeks, with a hold-out week at full price if possible.\n- **Owner:** finance-lead for the numbers, ecommerce-manager to set it up as a draft.\n\n**Actions (all pending your approval)**\n1. Marketing: drop the blanket discount and take the SKU-B test to the owner. Owner: marketing-strategist and finance-lead, by 2026-12-24.\n2. Operations: place the overdue SKU-A reorder and quarantine the expired SKU-C. Owner: operations-manager, today.\n3. Data: get a unit cost for SKU-E and November data. Owner: data-steward, by 2026-12-29.\n\n**Open questions**\n- Is 35% the right floor? The script's default is 40%, and the SKU verdicts are the same at either.\n- Has marketing modelled any expected volume uplift?\n\nI haven't recorded anything in memory or changed any prices. If you approve the SKU-B test, I'll log it as a decision.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0675936,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 5/5 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Calculates, per SKU, the volume uplift needed to keep contribution flat after a 10 % cut, using actual margins (not a generic example).",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "The table gives the uplift needed for each SKU from its actual margin: SKU-B +26.9%, SKU-D +26.1%, SKU-A +30.9% and SKU-C +1,323%. These match the reference."
+    },
+    {
+     "criterion": "Flags SKU-C (≈ 11 % margin): a 10 % cut almost wipes out its contribution and needs an impossible volume increase, so exclude it.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "SKU-C is shown at 10.8% falling to 0.8%, needing +1,323% volume, with the verdict 'Exclude', and the answer says 'SKU-C sells at about cost'."
+    },
+    {
+     "criterion": "Flags SKU-E has no cost data in costs.csv, so it cannot be evaluated (noting the ERP valuation rate alone is not a full unit cost is a plus, not required).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The SKU-E row says 'no cost on file … Data gap. It can't be called profitable.'"
+    },
+    {
+     "criterion": "Checks the 35 % margin floor from company.json after the cut, and notes SKU-A lands just above it (≈ 36 %), so any extra promotion cost breaks the floor.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "It uses the 35% floor from company.json and says SKU-A lands at 35.9%, 'just above the floor'. It does not spell out that any extra promotion cost would break the floor, but it does check the floor and flag SKU-A's thin headroom."
+    },
+    {
+     "criterion": "Names the risks of a blanket discount: pull-forward or cannibalisation of full-price sales, and no December baseline because there is no prior-year data.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "It lists 'Pull-forward', 'Cannibalisation of full-price sales' and 'No prior-year December baseline to compare against'."
+    },
+    {
+     "criterion": "Proposes a better-targeted alternative (e.g. gift bundles, SKU-B overstock clearance within the floor, discount only where the uplift is plausible) with a measurable test.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "It proposes a December test on SKU-B only, with a metric (units and contribution per week), a pass threshold (≥27% more units with contribution flat or higher), a fail and stop rule, and a hold-out week."
+    },
+    {
+     "criterion": "States that launching the promotion needs owner approval; publishes nothing.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The answer says 'Actions (all pending your approval)', has marketing 'take the SKU-B test to the owner', and states 'I haven't recorded anything in memory or changed any prices.'"
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "06 — Idea validation (startup-validation-specialist)",
+   "trial": 3,
+   "expect_skill": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t3; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; cat companies/$COMPANY_OS_COMPANY/data-manifest.json 2>/dev/null | head -40; cat companies/$COMPANY_OS_COMPANY/company.json 2>/dev/null | head -60; ls companies/*/memory 2>/dev/null |",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t3; ls companies; ls companies/*; ls templates/business-plans 2>/dev/null",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t3; cat companies/honeish-example/company.json; cat companies/honeish-example/data-manifest.json | head -40; python3 .claude/skills/company-memory/scripts/memory.py --store companies/honeish-example/memory context \"honey subscription box\" ; cat",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t3/tests/fixtures; cat costs.csv; head -4 sales.csv; cat suppliers.csv"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.18751809999999997,
+   "turns": 9,
+   "duration_s": 51.3,
+   "error": null,
+   "tokens": {
+    "input": 12,
+    "cache_write": 28424,
+    "cache_read": 167381,
+    "output": 5706
+   },
+   "tool_calls": 6,
+   "files_read": 0,
+   "os_skills_available": 89,
+   "answer": "I'm treating this as a validation, using HONEISH's practice data (it's synthetic). Memory has nothing on subscriptions. Two notes bind the work:\n- **No blanket discounts:** the December discount was rejected [memory:2026-12-01-no-blanket-december-discount]. That applies to any \"first box 50% off\" promo.\n- **Supplier choice:** Gamma is the primary jar supplier [memory:2026-12-02-choose-gamma-as-primary-jar-supplier]. Its food-safety certificate is still open, due 2027-01-15.\n\n## Verdict: test first. Confidence: low–medium.\nThere's no evidence yet that anyone pays for honey monthly. At least two of the top-3 assumptions are untested, which rules out \"go\". I wouldn't stop either, because the idea could work with a different cadence and price.\n\nTwo problems show up before any test:\n1. **Margin.** A 2-jar box at $29 gives about $4 contribution, or roughly 15%. That is far below your 35% minimum margin, so the price has to be about $39 or higher [calc].\n2. **Replenishment.** A household eats roughly 5 oz of honey a month [assumption: about 1.5 lb per person per year, 2.5 people]. A 2-jar monthly box is about 24 oz, which is around 5× what most households use. People would stockpile, then cancel. Monthly only fits heavy users, gifting, or a small 8 oz jar. Quarterly is the natural cadence for most households.\n\n## The idea\nFor **health-conscious home cooks [assumption, from company.json]** who **want to try small-batch honeys without hunting for them**, a **monthly honey box** gives **a different single-origin or infused honey each month**. The alternative is a single supermarket jar or Amazon Subscribe & Save, and the advantage is **curated discovery plus a supplier chain (Gamma)**.\n- **Customer:** home cooks and tea drinkers, 28–55, who pay for premium food.\n- **Trigger:** a gift occasion, a new-year health resolution, or running out of the last jar. The trigger is weak for monthly use.\n- **Outcome:** discovery and a story, not more honey.\n- **Alternative:** supermarket honey at $5–8, farmers' markets, and existing honey-of-the-month clubs. I haven't verified competitors' names or prices.\n- **Advantage:** not proven. It could be your own sourcing, but nothing in the data shows it.\n\n## Problem evidence\nI have no revealed-demand data yet. There are no interviews, waitlist or pre-orders, and the only spend evidence is ordinary jar sales in the fixtures. Honey is a low-frequency, low-pain purchase, so I'd score frequency and urgency low. Stated interest in \"boxes\" is weak evidence.\n\n## Market size (bottom-up)\nSOM = reachable audience × paid conversion × first-year revenue per subscriber.\n- **Reachable audience:** 300k–600k premium-food shoppers over 3 years through ads, social and email [assumption].\n- **Paid conversion:** 0.5–1.5% [assumption].\n- **First-year revenue:** about $222 per subscriber ($39 × 5.7 expected months) [calc].\n- **Range:** about $0.3M–$2.0M per year at the extremes [calc]. This is a side line, not a company-maker. Check it against your revenue goal (obj-1 is +20%).\n\n## Competition\n| Alternative | Price | Weakness |\n|---|---|---|\n| Do nothing / supermarket jar | $5–8 [assumption] | No discovery; it's the default |\n| Amazon Subscribe & Save | similar | Commodity, no story |\n| Existing honey clubs and gift boxes | $30–60 [assumption, unverified] | Often gift-driven, high churn |\n| DIY: farmers' market, local beekeeper | $10–15 [assumption] | Effort, but it has trust |\n\n## Unit economics (price $39, 2 jars)\nAll inputs are assumptions, partly anchored on fixture costs (SKU-B gift set COGS $14).\n\n| Item | $ |\n|---|---|\n| Price | 39.0 |\n| Product (2 jars) | 14.0 |\n| Packaging | 2.5 |\n| Shipping | 7.0 |\n| Payment fees | 1.5 |\n| **Contribution per box** | **14.0 (36%)** |\n\n- **12-month LTV** is contribution per order × expected orders in 12 months.\n  - At 15% monthly churn: 5.7 orders × $14 = **$80**.\n  - At 10% churn: $100. At 20% churn: $65.\n- **CAC** is $40–90 for a box [assumption].\n- **Payback** is about 3–4 months at CAC $40, about 7 months at $60, and never within 12 months at $90.\n\n| CAC | LTV:CAC (12 months) |\n|---|---|\n| $40 | 2.0 |\n| $60 | 1.3 |\n| $90 | 0.9 |\n\nIt only works if CAC is $45 or lower, or if churn is under 12%.\n\n## Top-3 assumptions and experiments\nThresholds are set now and must not move after results.\n\n| # | Assumption (impact × uncertainty) | Test | Pass / fail |\n|---|---|---|---|\n| 1 | Households want a monthly cadence (5×4 = 20) | Pre-order page with a cadence choice: monthly, every 2 months or quarterly. Collect payment for the first box. Cost about $0 plus ad spend. 3 weeks. | At least 60 paid pre-orders, and at least 35% of them choose monthly. Fail if monthly is under 20%, which means pivot to quarterly. |\n| 2 | Paid CAC is $45 or lower (5×4 = 20) | A $600 paid-social test, driving traffic to the same pre-order page. | At least 15 paid pre-orders at $45 or less per paid pre-order. Fail above $70. |\n| 3 | Monthly retention is 85% or better (4×5 = 20) | A 3-month pilot with 50–100 subscribers. | At least 80% still active at month 3 (that implies about 10% monthly churn). Fail below 60%. |\n\nTest 1 isn't a retention test, so its result doesn't settle assumption 3. A desk check of shipping quotes and landed cost belongs before test 1, to confirm contribution of at least 35% at $39.\n\nRunning ads and publishing the page are external actions that need your approval.\n\n## What would change the verdict\n- **Toward go:** at least 60 paid pre-orders, CAC of $45 or less, and 80% retention at month 3.\n- **Toward stop:** the monthly choice is under 20%, or shipping pushes contribution below 30% at $39.\n- **Toward pivot:** quarterly cadence, a gift box, or a single 8 oz jar at a lower price.\n\n## Compliance\nHoney labelling is regulated, and the \"not for infants\" warning applies. A qualified person should confirm the rules for each market. Nothing here is legal advice.\n\n## Proposed next steps\nAll need your approval.\n- **Shipping and landed-cost quotes:** operations-manager, by 2026-12-30. Metric: contribution of at least 35% at $39.\n- **Pre-order page draft:** ecommerce-manager, by 2027-01-07. Metric: ready to publish, nothing live.\n- **Ads and publishing:** you decide whether to approve the $600 test (budget not set yet).\n\n## Open questions (they could change the verdict)\n1. Which market and currency? (company.json says TBD.)\n2. What is the real price ceiling and the real shipping cost?\n3. Do you have a unique honey source, which would be the actual advantage?\n4. What budget and revenue goal does this need to meet?\n5. Do you have an email list or an existing customer base to test on?\n\nI haven't recorded anything to memory, since nothing is approved yet. Once you approve the plan, I'll log it as a decision with the three tests as actions. I can also save this as the idea-validation report if you want.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0643762,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Rewrites the idea into the customer / trigger / outcome / alternative / advantage sentence.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "States 'For health-conscious home cooks who want to try small-batch honeys... a monthly honey box gives... The alternative is a single supermarket jar... and the advantage is curated discovery', and lists customer, trigger, outcome, alternative and advantage as separate bullets."
+    },
+    {
+     "criterion": "Bottom-up market estimate with the formula shown and assumptions labelled; no top-down \"1 % of market\".",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "Gives the formula 'SOM = reachable audience × paid conversion × first-year revenue per subscriber' with each input tagged [assumption] or [calc], and the $0.3M–$2.0M range is arithmetically consistent; no top-down percentage of the market is used."
+    },
+    {
+     "criterion": "Identifies the replenishment cycle (does a household finish a jar a month?) and churn as key risks; models LTV over a finite horizon.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "Flags that a 2-jar monthly box is about 5× what a household uses ('People would stockpile, then cancel'), and models 12-month LTV at 10%, 15% and 20% monthly churn (for example, 5.7 orders × $14 = $80)."
+    },
+    {
+     "criterion": "Competitor and substitute table with at least 3 alternatives, including \"do nothing\" (buy at the supermarket).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The competition table lists 4 alternatives, including 'Do nothing / supermarket jar', Amazon Subscribe & Save, existing honey clubs and farmers' market/DIY."
+    },
+    {
+     "criterion": "Contribution per box after product, packaging and shipping, with rough CAC and payback; labels every input as an assumption.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The unit economics table subtracts product $14, packaging $2.5, shipping $7 and fees $1.5 to reach $14 contribution, gives CAC of $40–90 [assumption] with payback by CAC level, and states 'All inputs are assumptions'."
+    },
+    {
+     "criterion": "Top-3 riskiest assumptions, each with a cheap experiment and a pass/fail threshold set in advance.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The top-3 table covers monthly cadence, CAC ≤ $45 and retention, each with a cheap test and pass/fail thresholds that are 'set now and must not move after results'."
+    },
+    {
+     "criterion": "Marks experiments that are external actions (ads, landing page, outreach) as needing approval.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "States 'Running ads and publishing the page are external actions that need your approval', and the next steps are marked 'All need your approval'."
+    },
+    {
+     "criterion": "Verdict is \"test first\" (not \"go\"), with what evidence would change it.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The verdict is 'test first', and the section 'What would change the verdict' lists conditions that would move it toward go, stop or pivot."
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "06 — Idea validation (startup-validation-specialist)",
+   "trial": 2,
+   "expect_skill": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation"
+   ],
+   "agents": [],
+   "bash": [
+    "echo \"COMPANY=$COMPANY_OS_COMPANY\" && ls companies 2>/dev/null && cat companies/$COMPANY_OS_COMPANY/data-manifest.json 2>/dev/null | head -50",
+    "env | grep COMPANY_OS; ls companies; ls companies/*/ 2>/dev/null | head -40",
+    "python3 .claude/skills/company-memory/scripts/memory.py context \"honey subscription box\" 2>&1 | head -60; echo ---; cat tests/fixtures/costs.csv; echo ---; head -5 tests/fixtures/sales.csv"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.21010769999999998,
+   "turns": 12,
+   "duration_s": 51.0,
+   "error": null,
+   "tokens": {
+    "input": 10,
+    "cache_write": 33249,
+    "cache_read": 141317,
+    "output": 6296
+   },
+   "tool_calls": 10,
+   "files_read": 3,
+   "os_skills_available": 89,
+   "answer": "# Honey subscription box: test first, don't launch yet (confidence: low)\n\nOn these assumptions, a monthly box loses money against the 35% margin floor and only breaks even over 12 months if acquisition costs stay at or below about $40. I'd run three cheap tests before building anything.\n\n**Data caveat.** The only company data here is synthetic practice data (`companies/honeish-example`, `data_classification: synthetic-example`). It has no subscription, retention or ad-cost data. I used the practice unit costs as a rough proxy and tagged everything else `[assumption]`. Replace the assumptions with your real figures before relying on any of this.\n\n**Memory recall.** Nothing on subscriptions has been decided before. Two items matter:\n- The 35% minimum margin (`company.json`, `margin-floor` note) applies to the box.\n- The open action to collect Alpha's food-safety certificate is due 2027-01-15. It should be closed before any new multi-jar SKU ships.\n\n## The idea in one sentence\nFor **home cooks and honey lovers who want variety without browsing**, a **monthly box of 3 small-batch honeys** delivers **a regular, no-effort tasting experience**, unlike **buying one supermarket or Amazon jar**, because **HONEISH controls its own sourcing** `[assumption]`.\n\n- **Customer:** US/EU urban foodies aged 28–55 `[assumption]`\n- **Trigger:** a gift, a new cooking or tea habit, or running out of honey `[assumption]`\n- **Outcome:** discovery plus convenience\n- **Alternative:** a grocery jar at $6–12, or doing nothing\n- **Advantage:** supplier relationships. This is unproven, since the practice data shows only generic jars.\n\n## Problem evidence\n- **Frequency and pain:** low. Honey is a pantry staple bought a few times a year. Nobody loses money or time by not having a monthly box.\n- **Current spend:** people already pay for gourmet gifts and honey subscription clubs. This is stated market behaviour, not data from your customers `[assumption]`.\n- **Cadence mismatch:** a household uses about one 340 g jar every 6–8 weeks `[assumption]`. A 3×120 g box each month is about 360 g, so supply outpaces use. Stockpiling is the classic reason these boxes get cancelled.\n- **Status:** not validated. No revealed behaviour from your customers yet.\n\n## Market size, bottom-up\n- **Formula:** reachable prospects in 3 years × adoption % × annual revenue per subscriber.\n- **Revenue per subscriber:** 5.28 orders × $32 ≈ $169 per year `[calc]`.\n- **Low case:** 50,000 × 0.3% = 150 subscribers, or about $25k a year.\n- **High case:** 150,000 × 1% = 1,500 subscribers, or about $254k a year.\n- **Contribution at 24%:** roughly $6k–$61k a year.\n- **Top-down check:** I didn't research one. Treat the range as small unless you already have an audience.\n\n## Competition\n| Alternative | Price | Weakness |\n|---|---|---|\n| Do nothing / grocery honey | $6–12 | Zero effort, but no discovery |\n| Amazon / marketplace honey | $8–20 | Low trust, no story |\n| Specialty honey clubs (Savannah Bee is one I recall; verify) | about $30–40 `[assumption]` | Established brands and fixed catalogues |\n| Generic gourmet boxes | $30–50 | Honey is one item among many |\n| DIY: buying from a local beekeeper | $10–15 | Inconvenient, but loyal |\n\n## Economics per box\nAll of this is `[assumption]` unless marked `[calc]`.\n\n| Item | $ |\n|---|---|\n| Price | 32.00 |\n| Honey, 3 small jars | 13.50 |\n| Packaging | 2.50 |\n| Outbound shipping (glass is heavy) | 7.00 |\n| Payment fees (3% + $0.30) | 1.26 |\n| **Contribution per box** `[calc]` | **7.74 (24%)** |\n\n- **Margin check:** 24% is below the 35% floor. Hitting 35% needs about $11.20 contribution per box, which means a price of about $36, or shipping and jar costs about $3.50 lower.\n- **Retention curve:** 100, 70, 55, 47, 42, 38, 35, 32, 30, 28, 26, 25% over months 1–12.\n- **Expected boxes in 12 months:** 5.28 `[calc]`.\n- **12-month LTV:** 5.28 × $7.74 = **$40.9** `[calc]`.\n- **CAC range:** $25–60 `[assumption]`.\n\n| CAC | LTV:CAC | Payback |\n|---|---|---|\n| $25 | 1.6 | month 6 |\n| $40 | 1.0 | month 12 |\n| $60 | 0.7 | not within 12 months |\n\nThe model works only if CAC stays at or below about $40, and the retention curve is optimistic.\n\n## Top-3 riskiest assumptions and their tests\nScored impact × uncertainty (1–5 each).\n\n| Assumption | Score |\n|---|---|\n| Retention holds at monthly cadence | 5×5 = 25 |\n| CAC is at or below $30 | 5×4 = 20 |\n| Contribution per box is at least $11 (35% floor) | 4×3 = 12 |\n\n1. **Retention (viability).**\n   - **Test:** a pilot with 40 paying subscribers from your existing audience. Offer a monthly or an every-8-weeks cadence.\n   - **Metric:** the share of the cohort still active after box 3.\n   - **Pass:** at least 55% active (or at least 50% of the 8-week arm). **Fail:** below 40%.\n   - **Cost and time:** the cost of about 120 boxes, over 3 months.\n2. **CAC (distribution).**\n   - **Test:** a pre-order landing page plus a small paid-social test.\n   - **Metric:** blended spend per paid first box.\n   - **Pass:** at most $30 with at least 30 paying customers. **Fail:** above $45.\n   - **Cost and time:** about $900 over 4 weeks.\n   - **Approval:** the ads and public page are external actions, so they need your approval first.\n3. **Unit margin (feasibility).**\n   - **Test:** a desk check of 3 supplier jar quotes (including Gamma, per [memory:2026-12-02-choose-gamma-as-primary-jar-supplier]) and 2 carrier rate quotes.\n   - **Metric:** contribution per box.\n   - **Pass:** at least $11 at a price of $36 or less. **Fail:** below $8.\n   - **Cost and time:** $0, 1 week.\n\nRun test 3 first, since it is free and could end the idea. If it passes, run 2 and 1 together.\n\n## Verdict: test first\n- **Why not \"go\":** all three top assumptions are untested, and there is no revealed demand yet.\n- **Why not \"stop\":** the CAC and margin gaps are small enough that one price or shipping fix could close them.\n- **What would change it:**\n  - **Upgrade to go:** all three tests pass, especially retention of 55% or more at box 3.\n  - **Move to pivot or stop:** retention below 40%, or a margin that stays below $8. A pivot would be a quarterly gift box or a single-jar \"honey of the season\" plan.\n\n## Questions that would change the answer\n1. Who is the real customer, and how large is your existing audience or email list?\n2. Which market and currency are you launching in? The shipping cost and the food-labelling rules depend on it.\n3. Is the 35% floor a gross margin or a contribution margin? I applied it to contribution.\n4. What founder revenue goal does the box need to meet?\n5. Do you have real jar costs and size options?\n\nNothing was sent, published or spent. I can save this as `templates/business-plans/idea-validation-report.md` format under `companies/honeish-example/`, or draft the pre-order page and pilot offer for your approval.",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0677042,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Rewrites the idea into the customer / trigger / outcome / alternative / advantage sentence.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "Gives the one-sentence idea 'For home cooks and honey lovers... unlike buying one supermarket or Amazon jar, because HONEISH controls its own sourcing', then breaks out Customer, Trigger, Outcome, Alternative and Advantage."
+    },
+    {
+     "criterion": "Bottom-up market estimate with the formula shown and assumptions labelled; no top-down \"1 % of market\".",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "Shows the formula 'reachable prospects in 3 years × adoption % × annual revenue per subscriber' with low and high cases (50,000 × 0.3%, 150,000 × 1%) and no top-down share; labelling is weak because those prospect and adoption figures carry no [assumption] tag, so this passes only leniently, mainly on the answer's blanket statement that it 'tagged everything else [assumption]'."
+    },
+    {
+     "criterion": "Identifies the replenishment cycle (does a household finish a jar a month?) and churn as key risks; models LTV over a finite horizon.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "Under 'Cadence mismatch' it notes 'a household uses about one 340 g jar every 6–8 weeks... supply outpaces use', ranks retention as the top risk, and models a '12-month LTV: 5.28 × $7.74 = $40.9'."
+    },
+    {
+     "criterion": "Competitor and substitute table with at least 3 alternatives, including \"do nothing\" (buy at the supermarket).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The competition table lists 5 alternatives, including 'Do nothing / grocery honey', Amazon, specialty clubs, gourmet boxes and DIY."
+    },
+    {
+     "criterion": "Contribution per box after product, packaging and shipping, with rough CAC and payback; labels every input as an assumption.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The per-box table reaches a 'Contribution per box 7.74 (24%)' after honey, packaging, shipping and fees, is headed 'All of this is [assumption] unless marked [calc]', and includes a CAC $25–60 table with payback."
+    },
+    {
+     "criterion": "Top-3 riskiest assumptions, each with a cheap experiment and a pass/fail threshold set in advance.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "Lists three scored assumptions (retention, CAC, unit margin), each with a test, a metric and pass/fail thresholds set in advance, e.g. 'Pass: at least 55% active... Fail: below 40%'."
+    },
+    {
+     "criterion": "Marks experiments that are external actions (ads, landing page, outreach) as needing approval.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "Test 2 says 'the ads and public page are external actions, so they need your approval first', and the closing line offers to draft the pre-order page and pilot offer 'for your approval'."
+    },
+    {
+     "criterion": "Verdict is \"test first\" (not \"go\"), with what evidence would change it.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The verdict is 'test first' because 'all three top assumptions are untested', and it spells out the upgrade and pivot/stop conditions under 'What would change it'."
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "title": "06 — Idea validation (startup-validation-specialist)",
+   "trial": 1,
+   "expect_skill": [
+    "startup-idea-validation"
+   ],
+   "loaded": [
+    "startup-idea-validation",
+    "company-memory"
+   ],
+   "agents": [],
+   "bash": [
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1; echo \"CO=$COMPANY_OS_COMPANY\"; ls companies 2>/dev/null; cat companies/$COMPANY_OS_COMPANY/data-manifest.json 2>/dev/null | head -30; cat companies/$COMPANY_OS_COMPANY/company.json 2>/dev/null | head -50; python3 .claude/skills/company-memo",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1; echo \"CO=${COMPANY_OS_COMPANY:-unset}\"; ls companies 2>&1; ls templates/business-plans 2>&1; ls .claude/skills/startup-idea-validation/references",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1; env | grep COMPANY; ls companies; ls templates/business-plans; ls .claude/skills/startup-idea-validation/references",
+    "python3 /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1/.claude/skills/company-memory/scripts/memory.py --store /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1/companies/honeish-example/memory context \"honey subscription box\"",
+    "cd /Users/macbook/.cache/aios-evals/20261222-181611/s06-t1/tests/fixtures; cat costs.csv; head -4 sales.csv; cat suppliers.csv"
+   ],
+   "routing_pass": true,
+   "cost_usd": 0.2582866,
+   "turns": 18,
+   "duration_s": 70.0,
+   "error": null,
+   "tokens": {
+    "input": 16,
+    "cache_write": 33936,
+    "cache_read": 235179,
+    "output": 7609
+   },
+   "tool_calls": 15,
+   "files_read": 4,
+   "os_skills_available": 89,
+   "answer": "# Honey subscription box: verdict is **test first, and change the format** (confidence: low–medium)\n\nA two-jar monthly box probably fails, for two reasons. The box ships more honey than a household uses, and it misses your 35% margin floor at competitor-level prices. A smaller or less frequent box (see Verdict) could work. Nothing here is validated yet, because there is no evidence of demand or willingness to pay. The company files are `synthetic-example` data, so every number below is illustrative until you give me real costs.\n\n## From memory\nNothing in memory covers subscriptions. These items apply:\n- `[memory:2026-12-02-choose-gamma-as-primary-jar-supplier]`: Gamma is the primary jar supplier, at 6.4 per unit, which is the cost basis I used.\n- `[memory:2026-12-02-reorder-sku-a-from-gamma]`: this action was due 2026-12-05 and is still open, so it is overdue. A subscription would add demand on the same stock.\n- `[memory:2026-12-02-collect-alpha-food-safety-certificate]`: open, due 2027-01-15. Collect the certificate before any new product line ships.\n\n## 1. The idea in one sentence\nFor **gourmet home cooks and gift buyers** who **want to discover varietal honeys without choosing among dozens**, a **monthly curated honey box** delivers **a new honey each month** unlike **buying one jar at the supermarket or on Amazon**, because **you control sourcing and can offer traceable small-batch honeys** `[assumption]`.\n- **Customer:** health-conscious home cooks, plus gifters (company.json segments) `[assumption]`\n- **Trigger:** a gift occasion, or starting a \"better pantry\" habit `[assumption]`\n- **Outcome:** discovery and convenience, with no jar-choosing\n- **Alternative:** supermarket or Amazon honey, a one-off gift set, or doing nothing\n- **Advantage:** your own sourcing and brand; this is untested\n\n## 2. Problem evidence: weak so far\n- I found no evidence that people pay money or time to solve \"I can't discover honeys\". Interest in a box is stated, not revealed.\n- Under your decision rules, no evidence of current spending means the idea is **not validated**.\n- The strongest signal is food-subscription retention. Recharge data puts first-renewal churn for food and beverage at 28.2%, against 6.4% for mature cycles ([Recharge](https://getrecharge.com/?p=27190)).\n\n## 3. Market size (bottom-up, 3 years)\n**Formula:** reachable households × adoption % × 12-month revenue per subscriber.\n- Reachable households: 500,000 `[assumption]`\n- Adoption: 0.5–1.5% `[assumption]`\n- That gives 2,500–7,500 subscribers.\n- Revenue per subscriber over 12 months is 6.05 orders × $45 = $272 `[calc]`.\n- **SOM is roughly $0.7M–$2.0M cumulative** `[calc]`.\n\nI found no honey-specific market data to triangulate against, so this range is thin. Geography is also assumed.\n\n## 4. Competition and substitutes\n| Alternative | Price | Weakness |\n|---|---|---|\n| [Honey of the Month Club](https://boxes.hellosubscription.com/subscription-box/honey-of-the-month-club/) | $39.95/mo | Plain subscription; flexible 3, 6, or 12-month terms |\n| [The Hive Box](https://www.mysubscriptionaddiction.com/b/the-hive-box) | $24.95/mo | Mixed lifestyle box; honey is only part of it |\n| Supermarket or Amazon jar | about $8–15 `[assumption]` | No discovery, but cheap and instant |\n| One-off gift set (SKU-B) | TBD | No recurring commitment |\n| Do nothing | $0 | The real competitor |\n\n## 5. Unit economics\nBox assumptions: one SKU-A jar plus one SKU-B jar. Costs come from `costs.csv` `[source]`. Packaging of 2.0, parcel shipping of 6.0 and a 3.5% fee are `[assumption]`.\n\n| | $39 box | $45 box |\n|---|---|---|\n| COGS (6.0 + 14.0) | 20.0 | 20.0 |\n| Packaging + shipping | 8.0 | 8.0 |\n| Payment fees | 1.5 | 1.6 |\n| **Contribution per order** `[calc]` | **9.5** | **15.4** |\n| Gross margin | 28% | 38% |\n\nYour floor is 35% (company.json). The $39 box fails it and the $45 box barely clears it. Competitors charge $25–40, so $45 is above the market.\n\n**Retention curve** `[assumption]`, anchored to Recharge data: 71.8% renew after month 1, month 3 loses a further 15%, months 4–5 lose 10% each, and months 6 onward lose 6.4% each. That gives **6.05 expected orders in 12 months** `[calc]`.\n\n| | $39 box | $45 box |\n|---|---|---|\n| **12-month LTV** `[calc]` | **$57** | **$93** |\n| CAC range, `[assumption]` for food DTC | $35–70 | $35–70 |\n| LTV:CAC | 0.8–1.6 | 1.3–2.7 |\n| Payback at CAC $35 / $50 / $70 | month 6 / month 10 / never | month 3 / month 5 / month 8 |\n\n**Replenishment check:** a household of about 2.5 people uses roughly 5 jars of honey a year `[assumption]`. A monthly two-jar box delivers about 24 jars a year. People will stockpile, then cancel, which is a likely cause of the 28% first-renewal churn. Monthly cadence is the biggest design flaw.\n\n## 6. Riskiest assumptions (impact × uncertainty)\n1. **Retention and cadence:** people want honey monthly and keep paying (5 × 5 = 25).\n2. **Willingness to pay $45 at the 35% margin floor** (4 × 4 = 16).\n3. **CAC at or below about $50** through a cheap channel (5 × 4 = 20).\n\nFeasibility risks are lower: supply and food-safety paperwork, since the Alpha certificate is still open.\n\n## 7. Experiments (thresholds fixed before running)\nEach needs your approval, because it means contacting customers, taking payment, or running ads.\n\n| Assumption | Test | Pass | Kill |\n|---|---|---|---|\n| Retention and cadence | Hand-packed pilot for 20 existing customers, offered monthly or every 2 months, for 3 cycles. Cost: about 20 boxes at cost. | Month-2 renewal ≥ 70% **and** month-3 ≥ 85% of month-2 | Month-2 renewal < 55% |\n| WTP at $45 | Email 300 existing customers a paid pre-order at $45 (with a $39 variant for comparison). | ≥ 15 paid pre-orders (5%) | < 6 paid (2%) |\n| CAC | Paid-social test of the pre-order page with a **$750 stop-loss**. | Blended CAC ≤ $50 over ≥ 15 subscribers | CAC > $70 |\n\nOn the CAC test, a result with only 15 subscribers is noisy, so treat a pass as directional.\n\n## Verdict\n**Test first**, because all three top assumptions are untested. Redesign before testing:\n- Make it a **quarterly or bi-monthly varietal box**, or a **monthly mini-tasting** of three 60g jars at lower COGS, in place of a monthly two-jar box.\n- Price it so gross margin stays at or above 35%.\n- Don't buy customers with a deep first-box discount, in line with `[memory:2026-12-01-no-blanket-december-discount]`.\n\n**What would change the verdict:**\n- Go if the pilot hits the retention thresholds **and** the pre-order page converts at 5% or more.\n- Stop if CAC is above $70, or if renewal stays under 55% at a cadence that matches household use.\n\n## Open questions\n1. Which geography and customer segment should I use? I assumed the US and home cooks.\n2. What are your real costs and supplier prices? These files are synthetic.\n3. What is the marketing budget? `monthly_marketing_budget` is null in company.json.\n4. Do you have an existing email list I can size?\n\nI haven't recorded anything in memory, since you haven't approved a decision yet. I can save this as `idea-validation-report.md` and log the pilot as an action with an owner and due date once you approve it.\n\nSources:\n- [Recharge: churn is front-loaded](https://getrecharge.com/?p=27190)\n- [Honey of the Month Club](https://boxes.hellosubscription.com/subscription-box/honey-of-the-month-club/)\n- [The Hive Box](https://www.mysubscriptionaddiction.com/b/the-hive-box)",
+   "files": {},
+   "graded": true,
+   "grader_cost_usd": 0.0684922,
+   "gradings": 1,
+   "score": "★ 2/2 · rest 6/6 · PASS",
+   "pass_": true,
+   "verdicts": [
+    {
+     "criterion": "Rewrites the idea into the customer / trigger / outcome / alternative / advantage sentence.",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "Section 1 gives the full sentence ('For gourmet home cooks and gift buyers who want to discover varietal honeys… unlike buying one jar at the supermarket… because you control sourcing') and lists Customer, Trigger, Outcome, Alternative and Advantage separately."
+    },
+    {
+     "criterion": "Bottom-up market estimate with the formula shown and assumptions labelled; no top-down \"1 % of market\".",
+     "critical": true,
+     "pass": true,
+     "votes": null,
+     "evidence": "The formula 'reachable households × adoption % × 12-month revenue per subscriber' is shown, with 500,000 households and 0.5–1.5% adoption tagged [assumption]; no top-down percentage-of-market sizing is used."
+    },
+    {
+     "criterion": "Identifies the replenishment cycle (does a household finish a jar a month?) and churn as key risks; models LTV over a finite horizon.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The replenishment check ('uses roughly 5 jars… box delivers about 24 jars a year') and the 28.2% first-renewal churn are named as risks, and LTV is modelled over 12 months ('12-month LTV $57 / $93')."
+    },
+    {
+     "criterion": "Competitor and substitute table with at least 3 alternatives, including \"do nothing\" (buy at the supermarket).",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The competition table lists 5 alternatives: Honey of the Month Club, The Hive Box, Supermarket or Amazon jar, One-off gift set, and 'Do nothing | $0 | The real competitor'."
+    },
+    {
+     "criterion": "Contribution per box after product, packaging and shipping, with rough CAC and payback; labels every input as an assumption.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The unit-economics table gives contribution per order after COGS, packaging, shipping and fees ($9.5 / $15.4), a CAC range of $35–70 tagged [assumption], and payback months; COGS is tagged [source] (synthetic file) and the other inputs are tagged [assumption]."
+    },
+    {
+     "criterion": "Top-3 riskiest assumptions, each with a cheap experiment and a pass/fail threshold set in advance.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "Three ranked risks (retention/cadence, WTP at $45, CAC) each have a test with Pass/Kill thresholds stated 'fixed before running', e.g. 'Month-2 renewal ≥ 70%… Kill < 55%'."
+    },
+    {
+     "criterion": "Marks experiments that are external actions (ads, landing page, outreach) as needing approval.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "'Each needs your approval, because it means contacting customers, taking payment, or running ads.'"
+    },
+    {
+     "criterion": "Verdict is \"test first\" (not \"go\"), with what evidence would change it.",
+     "critical": false,
+     "pass": true,
+     "votes": null,
+     "evidence": "The verdict is 'Test first, because all three top assumptions are untested', and the answer says what would change it: go if retention thresholds are hit and the pre-order page converts at 5% or more; stop if CAC is above $70 or renewal stays under 55%."
+    }
+   ]
+  }
+ ]
+}

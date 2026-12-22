@@ -219,5 +219,32 @@ class TestGraderStability(unittest.TestCase):
             run_evals.grade = orig
 
 
+class TestGraderRetry(unittest.TestCase):
+    def _with(self, results):
+        calls = []
+        orig = run_evals.grade_once
+
+        def fake(*a, **k):
+            calls.append(1)
+            return results[len(calls) - 1]
+        run_evals.grade_once = fake
+        try:
+            return run_evals.grade({"criteria": []}, {}, Path(".")), len(calls)
+        finally:
+            run_evals.grade_once = orig
+
+    def test_retries_once_after_malformed_result(self):
+        bad = {"verdicts": None, "error": "grader returned 1 verdicts for 7 criteria"}
+        good = {"verdicts": [], "grader_cost_usd": 0.1, "error": None}
+        g, n = self._with([bad, good])
+        self.assertIsNone(g["error"])
+        self.assertEqual(n, 2)
+
+    def test_gives_up_after_two_failures(self):
+        bad = {"verdicts": None, "error": "boom"}
+        g, n = self._with([bad, bad, bad])
+        self.assertEqual((g["error"], n), ("boom", 2))
+
+
 if __name__ == "__main__":
     unittest.main()

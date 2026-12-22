@@ -27,7 +27,9 @@ and list the questions that would change the verdict at the end. With no evidenc
    (plugin install: `${CLAUDE_SKILL_DIR}/../../shared/company-memory/scripts/memory.py`). Apply active
    decisions, cite `[memory:<id>]`, and name open or overdue items it lists. Then use current data.
 1. **Sharpen the idea** (with assumed brackets labelled when the user didn't give them) into: *For [specific customer] who [trigger/job], [product] [outcome] unlike
-   [current alternative] because [unfair advantage]*. If any bracket is vague, the idea is not yet testable.
+   [current alternative] because [unfair advantage]*. Then list the five brackets on separate lines
+   (customer, trigger, outcome, alternative, advantage); the trigger is the event that makes them buy now.
+   If any bracket is vague, the idea is not yet testable.
 2. **Problem evidence** (`references/evidence-ladder.md`): score the problem on frequency, pain (time/money
    lost), urgency, and current spend on workarounds. Search reviews, forums, search-volume trends,
    job posts, competitor complaints. Distinguish *stated* interest from *revealed* behaviour (money, time).
@@ -37,10 +39,15 @@ and list the questions that would change the verdict at the end. With no evidenc
    weakness customers mention. A market with no alternatives usually means no problem or no budget.
 5. **Economics sanity check** with `business-model-analysis`: contribution margin per unit/customer, rough
    CAC by likely channel, payback. If LTV:CAC < 1 under optimistic assumptions → stop or redesign the model.
+   LTV over a fixed horizon (12 months unless the user gives one): contribution per order × expected orders
+   in the horizon (sum of monthly retention), never contribution ÷ churn. Payback = months until cumulative
+   contribution per customer covers CAC; state it. For repeat-purchase products, check the replenishment
+   cycle (how fast a household uses one unit) against the proposed order frequency.
 6. **Riskiest assumptions**: list desirability, viability, feasibility, and distribution assumptions; score
    impact × uncertainty (1–5 each); take the top 3.
 7. **Experiments** (`references/experiment-menu.md`): cheapest test per assumption with hypothesis, metric,
-   **pass/fail threshold set before running**, sample size, cost, duration. Running ads, outreach or public
+   **pass/fail threshold set before running**, sample size, cost, duration. Each of the top-3 assumptions
+   gets its own test, and the test's metric must measure that assumption (a conversion test does not test CAC). Running ads, outreach or public
    pages is an external action → approval gate.
 8. **Verdict**: go / pivot / stop with confidence and the evidence that would change it.
 
@@ -57,6 +64,13 @@ and list the questions that would change the verdict at the end. With no evidenc
 - [ ] Competitor table with ≥ 3 alternatives including "do nothing".
 - [ ] Top-3 assumptions scored; each has a test with a pre-set threshold.
 - [ ] Verdict + confidence + "what would change my mind".
+
+## Answer must include
+- [ ] The one-sentence idea plus its five brackets listed, trigger included.
+- [ ] Bottom-up market range with the formula and labelled assumptions.
+- [ ] Contribution per order, LTV over a fixed horizon, CAC range and payback in months.
+- [ ] Top-3 assumptions, each with its own experiment and pre-set pass/fail threshold on that assumption's metric.
+- [ ] Verdict with confidence and what would change it.
 
 ## Failure modes
 Confirmation bias (only collecting supportive evidence); leading interview questions ("Would you buy…?");

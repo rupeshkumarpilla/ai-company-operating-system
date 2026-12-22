@@ -96,6 +96,20 @@ def apply_pass_rule(criteria, passes):
 
 
 
+
+def grade(sc, trace, workdir: Path, model=None, attempts=2):
+    """Grade, retrying once when the grader fails or returns a malformed verdict list.
+
+    A failed attempt is never a pass: after the last attempt its error is returned. Cost of failed
+    attempts is not recorded (the CLI reports none when its output cannot be parsed).
+    """
+    g = None
+    for _ in range(max(1, attempts)):
+        g = grade_once(sc, trace, workdir, model)
+        if not g["error"]:
+            return g
+    return g
+
 def is_borderline(criteria, passes):
     """True when one or two verdicts decide the outcome: worth grading again.
 
@@ -288,7 +302,7 @@ Return one entry per rubric index (0 to {len(sc['criteria']) - 1}) with pass tru
 one-sentence evidence quote or reason."""
 
 
-def grade(sc, trace, workdir: Path, model=None):
+def grade_once(sc, trace, workdir: Path, model=None):
     gdir = workdir / "_grader"
     gdir.mkdir(exist_ok=True)
     cmd = ["claude", "-p", grader_prompt(sc, trace), "--output-format", "json", *ISOLATION, "--tools", "",
