@@ -4,18 +4,20 @@
 
 ## Agents
 
-- **bi-analyst** (original) — Business Intelligence lead covering Data Analyst, BI Analyst, Sales Intelligence, Forecasting and Dashboard Specialist roles. Use for KPI design and definitions
-- **business-analyst** (third-party) — Use when analyzing business processes, gathering requirements from stakeholders, or identifying process improvement opportunities to drive operational efficienc
-- **data-steward** (original) — Data Steward. Use to receive, check and normalise business data exports (Shopify, ERPNext, spreadsheets) before analysis — column mapping, parsing, duplicates, 
+- [bi-analyst](../../agents/business-intelligence/bi-analyst.md) (original)
+- [business-analyst](../../agents/business-intelligence/business-analyst.md) (third-party)
+- [data-steward](../../agents/business-intelligence/data-steward.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [campaign-analytics](../../skills/business-intelligence/campaign-analytics/SKILL.md) | third-party | MIT | yes | Analyze campaign performance on the user's numbers: ROAS, CPA, ROI, multi-touch attribution and funnel drop-off. Use whenever the user asks  |
-| [data-intake](../../skills/business-intelligence/data-intake/SKILL.md) | original | MIT (this repository) | yes | Check and normalise a business data export (sales, costs, stock, suppliers from Shopify, ERPNext or spreadsheets) before any analysis — map  |
-| [product-analytics](../../skills/business-intelligence/product-analytics/SKILL.md) | third-party | MIT | yes | Use when defining product KPIs, building metric dashboards, running cohort or retention analysis, or interpreting feature adoption trends ac |
-| [sales-performance-analysis](../../skills/business-intelligence/sales-performance-analysis/SKILL.md) | original | MIT (this repository) | yes | Diagnose sales performance from transaction exports (ERPNext, Shopify, CSV) — trend and growth, price-volume-mix revenue bridge, new vs retu |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [campaign-analytics](../../skills/business-intelligence/campaign-analytics/SKILL.md) | third-party | yes |
+| [data-intake](../../skills/business-intelligence/data-intake/SKILL.md) | original | yes |
+| [product-analytics](../../skills/business-intelligence/product-analytics/SKILL.md) | third-party | yes |
+| [sales-performance-analysis](../../skills/business-intelligence/sales-performance-analysis/SKILL.md) | original | yes |
 
 ## Roles (business-intelligence)
 

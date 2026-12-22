@@ -4,17 +4,19 @@
 
 ## Agents
 
-- **hr-admin-specialist** (original) — HR Specialist, Recruitment Assistant, Administration Agent and Knowledge Manager. Use for workforce planning, structured hiring (scorecards, job descriptions, i
-- **legal-advisor** (third-party) — Use this agent when you need to draft contracts, review compliance requirements, develop IP protection strategies, or assess legal risks for technology business
-- **technical-writer** (third-party) — Use this agent when you need to create, improve, or maintain technical documentation including API references, user guides, SDK documentation, and getting-start
+- [hr-admin-specialist](../../agents/hr/hr-admin-specialist.md) (original)
+- [legal-advisor](../../agents/hr/legal-advisor.md) (third-party)
+- [technical-writer](../../agents/hr/technical-writer.md) (third-party)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [chro-advisor](../../skills/hr/chro-advisor/SKILL.md) | third-party | MIT | yes | People strategy: hiring plans, comp bands, org structure, performance, retention. Use whenever the user asks who to hire, what to pay, how t |
-| [knowledge-ops](../../skills/hr/knowledge-ops/SKILL.md) | third-party | MIT | yes | Use when writing, checking or cleaning up SOPs and runbooks. Generates them with sop_generator.py, checks 5W2H completeness and links with r |
-| [recruitment-assistant](../../skills/hr/recruitment-assistant/SKILL.md) | original | MIT (this repository) | no | Run a structured, fair hiring process — role scorecard with outcomes, job description, sourcing plan, structured interview kit with anchored |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [chro-advisor](../../skills/hr/chro-advisor/SKILL.md) | third-party | yes |
+| [knowledge-ops](../../skills/hr/knowledge-ops/SKILL.md) | third-party | yes |
+| [recruitment-assistant](../../skills/hr/recruitment-assistant/SKILL.md) | original | no |
 
 ## Roles (hr-administration)
 

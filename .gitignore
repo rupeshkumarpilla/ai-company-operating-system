@@ -12,6 +12,8 @@ companies/*/memory/
 !companies/honeish-example/memory/
 companies/*/memory/index.json
 companies/*/memory/graphify-out/
+# Workflow run ledgers (scripts/run_ledger.py) are business records
+companies/*/runs/
 !companies/_template/**
 # Local / generated
 __pycache__/

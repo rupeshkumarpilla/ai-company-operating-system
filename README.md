@@ -42,6 +42,11 @@ As a plugin (namespaced `company-os:`, recommended):
 or into one project's `.claude/` with `python3 scripts/install.py --target <project>/.claude`.
 Then `/company-os:doctor`. Details, company setup and integrations: `docs/installation/claude-code.md`.
 
+To load only the skills a company selected in its `os_profile`, build a trimmed plugin outside the repository:
+`python3 scripts/build_plugin.py --profile companies/<slug>/company.json --out ~/company-os-<slug>`, then
+`claude --plugin-dir ~/company-os-<slug>` (or install it from that folder's local marketplace). Workflows whose
+skills the profile leaves out are not included; the build lists them.
+
 ## Expert standard (Phase 2)
 Every original skill and agent follows `docs/quality/expert-standard.md`: explicit method with formulas,
 decision rules, quality bar, failure modes and output spec (skills); mandate, operating principles,

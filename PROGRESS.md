@@ -64,11 +64,11 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] 4.2 Corrected stale status lines in PROGRESS.md / README.md
 - [x] 4.3 Company isolation: validator fails if a shared skill, agent, hook, workflow or integration hard-codes a company folder;
       scripts resolve company paths only via `COMPANY_OS_COMPANY` / the install marker
-- [ ] 4.4 Runtime gates: `os_run.py` records each workflow step and approval in the company log; refuses a gated step
+- [x] 4.4 Runtime gates: `scripts/run_ledger.py` records each workflow step and approval in `companies/<slug>/runs/`; refuses a gated step
       without a recorded approval (still model-driven, but checkable afterwards)
-- [ ] 4.5 Plugin profiles: build per-profile "lite" plugin variants so plugin installs load only selected skills
+- [x] 4.5 Plugin profiles: `build_plugin.py --profile <company.json> --out DIR` builds a trimmed plugin outside the repo (example: 67 skills, 24 agents; verified loading)
 - [ ] 4.6 Grader stability: grade borderline criteria 3× and take the majority (eval cost ↑ ~20 %)
-- [ ] 4.7 Catalog/guide de-duplication: guides link to `catalog/index.json` entries instead of repeating descriptions
+- [x] 4.7 Guide de-duplication: guides no longer repeat descriptions or licences (in `catalog/index.json` / `skills.json`); 42.7k → 27.0k chars
 - [ ] 4.8 Repeat benchmark (k=3) and the k=3 scenario run; record before/after in `evals/benchmarks/`
 
 ## Phase 3 — Depth

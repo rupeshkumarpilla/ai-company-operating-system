@@ -4,24 +4,26 @@
 
 ## Agents
 
-- **agent-organizer** (third-party) — Use when you need to break a complex task into subtasks, match each to the capabilities of available subagents, and write a concrete team/workflow plan as Markd
-- **ai-ceo-strategist** (original) — AI CEO / Business Strategist (also Strategic Planning and Business Development strategy). Use for company-level strategy, where-to-play/how-to-win choices, prio
-- **chief-of-staff** (original) — Chief of Staff. Use to turn plans into execution — owners, deadlines, dependencies, operating cadence, meeting agendas, status reports and decision logs — and a
-- **knowledge-manager** (original) — Knowledge Manager and company memory keeper. Use to answer "what did we decide / why / what's open / who owns" from company memory, to record decisions, actions
-- **market-research-analyst** (original) — Market Intelligence, Business Research, Prospect and Supplier desk research. Use for market sizing, industry and trend analysis, competitor landscapes and teard
+- [agent-organizer](../../agents/executive/agent-organizer.md) (third-party)
+- [ai-ceo-strategist](../../agents/executive/ai-ceo-strategist.md) (original)
+- [chief-of-staff](../../agents/executive/chief-of-staff.md) (original)
+- [knowledge-manager](../../agents/executive/knowledge-manager.md) (original)
+- [market-research-analyst](../../agents/executive/market-research-analyst.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [ceo-advisor](../../skills/executive/ceo-advisor/SKILL.md) | third-party | MIT | yes | Advice for a CEO or founder on running the company: board and investor trouble, raise or cut, strategy bets, org and culture. Load whenever  |
-| [chief-of-staff](../../skills/executive/chief-of-staff/SKILL.md) | third-party | MIT | no | Use when a founder question needs routing to the right C-suite advisor, or a cross-functional decision needs a board meeting convened. Loads |
-| [company-orchestrator](../../skills/executive/company-orchestrator/SKILL.md) | original | MIT (this repository) | yes | Coordinate the AI Company OS across departments for a business objective (e.g. "increase company sales", "launch product X", "prepare the mo |
-| [competitive-intel](../../skills/executive/competitive-intel/SKILL.md) | third-party | MIT | no | Use for competitor analysis, battlecards, win/loss review or positioning against alternatives. Builds a tracking system that feeds positioni |
-| [decision-logger](../../skills/executive/decision-logger/SKILL.md) | third-party | MIT | yes | Use when logging a decision after a board meeting, reviewing past decisions or checking overdue actions. Keeps raw transcripts and approved  |
-| [monthly-business-review](../../skills/executive/monthly-business-review/SKILL.md) | original | MIT (this repository) | no | Prepare a monthly or quarterly business review / management report that consolidates sales, marketing, finance, operations, customer and qua |
-| [scenario-war-room](../../skills/executive/scenario-war-room/SKILL.md) | third-party | MIT | yes | Use for compound what-if questions ('what if X and Y both happen?') with major downside across functions. Models cascading scenarios with sc |
-| [strategic-alignment](../../skills/executive/strategic-alignment/SKILL.md) | third-party | MIT | yes | Use when teams pull in different directions, OKRs don't connect or departments optimize locally. Maps the strategy cascade and finds orphan  |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [ceo-advisor](../../skills/executive/ceo-advisor/SKILL.md) | third-party | yes |
+| [chief-of-staff](../../skills/executive/chief-of-staff/SKILL.md) | third-party | no |
+| [company-orchestrator](../../skills/executive/company-orchestrator/SKILL.md) | original | yes |
+| [competitive-intel](../../skills/executive/competitive-intel/SKILL.md) | third-party | no |
+| [decision-logger](../../skills/executive/decision-logger/SKILL.md) | third-party | yes |
+| [monthly-business-review](../../skills/executive/monthly-business-review/SKILL.md) | original | no |
+| [scenario-war-room](../../skills/executive/scenario-war-room/SKILL.md) | third-party | yes |
+| [strategic-alignment](../../skills/executive/strategic-alignment/SKILL.md) | third-party | yes |
 
 ## Roles (executive)
 

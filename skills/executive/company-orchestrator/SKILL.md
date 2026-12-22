@@ -40,6 +40,8 @@ you own the question, the logic of the answer and the quality of the final deliv
 4. **Plan**: map hypotheses to a workflow (`python3 "${CLAUDE_SKILL_DIR}/scripts/os_run.py" orchestrate.py plan "<objective>"`) or compose steps
    with the schema in `<home>/workflows/schema.md`. Every step = one owner agent, named skills, inputs, output path
    `out/<run-id>/<step>.md`, `depends_on`. Research before synthesis; synthesis before drafts.
+   For a catalogue workflow, open a ledger: `os_run.py run_ledger.py start <workflow-id> "<objective>"` (the run id
+   is `<run-id>`); mark each finished step `os_run.py run_ledger.py done <run-id> <step>` (or `skip … --note`).
 5. **Brief** each agent with `references/briefing-template.md` (≤ 20 lines; paths, not pasted content).
    Parallelise only independent, heavy steps as subagents; run small steps inline.
 6. **Red-team** every returned output with `references/review-rubric.md`. Score < 4/5 on any dimension →
@@ -48,6 +50,8 @@ you own the question, the logic of the answer and the quality of the final deliv
 8. **Synthesise** top-down (Pyramid principle): governing answer → 3–5 supporting arguments → evidence.
    Prioritise actions by expected impact × confidence ÷ effort; show the score.
 9. **Gate**: list every external action with exact content; stop for human approval (`docs/permissions/approval-gates.md`).
+   Only after the human answers, record it: `run_ledger.py approve <run-id> <gate> --by <name> --quote "<their words>"`.
+   Never approve on their behalf; the ledger refuses a gated step without it.
 10. **Deliver** with `templates/consolidated-plan.md`, then a 5-line executive summary in chat.
 
 ## Decision rules

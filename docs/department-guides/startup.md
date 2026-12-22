@@ -4,14 +4,16 @@
 
 ## Agents
 
-- **startup-validation-specialist** (original) — Startup Validation Specialist, Business Model Analyst and Innovation Specialist. Use to validate new business or product ideas, design falsifiable experiments, 
+- [startup-validation-specialist](../../agents/startup/startup-validation-specialist.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [business-model-analysis](../../skills/startup/business-model-analysis/SKILL.md) | original | MIT (this repository) | no | Design or stress-test a business model — value proposition, segments, channels, revenue streams, cost structure and unit economics (contribu |
-| [startup-idea-validation](../../skills/startup/startup-idea-validation/SKILL.md) | original | MIT (this repository) | no | Validate a startup or new-product idea with evidence before building — problem severity, customer and buying trigger, bottom-up market size, |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [business-model-analysis](../../skills/startup/business-model-analysis/SKILL.md) | original | no |
+| [startup-idea-validation](../../skills/startup/startup-idea-validation/SKILL.md) | original | no |
 
 ## Roles (startup-product)
 
