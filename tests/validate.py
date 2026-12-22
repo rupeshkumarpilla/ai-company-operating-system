@@ -276,21 +276,66 @@ SECRET_PATTERNS = [
 ]
 
 
+def repo_files():
+    """Files git would commit: tracked plus untracked-but-not-ignored.
+
+    Skips gitignored folders such as .venv/ or private company memory, which are
+    never committed. Falls back to a full walk outside a git work tree.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=ROOT, capture_output=True, check=True,
+        ).stdout
+        return [ROOT / f for f in out.decode("utf-8", "surrogateescape").split("\0") if f]
+    except (OSError, subprocess.CalledProcessError):
+        return [p for p in ROOT.rglob("*") if ".git" not in p.parts]
+
+
 def check_secrets():
     hits = 0
-    for p in ROOT.rglob("*"):
-        if not p.is_file() or ".git" in p.parts or p.suffix.lower() not in TEXT_EXT:
+    files = repo_files()
+    for p in files:
+        if not p.is_file() or p.suffix.lower() not in TEXT_EXT:
             continue
         text = p.read_text(errors="ignore")
         for label, rx in SECRET_PATTERNS:
             for m in rx.finditer(text):
                 hits += 1
                 err("secrets", f"{p.relative_to(ROOT)}: possible {label}: {m.group(0)[:12]}…")
-    for forbidden in (".env", "credentials.json", "secrets.json"):
-        for p in ROOT.rglob(forbidden):
-            if ".git" not in p.parts:
-                err("secrets", f"forbidden file committed: {p.relative_to(ROOT)}")
+    forbidden = {".env", "credentials.json", "secrets.json"}
+    for p in files:
+        if p.name in forbidden:
+            err("secrets", f"forbidden file committed: {p.relative_to(ROOT)}")
     PASSED.append(f"secret scan: {hits} findings")
+
+
+COMPANY_PATH = re.compile(r"companies/([a-z0-9_-]+)/")
+SHARED_DIRS = ("skills", "agents", "runtime", "hooks", "commands", "workflows", "integrations")
+LOADED_DIRS = ("skills", "agents", "runtime", "hooks", "commands")
+
+
+def check_company_isolation():
+    """Shared capabilities must not hard-code a specific company's folder.
+
+    Company paths come from COMPANY_OS_COMPANY or the install marker at run time.
+    Allowed: the companies/_template/ scaffold. Markdown docs outside the folders the
+    model loads (e.g. workflows/schema.md) may show the synthetic example.
+    """
+    n = 0
+    for p in repo_files():
+        rel = p.relative_to(ROOT)
+        if not rel.parts or rel.parts[0] not in SHARED_DIRS or not p.is_file():
+            continue
+        if p.suffix.lower() not in TEXT_EXT or is_third_party(p):
+            continue
+        if p.suffix == ".md" and rel.parts[0] not in LOADED_DIRS:
+            continue
+        for m in COMPANY_PATH.finditer(p.read_text(errors="ignore")):
+            if m.group(1) != "_template":
+                n += 1
+                err("isolation", f"{rel}: hard-coded company path companies/{m.group(1)}/")
+    PASSED.append(f"company isolation: {n} hard-coded company paths")
 
 
 LINK = re.compile(r"\]\(([^)\s#]+)(#[^)]*)?\)")
@@ -298,8 +343,8 @@ LINK = re.compile(r"\]\(([^)\s#]+)(#[^)]*)?\)")
 
 def check_links():
     n = 0
-    for md in ROOT.rglob("*.md"):
-        if ".git" in md.parts:
+    for md in repo_files():
+        if md.suffix != ".md" or not md.is_file():
             continue
         third = is_third_party(md) or "Third-party agent:" in md.read_text(errors="ignore")
         for m in LINK.finditer(md.read_text(errors="ignore")):
@@ -470,6 +515,7 @@ def main(argv):
     check_integrations(agents)
     check_companies()
     check_secrets()
+    check_company_isolation()
     check_links()
     check_docs()
     check_runtime_guide(skills, agents)

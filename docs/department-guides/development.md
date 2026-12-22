@@ -4,15 +4,17 @@
 
 ## Agents
 
-- **full-stack-developer** (original) — Senior Frontend, Backend and Full-Stack Developer. Use to implement websites, web apps, APIs, data pipelines and integrations (including MCP servers) in the tar
-- **qa-security-reviewer** (original) — QA, Accessibility and Security Reviewer. Use to test features (functional, regression, cross-browser, responsive), audit accessibility (WCAG 2.2 AA) and review 
+- [full-stack-developer](../../agents/development/full-stack-developer.md) (original)
+- [qa-security-reviewer](../../agents/development/qa-security-reviewer.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [mcp-builder](../../skills/development/mcp-builder/SKILL.md) | third-party | Apache-2.0 | yes | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-design |
-| [webapp-testing](../../skills/development/webapp-testing/SKILL.md) | third-party | Apache-2.0 | yes | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI be |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [mcp-builder](../../skills/development/mcp-builder/SKILL.md) | third-party | yes |
+| [webapp-testing](../../skills/development/webapp-testing/SKILL.md) | third-party | yes |
 
 ## Roles (design-development)
 

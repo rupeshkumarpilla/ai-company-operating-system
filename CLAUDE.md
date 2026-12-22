@@ -9,7 +9,7 @@
 - Skills call their own scripts as `"${CLAUDE_SKILL_DIR}/scripts/x.py"`; repository scripts via `scripts/os_run.py` (validator enforces).
 - Live evals (use Claude usage, need a logged-in CLI): `python3 scripts/run_evals.py --suite all --label <run>`.
 - Scripts must stay Python-stdlib-only. Workflows stay JSON.
-- Token economy: read `catalog/*.json` and `docs/department-guides/` before opening individual skills.
+- Token economy: discover with `catalog/index.json`, then the department guide, before opening individual skills (full `catalog/*.json` only when you need licences, tools or provenance).
 - Progress and next phases: `PROGRESS.md`.
 
 ## Token discipline (development sessions)

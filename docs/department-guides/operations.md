@@ -4,22 +4,24 @@
 
 ## Agents
 
-- **operations-manager** (original) — Operations Manager covering Inventory Analyst, Procurement Specialist, Supplier Researcher, Manufacturing Planner, Quality Management, Logistics and Warehouse O
-- **quality-food-safety-coordinator** (original) — Quality and Food-Safety Coordinator. Use for any complaint involving illness, injury, contamination, foreign objects or broken seals, for batch holds and tracea
+- [operations-manager](../../agents/operations/operations-manager.md) (original)
+- [quality-food-safety-coordinator](../../agents/operations/quality-food-safety-coordinator.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [capacity-planner](../../skills/operations/capacity-planner/SKILL.md) | third-party | MIT | yes | Size an ops or support team and plan headcount: Erlang C queue models, utilization risk, hiring order. Use whenever the user asks how many a |
-| [coo-advisor](../../skills/operations/coo-advisor/SKILL.md) | third-party | MIT | yes | Use for operations leadership: process design, OKR execution, operating cadence, bottlenecks or scaling playbooks. Tracks OKRs with okr_trac |
-| [inventory-risk-analysis](../../skills/operations/inventory-risk-analysis/SKILL.md) | original | MIT (this repository) | yes | Identify and prioritise inventory risks — stockouts, overstock, dead stock and expiry — using demand, demand variability, lead times and ser |
-| [process-mapper](../../skills/operations/process-mapper/SKILL.md) | third-party | MIT | yes | Use when documenting an end-to-end business process (procurement, onboarding, handoffs) and finding where work waits. Maps it with process_d |
-| [procurement-optimizer](../../skills/operations/procurement-optimizer/SKILL.md) | third-party | MIT | yes | Cut spend on software and suppliers: SaaS audit, category spend review, slow purchasing cycles, supplier consolidation. Use whenever the use |
-| [quality-incident-response](../../skills/operations/quality-incident-response/SKILL.md) | original | MIT (this repository) | no | Respond to a product quality or safety incident — customer complaints about broken seals, damage, contamination, foreign objects, wrong prod |
-| [quality-management](../../skills/operations/quality-management/SKILL.md) | original | MIT (this repository) | no | Run practical quality management for a product business — specifications and acceptance criteria, sampling and inspection plans, non-conform |
-| [supplier-comparison](../../skills/operations/supplier-comparison/SKILL.md) | original | MIT (this repository) | yes | Compare, rank and select suppliers on landed cost, lead time, on-time delivery, quality, MOQ and payment terms with transparent weights, a r |
-| [vendor-management](../../skills/operations/vendor-management/SKILL.md) | third-party | MIT | yes | Use when scoring or auditing vendors: scorecards, SLA compliance and service credits, third-party risk tier or a tier-1 vendor review. Runs  |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [capacity-planner](../../skills/operations/capacity-planner/SKILL.md) | third-party | yes |
+| [coo-advisor](../../skills/operations/coo-advisor/SKILL.md) | third-party | yes |
+| [inventory-risk-analysis](../../skills/operations/inventory-risk-analysis/SKILL.md) | original | yes |
+| [process-mapper](../../skills/operations/process-mapper/SKILL.md) | third-party | yes |
+| [procurement-optimizer](../../skills/operations/procurement-optimizer/SKILL.md) | third-party | yes |
+| [quality-incident-response](../../skills/operations/quality-incident-response/SKILL.md) | original | no |
+| [quality-management](../../skills/operations/quality-management/SKILL.md) | original | no |
+| [supplier-comparison](../../skills/operations/supplier-comparison/SKILL.md) | original | yes |
+| [vendor-management](../../skills/operations/vendor-management/SKILL.md) | third-party | yes |
 
 ## Roles (operations-supply-chain)
 

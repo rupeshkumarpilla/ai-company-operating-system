@@ -4,17 +4,19 @@
 
 ## Agents
 
-- **finance-lead** (original) — Finance lead covering Financial Analyst, Management Accountant, Cash Flow Analyst, Budget Planner, Profitability Analyst and Financial Reporting roles. Use for 
+- [finance-lead](../../agents/finance/finance-lead.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [cfo-advisor](../../skills/finance/cfo-advisor/SKILL.md) | third-party | MIT | yes | Startup finance: runway and burn, unit economics (LTV, CAC, payback), fundraising and dilution. Load whenever the user asks how long the cas |
-| [commercial-forecaster](../../skills/finance/commercial-forecaster/SKILL.md) | third-party | MIT | yes | Use when building a bookings, ARR, pipeline or NRR forecast, or a commit, best-case and pipeline board number. Forecasts with bookings_forec |
-| [financial-analyst](../../skills/finance/financial-analyst/SKILL.md) | third-party | MIT | yes | Analyze financial statements, value a company with a DCF, explain budget variance, build rolling forecasts. Use whenever the user asks what  |
-| [month-end-close](../../skills/finance/month-end-close/SKILL.md) | third-party | MIT | yes | Use when running, planning or speeding up a month-end (or quarter-end) close — building or reviewing the close checklist and calendar, recon |
-| [product-profitability-analysis](../../skills/finance/product-profitability-analysis/SKILL.md) | original | MIT (this repository) | yes | Calculate per-product (SKU) contribution margin from sales and unit-cost data, classify the portfolio (stars, volume drivers, niche, review) |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [cfo-advisor](../../skills/finance/cfo-advisor/SKILL.md) | third-party | yes |
+| [commercial-forecaster](../../skills/finance/commercial-forecaster/SKILL.md) | third-party | yes |
+| [financial-analyst](../../skills/finance/financial-analyst/SKILL.md) | third-party | yes |
+| [month-end-close](../../skills/finance/month-end-close/SKILL.md) | third-party | yes |
+| [product-profitability-analysis](../../skills/finance/product-profitability-analysis/SKILL.md) | original | yes |
 
 ## Roles (finance)
 

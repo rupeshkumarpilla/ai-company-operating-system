@@ -22,7 +22,7 @@ Use this file to continue work without repeating research. Research evidence: `c
 ## Phase 2b — Connect and prove in Claude Code (next)
 - [x] Eval harness fixed: `scripts/setup_eval.py` builds the scratch project (data, scripts, workflows; no answer
       keys); pass rule = all ★ + at most max(1, ⌊0.2·N⌋) misses; every scenario has ≥ 5 non-★ criteria and a Reference
-- [ ] Run the 8 evals in Claude Code and record scores in `evals/RESULTS.md`; fix instructions that fail
+- [x] Run the evals in Claude Code and record scores in `evals/RESULTS.md` (10 scenarios, 21 routing prompts; merged in PR #6)
 - [x] Owner approved; PR #1 merged into main 2026-12-03 (merge commit b758590)
 - [ ] Clone on Mac; `scripts/install.py` into a **project** `.claude/`; run one workflow end to end in Claude Code
       (suggested: `sales-performance-analysis` on a real, anonymised export)
@@ -31,7 +31,7 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [ ] Connect ERPNext read-only against the demo site; record result in `integrations/erpnext/integration.json` status
 - [ ] Decide on `image-to-code` provenance; ask bwerneckm/startup-skills author for a LICENSE file
 
-## Phase 2c — ECC parity (2026-12-18, branch `improve/ecc-parity`, not yet committed)
+## Phase 2c — ECC parity (2026-12-18, branch `improve/ecc-parity`, merged in PR #6)
 - [x] Plugin packaging + marketplace, 4 commands, SessionStart routing hook; `claude plugin validate .` passes
 - [x] Headless eval runner `scripts/run_evals.py` + 16 routing prompts; deliverable files graded; `--regrade`
 - [x] Portable script paths (`${CLAUDE_SKILL_DIR}`, `os_run.py`, install marker) — tested from copy and symlink installs
@@ -43,7 +43,7 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [ ] `/plugin marketplace add` + `/plugin install` from GitHub not yet tried (changes user settings: owner step)
 - [ ] Optional: port evals to native `claude plugin eval` format (baseline arm = with/without plugin)
 
-## Phase 2d — Memory, cost, data (2026-12-18, uncommitted)
+## Phase 2d — Memory, cost, data (2026-12-18, merged in PR #6)
 - [x] Company memory + RAG + graphify; knowledge-manager; scenario 09 passes; routing r17–r18 pass
 - [x] Model tiers enforced; Sonnet evaluated (routing 17/18, scenarios 4/9) → routine on Sonnet, judgment on Opus
 - [x] data-intake + data-steward; routing r19 passes
@@ -58,6 +58,18 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [ ] Repeat the benchmark with `--k`-style repeats before quoting smaller differences (single runs vary ±10 %)
 - [ ] Optional: plugin "lite" variant (plugins cannot filter per company today); dedupe department guides vs catalog
 - [ ] Rejected after research: vector DBs (chroma, lancedb), bm25s, repomix, langfuse — see the 2026-12-20 report
+
+## Phase 4 — Improvement (started 2026-12-22; baseline `docs/PROJECT_UNDERSTANDING.md`)
+- [x] 4.1 Validator scans only committable files (tracked + untracked-not-ignored); `.venv/` no longer fails locally
+- [x] 4.2 Corrected stale status lines in PROGRESS.md / README.md
+- [x] 4.3 Company isolation: validator fails if a shared skill, agent, hook, workflow or integration hard-codes a company folder;
+      scripts resolve company paths only via `COMPANY_OS_COMPANY` / the install marker
+- [x] 4.4 Runtime gates: `scripts/run_ledger.py` records each workflow step and approval in `companies/<slug>/runs/`; refuses a gated step
+      without a recorded approval (still model-driven, but checkable afterwards)
+- [x] 4.5 Plugin profiles: `build_plugin.py --profile <company.json> --out DIR` builds a trimmed plugin outside the repo (example after profile fix: 71 skills, 24 agents, 16 of 17 workflows; loading verified at 67)
+- [ ] 4.6 Grader stability: grade borderline criteria 3× and take the majority (eval cost ↑ ~20 %)
+- [x] 4.7 Guide de-duplication: guides no longer repeat descriptions or licences (in `catalog/index.json` / `skills.json`); 42.7k → 27.0k chars
+- [ ] 4.8 Repeat benchmark (k=3) and the k=3 scenario run; record before/after in `evals/benchmarks/`
 
 ## Phase 3 — Depth
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)

@@ -4,18 +4,20 @@
 
 ## Agents
 
-- **product-manager** (original) — Senior Product Manager (also Product Researcher and Roadmap Planner). Use for problem discovery, product requirements (PRDs) with acceptance criteria, prioritis
+- [product-manager](../../agents/product/product-manager.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [competitive-teardown](../../skills/product/competitive-teardown/SKILL.md) | third-party | MIT | yes | Deep competitor teardown: pricing, reviews, hiring, SEO, UX, scored across 12 dimensions with SWOT and positioning maps. Use whenever the us |
-| [experiment-designer](../../skills/product/experiment-designer/SKILL.md) | third-party | MIT | yes | Plan A/B tests and product experiments: hypotheses, sample size, priority, reading results. Use whenever the user asks if a test won, how lo |
-| [product-discovery](../../skills/product/product-discovery/SKILL.md) | third-party | MIT | yes | Validate product ideas: map assumptions, plan discovery sprints, test problem-solution fit. Use whenever the user asks if an idea is worth b |
-| [product-manager-toolkit](../../skills/product/product-manager-toolkit/SKILL.md) | third-party | MIT | yes | PM toolkit: RICE prioritization, customer interview synthesis, PRDs and go-to-market. Use whenever the user asks what to build next, to rank |
-| [product-strategist](../../skills/product/product-strategist/SKILL.md) | third-party | MIT | yes | Head of Product: quarterly OKRs cascaded from company to team, product vision, roadmap, team structure. Use whenever the user asks to set OK |
-| [roadmap-communicator](../../skills/product/roadmap-communicator/SKILL.md) | third-party | MIT | yes | Write roadmap narratives, release notes, changelogs, stakeholder updates. Use whenever the user explains plans to execs, engineers or custom |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [competitive-teardown](../../skills/product/competitive-teardown/SKILL.md) | third-party | yes |
+| [experiment-designer](../../skills/product/experiment-designer/SKILL.md) | third-party | yes |
+| [product-discovery](../../skills/product/product-discovery/SKILL.md) | third-party | yes |
+| [product-manager-toolkit](../../skills/product/product-manager-toolkit/SKILL.md) | third-party | yes |
+| [product-strategist](../../skills/product/product-strategist/SKILL.md) | third-party | yes |
+| [roadmap-communicator](../../skills/product/roadmap-communicator/SKILL.md) | third-party | yes |
 
 ## Roles (startup-product)
 

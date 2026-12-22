@@ -4,34 +4,36 @@
 
 ## Agents
 
-- **content-creator** (original) — Content Creator for social posts, emails, blog articles, product descriptions and ad copy. Use to draft and edit day-to-day content in the brand voice from an a
-- **marketing-analytics-specialist** (original) — Marketing Analytics and Marketing Intelligence Specialist. Use for funnel analysis, campaign and channel performance, CAC and ROAS by channel, attribution sanit
-- **marketing-strategist** (original) — Chief Marketing Strategist covering Brand, Content, Copywriting, Social Media, Growth, Email, Paid Advertising and CRO roles. Use for positioning and messaging,
-- **seo-geo-specialist** (original) — SEO and GEO (generative engine / AI-search visibility) Specialist. Use for technical SEO audits, keyword and intent research, content gap and topic-cluster stra
+- [content-creator](../../agents/marketing/content-creator.md) (original)
+- [marketing-analytics-specialist](../../agents/marketing/marketing-analytics-specialist.md) (original)
+- [marketing-strategist](../../agents/marketing/marketing-strategist.md) (original)
+- [seo-geo-specialist](../../agents/marketing/seo-geo-specialist.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [ad-creative](../../skills/marketing/ad-creative/SKILL.md) | third-party | MIT | no | When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations  |
-| [ads](../../skills/marketing/ads/SKILL.md) | third-party | MIT | no | When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which c |
-| [ai-seo](../../skills/marketing/ai-seo/SKILL.md) | third-party | MIT | no | When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which |
-| [analytics](../../skills/marketing/analytics/SKILL.md) | third-party | MIT | no | When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name even |
-| [competitor-profiling](../../skills/marketing/competitor-profiling/SKILL.md) | third-party | MIT | no | When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusion  |
-| [competitors](../../skills/marketing/competitors/SKILL.md) | third-party | MIT | no | When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a p |
-| [content-strategy](../../skills/marketing/content-strategy/SKILL.md) | third-party | MIT | no | When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic |
-| [conversion-tracking](../../skills/marketing/conversion-tracking/SKILL.md) | third-party | MIT | yes | When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are |
-| [copy-editing](../../skills/marketing/copy-editing/SKILL.md) | third-party | MIT | no | When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rew |
-| [copywriting](../../skills/marketing/copywriting/SKILL.md) | third-party | MIT | no | When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead |
-| [cro](../../skills/marketing/cro/SKILL.md) | third-party | MIT | no | When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or re |
-| [customer-research](../../skills/marketing/customer-research/SKILL.md) | third-party | MIT | no | When the user wants to run or synthesize customer research, or asks what customer quotes, reviews, or feedback really mean, what is safe to  |
-| [emails](../../skills/marketing/emails/SKILL.md) | third-party | MIT | no | When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welc |
-| [launch](../../skills/marketing/launch/SKILL.md) | third-party | MIT | no | When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt,  |
-| [marketing-plan](../../skills/marketing/marketing-plan/SKILL.md) | third-party | MIT | no | When the user wants a full marketing or go-to-market plan for a client, an advised company, or their own product, or asks how to sequence or |
-| [pricing](../../skills/marketing/pricing/SKILL.md) | third-party | MIT | no | When the user wants to set pricing and packaging, or asks what to charge, whether to raise prices, or how to move existing customers: tiers, |
-| [product-marketing](../../skills/marketing/product-marketing/SKILL.md) | third-party | MIT | no | When the user wants to create or update the product marketing context doc (.agents/product-marketing.md), or asks what belongs in it or whet |
-| [seo-audit](../../skills/marketing/seo-audit/SKILL.md) | third-party | MIT | no | When the user wants to audit or diagnose SEO, or asks why traffic dropped, a page won't rank, or whether a setup like canonicals, hreflang,  |
-| [social](../../skills/marketing/social/SKILL.md) | third-party | MIT | no | When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or  |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [ad-creative](../../skills/marketing/ad-creative/SKILL.md) | third-party | no |
+| [ads](../../skills/marketing/ads/SKILL.md) | third-party | no |
+| [ai-seo](../../skills/marketing/ai-seo/SKILL.md) | third-party | no |
+| [analytics](../../skills/marketing/analytics/SKILL.md) | third-party | no |
+| [competitor-profiling](../../skills/marketing/competitor-profiling/SKILL.md) | third-party | no |
+| [competitors](../../skills/marketing/competitors/SKILL.md) | third-party | no |
+| [content-strategy](../../skills/marketing/content-strategy/SKILL.md) | third-party | no |
+| [conversion-tracking](../../skills/marketing/conversion-tracking/SKILL.md) | third-party | yes |
+| [copy-editing](../../skills/marketing/copy-editing/SKILL.md) | third-party | no |
+| [copywriting](../../skills/marketing/copywriting/SKILL.md) | third-party | no |
+| [cro](../../skills/marketing/cro/SKILL.md) | third-party | no |
+| [customer-research](../../skills/marketing/customer-research/SKILL.md) | third-party | no |
+| [emails](../../skills/marketing/emails/SKILL.md) | third-party | no |
+| [launch](../../skills/marketing/launch/SKILL.md) | third-party | no |
+| [marketing-plan](../../skills/marketing/marketing-plan/SKILL.md) | third-party | no |
+| [pricing](../../skills/marketing/pricing/SKILL.md) | third-party | no |
+| [product-marketing](../../skills/marketing/product-marketing/SKILL.md) | third-party | no |
+| [seo-audit](../../skills/marketing/seo-audit/SKILL.md) | third-party | no |
+| [social](../../skills/marketing/social/SKILL.md) | third-party | no |
 
 ## Roles (marketing)
 

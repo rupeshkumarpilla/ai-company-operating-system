@@ -4,17 +4,19 @@
 
 ## Agents
 
-- **design-lead** (original) — Product Design Lead covering Creative Director, UX Architect, UI Designer, Design Systems and Accessibility roles. Use to set visual direction, design informati
+- [design-lead](../../agents/design/design-lead.md) (original)
 
 ## Skills
 
-| Skill | Origin | Licence | Scripts | Use when |
-|---|---|---|---|---|
-| [design-reference-library](../../skills/design/design-reference-library/SKILL.md) | original | MIT (this repository) | no | Use real-world design-system analyses (VoltAgent/awesome-design-md DESIGN.md collection, MIT) to choose and justify a visual direction — mat |
-| [frontend-design](../../skills/design/frontend-design/SKILL.md) | third-party | Apache-2.0 | no | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typog |
-| [ui-design-system](../../skills/design/ui-design-system/SKILL.md) | third-party | MIT | yes | Use when building a design system: tokens, component docs, responsive scales or developer handoff. Generates tokens with design_token_genera |
-| [ux-researcher-designer](../../skills/design/ux-researcher-designer/SKILL.md) | third-party | MIT | yes | UX research: personas, journey maps, usability test plans, synthesis. Use whenever the user asks who their users are or why they struggle. |
-| [web-interface-guidelines](../../skills/design/web-interface-guidelines/SKILL.md) | original | MIT (this repository) | no | Review UI code or a running page against the Vercel Web Interface Guidelines (accessibility, forms, focus, animation, typography, performanc |
+Descriptions: `catalog/index.json`. Licences: `catalog/skills.json`.
+
+| Skill | Origin | Scripts |
+|---|---|---|
+| [design-reference-library](../../skills/design/design-reference-library/SKILL.md) | original | no |
+| [frontend-design](../../skills/design/frontend-design/SKILL.md) | third-party | no |
+| [ui-design-system](../../skills/design/ui-design-system/SKILL.md) | third-party | yes |
+| [ux-researcher-designer](../../skills/design/ux-researcher-designer/SKILL.md) | third-party | yes |
+| [web-interface-guidelines](../../skills/design/web-interface-guidelines/SKILL.md) | original | no |
 
 ## Roles (design-development)
 
