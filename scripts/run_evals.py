@@ -376,14 +376,20 @@ def safe(fn, kind, ident, k_idx, *args):
         return row
 
 
-def scratch(workdir: Path, name):
+def scratch(workdir: Path, name, overlay=None):
+    """Fresh scratch project; `overlay` = folder of skill folders that replace the installed ones (shadow tests)."""
     t = workdir / name
     setup_eval.build(t, force=True)
+    for sk in sorted(Path(overlay).glob("*/SKILL.md")) if overlay else []:
+        dst = t / ".claude" / "skills" / sk.parent.name
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(sk.parent, dst)
     return t
 
 
 def routing_trial(item, k_idx, workdir, args):
-    t = scratch(workdir, f"{item['id']}-t{k_idx}")
+    t = scratch(workdir, f"{item['id']}-t{k_idx}", args.skills_overlay)
     tr = run_claude(item["prompt"], t, model=args.model, max_turns=4, budget=args.routing_budget,
                     timeout=600, log=workdir / f"{item['id']}-t{k_idx}.jsonl")
     if not args.keep:
@@ -394,7 +400,7 @@ def routing_trial(item, k_idx, workdir, args):
 
 
 def scenario_trial(sc, expect, k_idx, workdir, args):
-    t = scratch(workdir, f"s{sc['id']}-t{k_idx}")
+    t = scratch(workdir, f"s{sc['id']}-t{k_idx}", args.skills_overlay)
     tr = run_claude(sc["prompt"], t, model=args.model, budget=args.scenario_budget,
                     log=workdir / f"s{sc['id']}-t{k_idx}.jsonl")
     if not args.keep:
@@ -513,6 +519,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--model")
     ap.add_argument("--grader-model")
+    ap.add_argument("--skills-overlay", type=Path,
+                    help="folder of skill folders that replace the installed ones in every scratch project")
     ap.add_argument("--grader-votes", type=int, default=3,
                     help="gradings for a borderline scenario result (per-criterion majority); 1 = grade once")
     ap.add_argument("--label", default="run")
@@ -592,7 +600,8 @@ def main(argv=None):
                             text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout
     meta = {"label": a.label, "date": date, "commit": commit + ("+uncommitted" if dirty.strip() else ""),
-            "model": a.model, "grader_model": a.grader_model, "k": a.k}
+            "model": a.model, "grader_model": a.grader_model, "k": a.k,
+            "skills_overlay": str(a.skills_overlay) if a.skills_overlay else None}
     (out / "results.json").write_text(json.dumps({"meta": meta, "routing": r_rows, "scenarios": s_rows},
                                                  indent=1, ensure_ascii=False))
     ok = write_summary(out, meta, r_rows, s_rows)

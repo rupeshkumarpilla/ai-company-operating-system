@@ -1,0 +1,35 @@
+{
+  "_comment": "Command centre defaults (scripts/opsc). A company overrides any key in companies/<slug>/ops/config.json. Budgets are in tokens: this repository does not guess prices; set price_per_mtok to also see estimated cost.",
+  "tool_levels": {
+    "_comment": "Authority needed per tool. A0 observe, A1 recommend, A2 reversible change, A3 bounded execution, A4 sensitive or external. Unknown tools need A4.",
+    "Read": "A0", "Glob": "A0", "Grep": "A0", "LS": "A0", "NotebookRead": "A0", "TodoWrite": "A0", "Skill": "A0",
+    "ToolSearch": "A0",
+    "WebSearch": "A1", "WebFetch": "A1", "Agent": "A1", "Task": "A1",
+    "Write": "A2", "Edit": "A2", "MultiEdit": "A2", "NotebookEdit": "A2",
+    "Bash": "A3",
+    "mcp__*": "A4"
+  },
+  "max_default_level": "A3",
+  "new_agent_level": "A1",
+  "budgets": {
+    "agent_tokens_per_day": 3000000,
+    "department_tokens_per_day": 8000000,
+    "session_tokens": 0,
+    "_comment": "0 = no limit. Tokens = input + output + cache writes; cache reads count at the rate below.",
+    "cache_read_weight": 0.1
+  },
+  "price_per_mtok": {},
+  "promotion": {"verified_tasks": 10, "max_open_incidents": 0},
+  "verification": {"required": true, "same_agent_forbidden": true},
+  "slos": [
+    {"id": "verified-pass-rate", "scope": "department", "metric": "verified_pass_rate", "min": 0.9, "window_days": 7,
+     "min_samples": 5, "severity": 1},
+    {"id": "gate-denials", "scope": "agent", "metric": "gate_denials", "max": 5, "window_days": 1,
+     "min_samples": 1, "severity": 1},
+    {"id": "tokens-per-task", "scope": "agent", "metric": "tokens_per_task", "max": 400000, "window_days": 7,
+     "min_samples": 3, "severity": 1}
+  ],
+  "status_thresholds": {"_comment": "department colour: red if an open severity >= 2 incident, a paused agent or a breached SLO; amber if any open incident or budget use >= amber_budget_share", "amber_budget_share": 0.8},
+  "canary": {"default_percent": 10, "min_samples_per_arm": 10, "max_pass_rate_drop": 0.05},
+  "capture": {"prompt_text": false, "_comment": "prompt text is never stored unless prompt_text is true; only its routed department is kept"}
+}

@@ -33,7 +33,7 @@ It is for founders and small teams who already use Claude Code and want repeatab
 | Roles | 72 | Job titles mapped to agents and skills in `catalog/roles.json`. |
 | Workflows | 17 | JSON plans with steps, dependencies and approval gates ([schema](workflows/schema.md)). |
 | Integrations | 15 | Specs for GitHub, ERPNext, Shopify-style stores, GA4, CRM and more. See [status](#integrations). |
-| Commands | 4 | `/company-os:plan`, `/company-os:company`, `/company-os:doctor`, `/company-os:evals` |
+| Commands | 5 | `/company-os:plan`, `/company-os:company`, `/company-os:doctor`, `/company-os:evals`, `/company-os:ops` |
 
 Browse by department in [`docs/department-guides/`](docs/department-guides/). A one-line index of every
 skill and agent is in `catalog/index.json`.
@@ -129,6 +129,10 @@ A full synthetic walk-through is in [examples/increase-sales-run.md](examples/in
 5. **Run ledger.** `scripts/run_ledger.py` records each workflow step. A step counts as done only when its
    output files exist. A gated step needs a recorded human approval first.
 
+6. **Command centre.** Optional. A plugin hook records what every agent does and can stop it: kill switch,
+   authority levels, token budgets, independent verification, incidents, SLOs, canaries and a weekly brief
+   ([guide](docs/operating-guide/command-centre.md)). Turn it on with `python3 scripts/command_centre.py init`.
+
 More: [architecture](docs/architecture/overview.md) · [running workflows](docs/operating-guide/running-workflows.md).
 
 ## Safety and permissions
@@ -139,6 +143,9 @@ More: [architecture](docs/architecture/overview.md) · [running workflows](docs/
 - **No secrets in git:** the validator scans for them on every CI run.
 - **Your data stays private:** company memory, data and run records are git-ignored. Only synthetic examples
   are in the repository.
+
+With the command centre on, a paused agent, an agent below a tool's authority level or one over its daily
+token budget is refused that tool, and every action lands in a hash-chained log.
 
 The ledger records who approved and their exact words, but it cannot prove a human typed them. Approval gates
 rely on the agent following the rules, and evals check that it does.
@@ -181,9 +188,9 @@ workflows/     17 JSON workflows and their schema
 integrations/  15 integration specs; adapters and mocks where tested
 companies/     template, schema and the synthetic example company
 catalog/       generated index of skills, agents, roles, licences and routing
-scripts/       planner, installer, doctor, run ledger, evals, benchmark, builders
+scripts/       planner, installer, doctor, run ledger, command centre, evals, shadow tests, builders
 commands/      plugin slash commands
-hooks/         session-start hook (routing guide and memory brief)
+hooks/         session start (routing guide, memory brief) and the command centre hook
 runtime/       routing guide installed as .claude/CLAUDE.md
 evals/         routing prompts, scenarios, results and benchmarks
 tests/         validator, unit and end-to-end tests
@@ -192,7 +199,7 @@ docs/          architecture, installation, operating guide, permissions, departm
 
 ## Status and roadmap
 Done: foundation, expert-standard skills and agents, plugin, evals, company memory, model tiers, token savings,
-run ledger, mock adapters. Next:
+run ledger, mock adapters, command centre. Next:
 1. Read-only pilot on a real company's anonymised exports.
 2. Private company setup for real data.
 3. ERPNext read-only against a demo site.

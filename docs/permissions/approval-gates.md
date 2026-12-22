@@ -26,3 +26,5 @@ Workflow runs keep a ledger (`scripts/run_ledger.py`, stored in `companies/<slug
   so later edits to a deliverable show.
 - The ledger cannot prove who typed an approval; an agent recording an approval the human did not give breaks
   this policy.
+- With the command centre on, the run ledger's approvals and verifications also go into its hash-chained event log
+  (see `docs/operating-guide/command-centre.md`).
