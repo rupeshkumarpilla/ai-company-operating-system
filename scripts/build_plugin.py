@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "company-os"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 DESCRIPTION = ("AI Company Operating System: business skills and senior-specialist agents organised like a "
                "company (sales, finance, operations, marketing, product, design, HR, customer success, BI, "
                "startup, executive), with a company orchestrator, workflows, approval gates and company context.")

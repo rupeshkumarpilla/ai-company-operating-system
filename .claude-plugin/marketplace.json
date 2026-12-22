@@ -12,7 +12,7 @@
       "name": "company-os",
       "source": "./",
       "description": "AI Company Operating System: business skills and senior-specialist agents organised like a company (sales, finance, operations, marketing, product, design, HR, customer success, BI, startup, executive), with a company orchestrator, workflows, approval gates and company context.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "author": {
         "name": "rupeshkumarpilla",
         "url": "https://github.com/rupeshkumarpilla"
