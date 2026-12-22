@@ -18,7 +18,7 @@ integrations and business automation capabilities — built for **Claude Code**,
 | `catalog/` | Researched repositories, skills, agents, licences, integrations, routing, external (non-vendored) skills |
 | `scripts/` | Planner, installer, doctor, eval runner, importer, catalog/plugin/doc builders, company config tool (Python stdlib only) |
 | `.claude-plugin/`, `commands/`, `hooks/` | Claude Code plugin `company-os`: manifest, marketplace, 4 commands, SessionStart routing hook |
-| `tests/` | Repository validator + 10 end-to-end scenarios on synthetic data and a mock ERPNext |
+| `tests/` | Repository validator and unit + end-to-end tests on synthetic data and a mock ERPNext (eval scenarios live in `evals/`) |
 | `docs/` | Architecture, installation, operating guide, permissions & governance, integrations, department guides |
 
 ## How it works
