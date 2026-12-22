@@ -71,9 +71,9 @@ Use this file to continue work without repeating research. Research evidence: `c
 - [x] 4.7 Guide de-duplication: guides no longer repeat descriptions or licences (in `catalog/index.json` / `skills.json`); 42.7k → 27.0k chars
 - [x] 4.8 Repeat runs (2026-12-22, Sonnet): benchmark k=3 medians $0.699 vs $0.659 single-run (+6 %, within run-to-run spread;
       `evals/benchmarks/2026-12-22-phase4-k3.md`); scenarios pass^3 8/10, 02 and 06 fail every trial (`evals/RESULTS.md`)
-- [ ] 4.9 Fix 02 (discount: flag SKUs whose margin falls below the floor) and 06 (idea: restate as a testable hypothesis)
-      on Sonnet, then re-run those two at k=3
-- [ ] 4.10 Grader: retry once when it returns fewer verdicts than criteria (02 trial 1)
+- [x] 4.9 Fix 02 (discount: flag SKUs whose margin falls below the floor) and 06 (idea: restate as a testable hypothesis)
+      on Sonnet, then re-run those two at k=3 → both pass 3/3 (`evals/RESULTS.md`)
+- [x] 4.10 Grader: retry once when it returns fewer verdicts than criteria (02 trial 1)
 
 ## Phase 3 — Depth
 - [ ] 3D Technical Artist: vet a redistributable Blender skill or write one (gap noted in roles.json)
