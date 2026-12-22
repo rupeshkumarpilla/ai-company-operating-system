@@ -66,7 +66,7 @@ Use this file to continue work without repeating research. Research evidence: `c
       scripts resolve company paths only via `COMPANY_OS_COMPANY` / the install marker
 - [x] 4.4 Runtime gates: `scripts/run_ledger.py` records each workflow step and approval in `companies/<slug>/runs/`; refuses a gated step
       without a recorded approval (still model-driven, but checkable afterwards)
-- [x] 4.5 Plugin profiles: `build_plugin.py --profile <company.json> --out DIR` builds a trimmed plugin outside the repo (example: 67 skills, 24 agents; verified loading)
+- [x] 4.5 Plugin profiles: `build_plugin.py --profile <company.json> --out DIR` builds a trimmed plugin outside the repo (example after profile fix: 71 skills, 24 agents, 16 of 17 workflows; loading verified at 67)
 - [ ] 4.6 Grader stability: grade borderline criteria 3× and take the majority (eval cost ↑ ~20 %)
 - [x] 4.7 Guide de-duplication: guides no longer repeat descriptions or licences (in `catalog/index.json` / `skills.json`); 42.7k → 27.0k chars
 - [ ] 4.8 Repeat benchmark (k=3) and the k=3 scenario run; record before/after in `evals/benchmarks/`
