@@ -42,10 +42,10 @@
     "Start read-only"
   ],
   "security": [
-    "Contact data is personal data \u2014 minimise",
+    "Contact data is personal data — minimise",
     "Writes and bulk updates require approval"
   ],
-  "status": "documented",
+  "status": "tested-mock (HubSpot-shaped deals -> pipeline rows and summary via integrations/crm/adapter.py, against synthetic data in integrations/crm/mock; no live CRM tested)",
   "paid_requirements": "HubSpot tiers may be paid",
   "risk": "high",
   "write_actions_require_approval": true,

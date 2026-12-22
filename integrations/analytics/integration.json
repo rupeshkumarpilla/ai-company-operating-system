@@ -32,7 +32,7 @@
     "Viewer role only",
     "Aggregate data; no user-level exports"
   ],
-  "status": "documented",
+  "status": "tested-mock (GA4 runReport response -> daily channel rows via integrations/analytics/adapter.py, against synthetic data in integrations/analytics/mock; no live property tested)",
   "paid_requirements": "none",
   "risk": "medium",
   "write_actions_require_approval": true,

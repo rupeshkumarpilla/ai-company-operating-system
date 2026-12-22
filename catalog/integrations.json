@@ -4,7 +4,7 @@
     {
       "id": "analytics",
       "name": "Website analytics (GA4)",
-      "status": "documented",
+      "status": "tested-mock (GA4 runReport response -> daily channel rows via integrations/analytics/adapter.py, against synthetic data in integrations/analytics/mock; no live property tested)",
       "risk": "medium",
       "paid_requirements": "none"
     },
@@ -32,7 +32,7 @@
     {
       "id": "crm",
       "name": "CRM",
-      "status": "documented",
+      "status": "tested-mock (HubSpot-shaped deals -> pipeline rows and summary via integrations/crm/adapter.py, against synthetic data in integrations/crm/mock; no live CRM tested)",
       "risk": "high",
       "paid_requirements": "HubSpot tiers may be paid"
     },
@@ -46,7 +46,7 @@
     {
       "id": "ecommerce",
       "name": "Ecommerce",
-      "status": "documented",
+      "status": "tested-mock (Shopify-shaped orders -> sales rows via integrations/ecommerce/adapter.py, checked end to end against synthetic data in integrations/ecommerce/mock; no live store connection tested)",
       "risk": "high",
       "paid_requirements": "platform subscription"
     },

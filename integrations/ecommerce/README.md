@@ -1,6 +1,6 @@
 # Ecommerce integration
 
-**Status:** documented. A template here does **not** mean the integration is connected.
+**Status:** tested-mock (Shopify-shaped orders -> sales rows via integrations/ecommerce/adapter.py, checked end to end against synthetic data in integrations/ecommerce/mock; no live store connection tested). A template here does **not** mean the integration is connected.
 
 ## Purpose
 Orders, products and customers from the online store.
@@ -36,3 +36,9 @@ platform subscription
 
 ## Risk level
 high — see `docs/permissions/permission-model.md`.
+
+## Adapter (read-only)
+`python3 integrations/ecommerce/adapter.py orders.json --csv sales.csv`
+
+Shopify Admin API orders JSON (`status=any`, a date range). Leaves out test and cancelled orders; revenue is net of line discounts and refunds; dates are the order's local date; no customer fields are copied. Then run `data-intake` on `sales.csv` before analysis.
+Tests: `tests/test_adapters.py` (synthetic mock in `mock/`).
