@@ -15,6 +15,7 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import shutil
+import statistics
 import subprocess
 import sys
 from pathlib import Path
@@ -29,7 +30,7 @@ DEV_EXCLUDE = {".git", "evals", "out", "__pycache__", ".DS_Store", "graphify-out
 
 
 def project(task, work: Path):
-    t = work / task["id"]
+    t = work / task.get("run_id", task["id"])
     if task["mode"] == "dev":
         if t.exists():
             shutil.rmtree(t)
@@ -43,7 +44,7 @@ def run_task(task, work, model):
     try:
         t = project(task, work)
         tr = run_evals.run_claude(task["prompt"], t, model=model, max_turns=task.get("max_turns", 12), budget=1.5,
-                                  timeout=900, log=work / f"{task['id']}.jsonl")
+                                  timeout=900, log=work / f"{task.get('run_id', task['id'])}.jsonl")
     except BaseException as e:  # a crash is a recorded failure, never a silent gap
         if isinstance(e, KeyboardInterrupt):
             raise
@@ -52,8 +53,27 @@ def run_task(task, work, model):
            "files_read": tr["files_read"], "turns": tr["turns"], "duration_s": tr["duration_s"],
            "cost_usd": round(tr["cost_usd"] or 0, 4), "skills": tr["skills"], "error": tr["error"],
            "sanity": task.get("expect", "").lower() in (tr["answer"] or "").lower()}
-    shutil.rmtree(work / task["id"], ignore_errors=True)
+    shutil.rmtree(work / task.get("run_id", task["id"]), ignore_errors=True)
     return row
+
+
+def median_rows(trials):
+    """One row per task: the median of each metric over its trials (all trials kept alongside)."""
+    by = {}
+    for r in trials:
+        by.setdefault(r["id"], []).append(r)
+    rows = []
+    for tid, rs in sorted(by.items()):
+        ok = [r for r in rs if not r.get("error")]
+        row = {"id": tid, "mode": rs[0].get("mode"), "k": len(rs), "ok_trials": len(ok),
+               "sanity": bool(ok) and all(r.get("sanity") for r in ok),
+               "error": None if ok else rs[0].get("error")}
+        for m in METRICS:
+            vals = [r[m] for r in ok if isinstance(r.get(m), (int, float))]
+            if vals:
+                row[m] = round(statistics.median(vals), 4)
+        rows.append(row)
+    return rows
 
 
 def table(rows):
@@ -88,6 +108,7 @@ def main(argv=None):
     ap.add_argument("--only", default="")
     ap.add_argument("--model")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--k", type=int, default=1, help="trials per task; rows hold the median of each metric")
     ap.add_argument("--compare", nargs=2)
     a = ap.parse_args(argv)
     if a.compare:
@@ -103,15 +124,20 @@ def main(argv=None):
     run_evals.preflight()
     work = Path.home() / ".cache" / "aios-bench" / dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     work.mkdir(parents=True)
+    if a.k < 1:
+        raise SystemExit("--k must be >= 1")
+    runs = [dict(t, run_id=f"{t['id']}-t{i}") for i in range(1, a.k + 1) for t in tasks]
     with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
-        rows = list(ex.map(lambda t: run_task(t, work, model), tasks))
+        trials = list(ex.map(lambda t: run_task(t, work, model), runs))
+    rows = median_rows(trials) if a.k > 1 else trials
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    meta = {"label": a.label, "date": dt.date.today().isoformat(), "model": model, "commit": commit}
+    meta = {"label": a.label, "date": dt.date.today().isoformat(), "model": model, "commit": commit, "k": a.k}
     out = ROOT / "evals" / "benchmarks"
     out.mkdir(exist_ok=True)
     base = out / f"{meta['date']}-{a.label}"
-    base.with_suffix(".json").write_text(json.dumps({"meta": meta, "rows": rows}, indent=1) + "\n")
-    md = f"# Benchmark {a.label} — {meta['date']} (model {model}, commit {commit}, measured)\n\n{table(rows)}\n"
+    base.with_suffix(".json").write_text(json.dumps({"meta": meta, "rows": rows, "trials": trials}, indent=1) + "\n")
+    kind = f"median of {a.k} trials" if a.k > 1 else "single run"
+    md = f"# Benchmark {a.label} — {meta['date']} (model {model}, commit {commit}, measured, {kind})\n\n{table(rows)}\n"
     base.with_suffix(".md").write_text(md)
     print(md)
     return 0 if all(not r.get("error") and r.get("sanity") for r in rows) else 1

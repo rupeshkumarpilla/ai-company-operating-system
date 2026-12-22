@@ -95,6 +95,30 @@ def apply_pass_rule(criteria, passes):
             "score": f"★ {sum(crit)}/{len(crit)} · rest {sum(rest)}/{len(rest)} · {'PASS' if ok else 'FAIL'}"}
 
 
+
+def is_borderline(criteria, passes):
+    """True when one or two verdicts decide the outcome: worth grading again.
+
+    Borderline = exactly one critical criterion failed, or the misses among the rest sit at the allowed
+    limit or one above it. A clear pass or a clear fail keeps its single grading.
+    """
+    crit_fails = sum(1 for c, p in zip(criteria, passes) if c["critical"] and not p)
+    rest = [p for c, p in zip(criteria, passes) if not c["critical"]]
+    misses, limit = rest.count(False), allowed_misses(len(rest))
+    return crit_fails == 1 or (crit_fails == 0 and limit <= misses <= limit + 1)
+
+
+def majority(gradings):
+    """Per-criterion majority over several gradings; ties fail (a pass must be earned)."""
+    n = len(gradings)
+    out = []
+    for i in range(len(gradings[0])):
+        votes = [g[i] for g in gradings]
+        yes = sum(1 for v in votes if v["pass"])
+        pick = next((v for v in votes if bool(v["pass"]) == (yes * 2 > n)), votes[0])
+        out.append(dict(pick, pass_votes=f"{yes}/{n}"))
+    return out
+
 # ---------- running Claude Code ----------
 
 def short_skill(name):
@@ -290,6 +314,36 @@ def grade(sc, trace, workdir: Path, model=None):
         return {"verdicts": None, "error": f"grader failed: {e}; stderr: {(p.stderr[-300:] if p else '')}"}
 
 
+
+def grade_stable(sc, trace, workdir: Path, model=None, votes=3):
+    """Grade once; if borderline, grade until `votes` gradings and take the per-criterion majority."""
+    first = grade(sc, trace, workdir, model)
+    if first["error"] or votes <= 1:
+        return dict(first, gradings=1)
+    passes = [bool(v["pass"]) for v in first["verdicts"]]
+    if not is_borderline(sc["criteria"], passes):
+        return dict(first, gradings=1)
+    runs, cost = [first["verdicts"]], first["grader_cost_usd"] or 0
+    for _ in range(votes - 1):
+        g = grade(sc, trace, workdir, model)
+        if g["error"]:
+            continue  # a failed re-grade does not vote
+        runs.append(g["verdicts"])
+        cost += g["grader_cost_usd"] or 0
+    if len(runs) < 2:
+        return dict(first, gradings=1)
+    return {"verdicts": majority(runs), "grader_cost_usd": cost, "error": None, "gradings": len(runs)}
+
+
+def graded_fields(sc, g):
+    """Row fields from a successful grading (shared by fresh runs and --regrade)."""
+    rule = apply_pass_rule(sc["criteria"], [bool(v["pass"]) for v in g["verdicts"]])
+    return dict(graded=True, grader_cost_usd=g["grader_cost_usd"], gradings=g.get("gradings", 1),
+                score=rule["score"], pass_=rule["pass"],
+                verdicts=[{"criterion": c["text"], "critical": c["critical"], "pass": bool(v["pass"]),
+                           "votes": v.get("pass_votes"), "evidence": v.get("evidence", "")}
+                          for c, v in zip(sc["criteria"], g["verdicts"])])
+
 # ---------- suites ----------
 
 def safe(fn, kind, ident, k_idx, *args):
@@ -344,15 +398,11 @@ def scenario_trial(sc, expect, k_idx, workdir, args):
     if args.no_grade:
         row["pass_"] = None
         return row
-    g = grade(sc, tr, workdir, args.grader_model)
+    g = grade_stable(sc, tr, workdir, args.grader_model, args.grader_votes)
     if g["error"]:
         row.update(pass_=None, grader_error=g["error"])
         return row
-    passes = [bool(v["pass"]) for v in g["verdicts"]]
-    rule = apply_pass_rule(sc["criteria"], passes)
-    row.update(graded=True, grader_cost_usd=g["grader_cost_usd"], score=rule["score"], pass_=rule["pass"],
-               verdicts=[{"criterion": c["text"], "critical": c["critical"], "pass": bool(v["pass"]),
-                          "evidence": v.get("evidence", "")} for c, v in zip(sc["criteria"], g["verdicts"])])
+    row.update(graded_fields(sc, g))
     return row
 
 
@@ -397,6 +447,8 @@ def write_summary(out: Path, meta, routing_rows, scen_rows):
             misses = "; ".join(("★ " if v["critical"] else "") + v["criterion"][:70]
                                for v in r.get("verdicts") or [] if not v["pass"])
             score = r.get("score") or r.get("grader_error") or r.get("error") or "not graded"
+            if r.get("gradings", 1) > 1:
+                score += f" (majority of {r['gradings']} gradings)"
             cost = (r.get("cost_usd") or 0) + (r.get("grader_cost_usd") or 0)
             lines.append(f"| {r['title']} | {r['trial']} | {score} | {'yes' if r['routing_pass'] else 'NO'} | "
                          f"{', '.join(r['loaded']) or 'none'} | {cost:.2f} | {misses or '—'} |")
@@ -422,14 +474,11 @@ def regrade(a, s_items, routing):
         proj = a.workdir / f"s{old['id']}-t{old['trial']}"
         tr = parse_stream(log.read_text().splitlines(), project=proj.resolve())
         row = dict(old, files=tr["files"], answer=tr["answer"], regraded=True)
-        g = grade(sc, tr, a.workdir, a.grader_model)
+        g = grade_stable(sc, tr, a.workdir, a.grader_model, a.grader_votes)
         if g["error"]:
             row.update(pass_=None, grader_error=g["error"], graded=False)
         else:
-            rule = apply_pass_rule(sc["criteria"], [bool(v["pass"]) for v in g["verdicts"]])
-            row.update(graded=True, grader_cost_usd=g["grader_cost_usd"], score=rule["score"], pass_=rule["pass"],
-                       verdicts=[{"criterion": c["text"], "critical": c["critical"], "pass": bool(v["pass"]),
-                                  "evidence": v.get("evidence", "")} for c, v in zip(sc["criteria"], g["verdicts"])])
+            row.update(graded_fields(sc, g))
         print(f"[regrade] {row['id']}: {row.get('score') or row.get('grader_error')}", flush=True)
         rows.append(row)
     out = a.out or a.regrade.parent / (a.regrade.name + "-regraded")
@@ -450,6 +499,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--model")
     ap.add_argument("--grader-model")
+    ap.add_argument("--grader-votes", type=int, default=3,
+                    help="gradings for a borderline scenario result (per-criterion majority); 1 = grade once")
     ap.add_argument("--label", default="run")
     ap.add_argument("--workdir", type=Path)
     ap.add_argument("--out", type=Path)
@@ -469,6 +520,8 @@ def main(argv=None):
     s_items = [s for s in scen if not only or s["id"] in only] if a.suite in ("scenarios", "all") else []
     if a.k < 1:
         raise SystemExit("--k must be >= 1")
+    if a.grader_votes < 1:
+        raise SystemExit("--grader-votes must be >= 1")
     if not r_items and not s_items:
         raise SystemExit(f"nothing selected (suite={a.suite}, only={sorted(only) or 'all'})")
     if a.dry_run:

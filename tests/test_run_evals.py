@@ -121,10 +121,6 @@ class TestEnvironment(unittest.TestCase):
         self.assertIn("project,local", run_evals.ISOLATION)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestReviewFixes(unittest.TestCase):
     def test_empty_selection_refused(self):
         with self.assertRaises(SystemExit):
@@ -178,3 +174,50 @@ class TestDeliverables(unittest.TestCase):
         sc = run_evals.parse_scenario(ROOT / "evals/scenarios/05-growth-plan.md")
         tr = {"skills": [], "agents": [], "bash": [], "answer": "short", "files": {"out/plan.md": "PREMORTEM-X"}}
         self.assertIn("PREMORTEM-X", run_evals.grader_prompt(sc, tr))
+
+
+class TestGraderStability(unittest.TestCase):
+    CRIT = [{"text": "a", "critical": True}] + [{"text": f"r{i}", "critical": False} for i in range(5)]
+
+    def test_borderline_detection(self):
+        # 5 rest -> 1 miss allowed
+        self.assertFalse(run_evals.is_borderline(self.CRIT, [True] * 6))            # clear pass
+        self.assertTrue(run_evals.is_borderline(self.CRIT, [True] * 5 + [False]))    # at the limit
+        self.assertTrue(run_evals.is_borderline(self.CRIT, [True, True, True, True, False, False]))  # one over
+        self.assertFalse(run_evals.is_borderline(self.CRIT, [True, True, False, False, False, False]))  # clear fail
+        self.assertTrue(run_evals.is_borderline(self.CRIT, [False] + [True] * 5))    # one critical miss
+
+    def test_majority_ties_fail(self):
+        g = lambda *ps: [{"pass": p, "evidence": str(p)} for p in ps]
+        m = run_evals.majority([g(True, True), g(False, True), g(True, False)])
+        self.assertEqual([v["pass"] for v in m], [True, True])
+        self.assertEqual(m[0]["pass_votes"], "2/3")
+        tie = run_evals.majority([g(True), g(False)])
+        self.assertFalse(tie[0]["pass"])
+
+    def test_grade_stable_regrades_only_borderline(self):
+        sc = {"criteria": self.CRIT}
+        calls = []
+
+        def fake(verdicts):
+            def _g(*a, **k):
+                calls.append(1)
+                return {"verdicts": [{"pass": p, "evidence": ""} for p in verdicts], "grader_cost_usd": 0.1,
+                        "error": None}
+            return _g
+        orig = run_evals.grade
+        try:
+            run_evals.grade = fake([True] * 6)
+            self.assertEqual(run_evals.grade_stable(sc, {}, Path("."), votes=3)["gradings"], 1)
+            self.assertEqual(len(calls), 1)
+            calls.clear()
+            run_evals.grade = fake([False] + [True] * 5)
+            g = run_evals.grade_stable(sc, {}, Path("."), votes=3)
+            self.assertEqual((g["gradings"], len(calls)), (3, 3))
+            self.assertAlmostEqual(g["grader_cost_usd"], 0.3)
+        finally:
+            run_evals.grade = orig
+
+
+if __name__ == "__main__":
+    unittest.main()
