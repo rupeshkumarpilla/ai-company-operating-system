@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+### MCP server
+- `scripts/mcp_server.py` (stdlib, stdio): skills, agent roles (also as prompts), workflow plans and company
+  memory for Claude Desktop, Cursor, VS Code and other MCP clients. `COMPANY_OS_MCP_READONLY=1` hides the one
+  write tool. Guide: `docs/operating-guide/mcp-server.md`.
+
 ## [0.4.0] — 2026-12-22
 ### Command centre (optional, off until `command_centre.py init`)
 - Plugin hook records every agent's tool calls, token use and gate decisions in a hash-chained log

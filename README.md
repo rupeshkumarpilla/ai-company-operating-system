@@ -72,6 +72,13 @@ python3 scripts/install.py --target /path/to/your-project/.claude
 Add `--profile companies/<slug>/company.json` to install only the departments and skills that company chose.
 Add `--mode copy` to copy files instead of linking them (links follow `git pull`).
 
+*As an MCP server, for other AI apps.* Claude Desktop, Cursor, VS Code and other MCP clients can use the
+skills, agents, workflows and company memory through `scripts/mcp_server.py`:
+```bash
+claude mcp add company-os -- python3 "$PWD/scripts/mcp_server.py"   # Claude Code; other clients: see the guide
+```
+Setup for each client: [docs/operating-guide/mcp-server.md](docs/operating-guide/mcp-server.md).
+
 **3. Check the install.**
 ```bash
 python3 scripts/doctor.py --target /path/to/your-project/.claude   # project install
@@ -133,7 +140,7 @@ A full synthetic walk-through is in [examples/increase-sales-run.md](examples/in
    authority levels, token budgets, independent verification, incidents, SLOs, canaries and a weekly brief
    ([guide](docs/operating-guide/command-centre.md)). Turn it on with `python3 scripts/command_centre.py init`.
 
-More: [architecture](docs/architecture/overview.md) · [running workflows](docs/operating-guide/running-workflows.md).
+More: [architecture](docs/architecture/overview.md) · [running workflows](docs/operating-guide/running-workflows.md) · [MCP server](docs/operating-guide/mcp-server.md).
 
 ## Safety and permissions
 - **Human approval** before anything is sent, published, paid, deployed, or written to an ERP or CRM
